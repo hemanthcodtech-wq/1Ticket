@@ -16,8 +16,8 @@ import {
 import { getApiUrl } from '../config/api';
 
 export default function AdminLoginPage({ onLoginSuccess, onBackToHome }) {
-  const [email, setEmail] = useState('admin@1ticket.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [selectedRole, setSelectedRole] = useState('admin'); // 'admin' or 'coordinator'
   const [loading, setLoading] = useState(false);
@@ -26,12 +26,11 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToHome }) {
   const handleQuickFill = (role) => {
     setSelectedRole(role);
     if (role === 'admin') {
-      setEmail('admin@1ticket.com');
-      setPassword('admin123');
+      setEmail('');
     } else {
-      setEmail('coordinator@1ticket.com');
-      setPassword('coord123');
+      setEmail('');
     }
+    setPassword('');
     setError(null);
   };
 
@@ -243,13 +242,10 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToHome }) {
           </div>
 
           <div style={{ marginBottom: '22px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+            <div style={{ marginBottom: '6px' }}>
               <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#d1d5db' }}>
                 Secure Password
               </label>
-              <span style={{ fontSize: '0.72rem', color: '#9ca3af' }}>
-                Demo: {selectedRole === 'admin' ? 'admin123' : 'coord123'}
-              </span>
             </div>
             <div style={{ position: 'relative' }}>
               <Lock size={16} color="#9ca3af" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
