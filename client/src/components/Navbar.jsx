@@ -83,18 +83,17 @@ export default function Navbar({
           style={{
             display: 'flex',
             alignItems: 'center',
-            cursor: 'pointer',
-            gap: '8px'
+            cursor: 'pointer'
           }}
         >
           <img
-            src="/logo.png"
-            alt="1ticket"
+            src="/meet.png"
+            alt="1meet Change Life"
             style={{
-              height: scrolled ? '32px' : '36px',
+              height: scrolled ? '38px' : '46px',
               width: 'auto',
               objectFit: 'contain',
-              filter: 'drop-shadow(0 2px 8px rgba(246, 192, 66, 0.25))',
+              filter: 'drop-shadow(0 2px 10px rgba(246, 192, 66, 0.4))',
               transition: 'height 0.3s ease'
             }}
           />

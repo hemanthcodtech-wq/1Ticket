@@ -37,21 +37,21 @@ export default function CouponsManagementPage({
     title: '',
     subtitle: '',
     description: '',
-    category: 'Villas',
-    offer_type: 'Lucky Draw',
-    price: 999,
-    original_price: 2500,
-    badge: 'DURGASHTAMI SPECIAL',
-    venue: 'Palm Luxury Enclave',
-    location: 'Bangalore / Regional',
-    event_date: '2026-11-30',
-    total_seats: 500,
-    image_url: '/coupons/lucky_dip_villa.jpg'
+    category: 'Investor Passes',
+    offer_type: 'Free VIP Admission',
+    price: 0,
+    original_price: 5000,
+    badge: 'INVESTOR PASS • 100% FREE',
+    venue: '1meet Executive Summit Hall & Deal Room',
+    location: 'Hyderabad / Bangalore / Mumbai',
+    event_date: '2026-12-15',
+    total_seats: 1000,
+    image_url: '/coupons/pass_investor.jpg'
   });
 
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadStatus, setUploadStatus] = useState({ type: null, message: '' });
-  const [imagePreview, setImagePreview] = useState('/coupons/lucky_dip_villa.jpg');
+  const [imagePreview, setImagePreview] = useState('/coupons/pass_investor.jpg');
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
 
@@ -68,14 +68,14 @@ export default function CouponsManagementPage({
       offer_type: 'Lucky Draw',
       price: 999,
       original_price: 2500,
-      badge: 'DURGASHTAMI SPECIAL',
-      venue: 'Palm Luxury Enclave',
-      location: 'Bangalore / Regional',
-      event_date: '2026-11-30',
-      total_seats: 500,
-      image_url: '/coupons/lucky_dip_villa.jpg'
+      badge: 'INVESTOR PASS • 100% FREE',
+      venue: '1meet Executive Summit Hall & Deal Room',
+      location: 'Hyderabad / Bangalore / Mumbai',
+      event_date: '2026-12-15',
+      total_seats: 1000,
+      image_url: '/coupons/pass_investor.jpg'
     });
-    setImagePreview('/coupons/lucky_dip_villa.jpg');
+    setImagePreview('/coupons/pass_investor.jpg');
     setIsModalOpen(true);
   };
 
@@ -88,18 +88,18 @@ export default function CouponsManagementPage({
       title: coupon.title || '',
       subtitle: coupon.subtitle || '',
       description: coupon.description || '',
-      category: coupon.category || 'Villas',
-      offer_type: coupon.offer_type || 'Lucky Draw',
+      category: coupon.category || 'Investor Passes',
+      offer_type: coupon.offer_type || 'Free VIP Admission',
       price: Number(coupon.price) || 0,
       original_price: Number(coupon.original_price) || 0,
-      badge: coupon.badge || 'DURGASHTAMI SPECIAL',
-      venue: coupon.venue || 'Palm Luxury Enclave',
-      location: coupon.location || 'Bangalore / Regional',
-      event_date: coupon.event_date ? coupon.event_date.slice(0, 10) : '2026-11-30',
+      badge: coupon.badge || 'SUMMIT PASS',
+      venue: coupon.venue || '1meet Executive Summit Hall',
+      location: coupon.location || 'Hyderabad / Regional',
+      event_date: coupon.event_date ? coupon.event_date.slice(0, 10) : '2026-12-15',
       total_seats: Number(coupon.total_seats) || 500,
-      image_url: coupon.image_url || '/coupons/lucky_dip_villa.jpg'
+      image_url: coupon.image_url || '/coupons/pass_investor.jpg'
     });
-    setImagePreview(coupon.image_url || '/coupons/lucky_dip_villa.jpg');
+    setImagePreview(coupon.image_url || '/coupons/pass_investor.jpg');
     setIsModalOpen(true);
   };
 
@@ -204,22 +204,82 @@ export default function CouponsManagementPage({
       }}>
         <div>
           <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', color: '#ffffff', margin: 0 }}>
-            Passes & Festive <span className="gold-gradient-text">Offers Management</span>
+            1meet Passes & <span className="gold-gradient-text">Summit Management</span>
           </h2>
           <p style={{ margin: '4px 0 0', color: '#9ca3af', fontSize: '0.85rem' }}>
-            Create, edit details, upload graphics via Multer, manage quotas, or archive offers
+            Manage Investor passes (Free ₹0), Businessman passes (Paid), upload graphic cards, set capacity quotas, or publish new passes.
           </p>
         </div>
 
         {user.role === 'admin' && (
-          <button
-            onClick={handleOpenCreateModal}
-            className="btn-gold"
-            style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', fontSize: '0.86rem' }}
-          >
-            <PlusCircle size={16} />
-            <span>Create New Pass Offer</span>
-          </button>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <button
+              onClick={() => {
+                setModalMode('create');
+                setEditingCouponId(null);
+                setFormData({
+                  title: 'Investor VIP Pass',
+                  subtitle: 'Complimentary VIP entrance for active investors, angels & funds.',
+                  description: 'Exclusive 1meet Investor VIP admission pass. Meet high-potential founders, explore verified ventures ranging from ₹5,000 to ₹500 Cr, enter private deal lounges, and close direct investments with 0% commission.',
+                  category: 'Investor Passes',
+                  offer_type: 'Free VIP Admission',
+                  price: 0,
+                  original_price: 5000,
+                  badge: 'INVESTOR PASS • 100% FREE',
+                  venue: '1meet Executive Summit Hall & Deal Room',
+                  location: 'Hyderabad / Bangalore / Mumbai',
+                  event_date: '2026-12-15',
+                  total_seats: 1000,
+                  image_url: '/coupons/pass_investor.jpg'
+                });
+                setImagePreview('/coupons/pass_investor.jpg');
+                setIsModalOpen(true);
+              }}
+              className="btn-gold-outline"
+              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 14px', fontSize: '0.82rem' }}
+            >
+              <Sparkles size={14} color="#f6c042" />
+              <span>+ Preset: Free Investor Pass</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setModalMode('create');
+                setEditingCouponId(null);
+                setFormData({
+                  title: 'Business Man Summit Pass',
+                  subtitle: 'Paid exhibition & pitching pass to present directly to active investors.',
+                  description: 'Official 1meet Business Man Pass. Present your company live on the pitch stage, access dedicated investor meeting pods, gain 24/7 directory visibility, and secure direct funding without intermediaries.',
+                  category: 'Business Passes',
+                  offer_type: 'Live Pitch & Exhibition',
+                  price: 499,
+                  original_price: 2500,
+                  badge: 'BUSINESS PASS • PAID ENTRY',
+                  venue: '1meet Main Stage & Exhibition Arena',
+                  location: 'Hyderabad / Bangalore / Mumbai',
+                  event_date: '2026-12-15',
+                  total_seats: 500,
+                  image_url: '/coupons/pass_businessman.jpg'
+                });
+                setImagePreview('/coupons/pass_businessman.jpg');
+                setIsModalOpen(true);
+              }}
+              className="btn-gold-outline"
+              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 14px', fontSize: '0.82rem' }}
+            >
+              <Ticket size={14} color="#f6c042" />
+              <span>+ Preset: Paid Business Pass</span>
+            </button>
+
+            <button
+              onClick={handleOpenCreateModal}
+              className="btn-gold"
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.86rem' }}
+            >
+              <PlusCircle size={16} />
+              <span>Create Custom Pass</span>
+            </button>
+          </div>
         )}
       </div>
 
@@ -713,12 +773,11 @@ export default function CouponsManagementPage({
                       fontSize: '0.86rem'
                     }}
                   >
-                    <option value="Villas">Villas</option>
-                    <option value="Plots & Land">Plots & Land</option>
-                    <option value="Villas & Cars">Villas & Cars</option>
-                    <option value="Heritage Crafts">Heritage Crafts</option>
-                    <option value="Concerts & Gala">Concerts & Gala</option>
-                    <option value="Luxury Dining">Luxury Dining</option>
+                    <option value="Investor Passes">Investor Passes</option>
+                    <option value="Business Passes">Business Passes</option>
+                    <option value="Coordinator Passes">Coordinator Passes</option>
+                    <option value="VIP Passes">VIP Passes</option>
+                    <option value="Exhibition Passes">Exhibition Passes</option>
                   </select>
                 </div>
                 <div>
@@ -738,12 +797,10 @@ export default function CouponsManagementPage({
                       fontSize: '0.86rem'
                     }}
                   >
-                    <option value="Lucky Draw">Lucky Draw</option>
-                    <option value="Booking Benefits">Booking Benefits</option>
-                    <option value="Bumper Draw">Bumper Draw</option>
-                    <option value="Complimentary Gift">Complimentary Gift</option>
-                    <option value="Flat Discount">Flat Discount</option>
-                    <option value="Masterclass Pass">Masterclass Pass</option>
+                    <option value="Free VIP Admission">Free VIP Admission (₹0)</option>
+                    <option value="Live Pitch & Exhibition">Live Pitch & Exhibition (Paid)</option>
+                    <option value="Deal Lounge Access">Deal Lounge Access</option>
+                    <option value="General Admission">General Admission</option>
                   </select>
                 </div>
               </div>

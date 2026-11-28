@@ -145,7 +145,7 @@ export default function SplashScreen({ onComplete }) {
         >
           <img
             src="/logo.png"
-            alt="1ticket"
+            alt="1meet"
             style={{
               height: '52px',
               width: 'auto',

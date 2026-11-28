@@ -138,7 +138,7 @@ export default function UniversalCouponCard({
                 letterSpacing: '0.04em'
               }}
             >
-              1ticket
+              1meet
             </span>
             <span
               style={{

@@ -65,10 +65,10 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#ffffff' }}>
-                1ticket Legal, Policies & Trust Center
+                1meet Legal, Policies & Trust Center
               </h3>
               <p style={{ margin: 0, fontSize: '0.74rem', color: '#9ca3af' }}>
-                Comprehensive terms, user rights, data privacy and statutory disclosures
+                Official summit guidelines, 0% commission terms, investor disclosures, and privacy protocols
               </p>
             </div>
           </div>

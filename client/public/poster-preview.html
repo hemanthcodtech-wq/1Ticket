@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>1meet Change Life — Summit Poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: #08080a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #fff;
+      padding: 20px 10px;
+    }
+
+    /* Phone / Poster Mockup Frame */
+    .poster-container {
+      width: 100%;
+      max-width: 420px;
+      background: radial-gradient(130% 90% at 50% 0%, #1f1807 0%, #0d0c0e 55%, #050506 100%);
+      border-radius: 40px;
+      overflow: hidden;
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 35px rgba(245, 180, 0, 0.15);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ambient Gold Light Rays */
+    .glow-ray {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.22) 0%, rgba(0,0,0,0) 70%);
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(25px);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #bbb;
+      z-index: 10;
+    }
+
+    /* Header Logo */
+    .header-branding {
+      text-align: center;
+      padding: 10px 16px 8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .brand-num {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #ffe082 0%, #f59e0b 60%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      text-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
+    }
+
+    .brand-text {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3.5px;
+      color: #eab308;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .tagline-pills {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #d1d5db;
+      text-transform: uppercase;
+    }
+
+    .tagline-pills span::after {
+      content: "•";
+      margin-left: 12px;
+      color: #eab308;
+    }
+    .tagline-pills span:last-child::after {
+      content: "";
+    }
+
+    /* Stage Photo Banner */
+    .stage-card {
+      position: relative;
+      margin: 12px 16px 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      background: #111;
+      height: 180px;
+    }
+
+    .stage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.9) contrast(1.05);
+    }
+
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(13, 12, 14, 0.95) 95%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px 14px;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(234, 179, 8, 0.2);
+      border: 1px solid rgba(234, 179, 8, 0.6);
+      color: #fef08a;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      width: fit-content;
+      margin-bottom: 4px;
+    }
+
+    .stage-overlay h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Value Proposition Section */
+    .hero-content {
+      text-align: center;
+      padding: 14px 20px 8px;
+      z-index: 10;
+    }
+
+    .hero-title {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    .hero-title .gold-txt {
+      background: linear-gradient(90deg, #fde047 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .highlight-badge {
+      display: inline-block;
+      margin: 8px auto 6px;
+      background: linear-gradient(90deg, #facc15 0%, #eab308 100%);
+      color: #111827;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(234, 179, 8, 0.4);
+      letter-spacing: 0.5px;
+    }
+
+    .hero-desc {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.45;
+      max-width: 330px;
+      margin: 0 auto;
+    }
+
+    /* Role Cards / Pass Selection */
+    .passes-container {
+      padding: 8px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    /* Investor Pass (Free) */
+    .pass-card {
+      border-radius: 16px;
+      padding: 12px 14px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+    }
+
+    .pass-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .investor-pass {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 50%, #ca8a04 100%);
+      color: #0f172a;
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.4);
+      border: 1px solid #fef08a;
+    }
+
+    .business-pass {
+      background: linear-gradient(135deg, rgba(30, 27, 22, 0.95) 0%, rgba(18, 17, 19, 0.95) 100%);
+      color: #f8fafc;
+      border: 1.5px solid #eab308;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .pass-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pass-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .investor-pass .pass-icon-badge {
+      background: rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    .business-pass .pass-icon-badge {
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+
+    .pass-details h5 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .pass-details p {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 1px;
+    }
+
+    .pass-pricing {
+      text-align: right;
+    }
+
+    .pass-pricing .tag {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    .investor-pass .tag {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .business-pass .tag {
+      background: rgba(234, 179, 8, 0.2);
+      color: #fef08a;
+      border: 1px solid rgba(234, 179, 8, 0.4);
+    }
+
+    .pass-pricing .price {
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    /* Sub Roles: Coordinator & Admin */
+    .secondary-roles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .sub-role-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-role-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+
+    .sub-role-icon {
+      font-size: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sub-role-info h6 {
+      font-size: 11px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .sub-role-info span {
+      font-size: 9px;
+      color: #94a3b8;
+    }
+
+    /* Skyline & Footer */
+    .skyline-wrapper {
+      position: relative;
+      margin-top: 6px;
+      padding-top: 14px;
+      text-align: center;
+      border-top: 1px solid rgba(234, 179, 8, 0.15);
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(15, 12, 6, 0.8) 100%);
+    }
+
+    .skyline-vector {
+      width: 85%;
+      height: 38px;
+      margin: 0 auto;
+      background-image: radial-gradient(circle at 50% 120%, rgba(234,179,8,0.3) 0%, transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      opacity: 0.85;
+    }
+
+    .bar {
+      background: linear-gradient(180deg, rgba(234, 179, 8, 0.7) 0%, rgba(234, 179, 8, 0.2) 100%);
+      width: 8px;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .footer-note {
+      padding: 10px 14px 18px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #a1a1aa;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-note b {
+      color: #eab308;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="poster-container">
+    <div class="glow-ray"></div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span>5G</span>
+        <span>⚡ 100%</span>
+      </div>
+    </div>
+
+    <!-- Brand Header -->
+    <div class="header-branding">
+      <div style="display:flex; justify-content:center; margin-bottom: 8px;">
+        <img src="/meet.png" alt="1meet logo" style="height:62px; width:auto; filter:drop-shadow(0 4px 15px rgba(245, 158, 11, 0.45));" />
+      </div>
+      <div class="brand-logo-wrap">
+        <span class="brand-num">1</span>
+        <span class="brand-text">meet</span>
+      </div>
+      <span class="brand-sub">CHANGE LIFE</span>
+      <div class="tagline-pills">
+        <span>Connect</span>
+        <span>Network</span>
+        <span>Grow</span>
+      </div>
+    </div>
+
+    <!-- Main Visual / Event Stage -->
+    <div class="stage-card">
+      <img src="/poster-stage.jpg" alt="1meet Summit Handshake" class="stage-img" />
+      <div class="stage-overlay">
+        <div class="stage-badge">🔥 Mega Networking Summit</div>
+        <h4>Direct Dealmaking & Strategic Alliances</h4>
+      </div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <h2 class="hero-title">
+        Investors <span class="gold-txt">(₹5,000 to ₹500 Cr)</span><br />
+        Meet Verified Businesses.
+      </h2>
+
+      <div class="highlight-badge">
+        0% Commission. 100% Direct Deals.
+      </div>
+
+      <p class="hero-desc">
+        From local vendors & startups to large manufacturers — pitch live, secure high-ticket capital, and close contracts 1-on-1.
+      </p>
+    </div>
+
+    <!-- 4 Roles Passes Section -->
+    <div class="passes-container">
+
+      <!-- 1. INVESTOR (FREE PASS) -->
+      <a href="#investor" class="pass-card investor-pass">
+        <div class="pass-left">
+          <div class="pass-icon-badge">🎟️</div>
+          <div class="pass-details">
+            <h5>Investor Pass</h5>
+            <p>Access Vetted Deals • VIP Lounge</p>
+          </div>
+        </div>
+        <div class="pass-pricing">
+          <span class="tag">Complimentary</span>
+          <div class="price">FREE (₹0) ➔</div>
+        </div>
+      </a>
+
+      <!-- 2. BUSINESS MAN (PAID PASS) -->
+      <a href="#business" class="pass-card business-pass">
+        <div class="pass-left">
+          <div class="pass-icon-badge">💼</div>
+          <div class="pass-details">
+            <h5 style="color:#fef08a;">Business Man Pass</h5>
+            <p style="color:#94a3b8;">Pitch to Investors • Stall & Directory</p>
+          </div>
+        </div>
+        <div class="pass-pricing">
+          <span class="tag">Paid Entry</span>
+          <div class="price" style="color:#facc15;">₹499 / mo ➔</div>
+        </div>
+      </a>
+
+      <!-- 3 & 4. COORDINATOR & ADMIN -->
+      <div class="secondary-roles">
+        <!-- 3. Coordinator -->
+        <div class="sub-role-card">
+          <div class="sub-role-icon">🤝</div>
+          <div class="sub-role-info">
+            <h6>Coordinator</h6>
+            <span>Host & Facilitate</span>
+          </div>
+        </div>
+
+        <!-- 4. Admin -->
+        <div class="sub-role-card">
+          <div class="sub-role-icon">🛡️</div>
+          <div class="sub-role-info">
+            <h6>Admin Desk</h6>
+            <span>Verify & Manage</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Skyline & Footer -->
+    <div class="skyline-wrapper">
+      <div class="skyline-vector">
+        <div class="bar" style="height:14px;"></div>
+        <div class="bar" style="height:22px;"></div>
+        <div class="bar" style="height:32px;"></div>
+        <div class="bar" style="height:28px;"></div>
+        <div class="bar" style="height:38px; width:12px; background:#f59e0b;"></div>
+        <div class="bar" style="height:26px;"></div>
+        <div class="bar" style="height:34px;"></div>
+        <div class="bar" style="height:18px;"></div>
+      </div>
+      <div class="footer-note">
+        <b>1meet changelife</b> — The Ultimate Dealmaking Platform
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

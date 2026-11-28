@@ -41,7 +41,7 @@ export default function TicketPassModal({ booking, onClose, onOpenTerms }) {
       });
 
       const cleanCode = (booking.ticket_code || '1TKT-PASS').replace(/[^a-zA-Z0-9_-]/g, '_');
-      const filename = `1ticket-${cleanCode}.png`;
+      const filename = `1meet-${cleanCode}.png`;
 
       const link = document.createElement('a');
       link.download = filename;
@@ -123,7 +123,7 @@ export default function TicketPassModal({ booking, onClose, onOpenTerms }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Ticket size={18} />
                 <span style={{ fontWeight: 900, fontSize: '1.05rem', letterSpacing: '-0.02em', fontFamily: 'var(--font-serif)' }}>
-                  1ticket
+                  1meet
                 </span>
                 <span
                   style={{
@@ -414,7 +414,7 @@ export default function TicketPassModal({ booking, onClose, onOpenTerms }) {
               </strong>
               1. This pass must be presented at venue registration or booking desk with valid government ID.<br />
               2. Pass is valid until the stated campaign expiry date and is non-transferable unless authorized.<br />
-              3. Payments processed via secure Razorpay checkout; verified pass codes are authenticated against 1ticket records.
+              3. Verified summit pass codes are authenticated in real-time against 1meet official records.
             </div>
           )}
         </div>

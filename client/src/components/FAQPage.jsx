@@ -20,23 +20,28 @@ export default function FAQPage() {
 
   const faqData = [
     {
-      category: 'About 1ticket',
+      category: 'About 1meet Change Life',
       icon: <HelpCircle size={18} color="#f6c042" />,
       questions: [
         {
           id: 1,
-          q: '1. What is 1ticket?',
-          a: '1ticket is an online platform for discovering and purchasing eligible promotional passes and offers, subject to the terms published for each campaign.'
+          q: '1. What is 1meet Change Life?',
+          a: '1meet is India’s premier dealmaking and capital networking platform connecting verified business owners (from local vendors to large manufacturers) directly with active investors allocating from ₹5,000 to ₹500 Cr+, with 0% commission.'
         },
         {
           id: 2,
-          q: '2. What types of offers are available?',
-          a: 'Offers may include villa-related promotions, property booking benefits, construction offers, vehicle gift promotions, painting courses, training kits, and seasonal campaigns.'
+          q: '2. Why are Investor Passes free?',
+          a: 'We believe capital should flow without friction. Verified investors, angel networks, and funds receive complimentary admission (₹0) to evaluate vetted opportunities and attend private deal sessions.'
         },
         {
           id: 3,
-          q: '3. Are all offers available throughout the year?',
-          a: 'No. Some offers may be available only during a specific campaign period or while the stated allocation lasts. Please check the individual offer page.'
+          q: '3. What benefits does the Paid Business Man Pass offer?',
+          a: 'The Business Man Pass (₹499) guarantees live on-stage pitching slots to active investors, an exhibition table/presence, inclusion in the permanent 24/7 investor directory, and 1-on-1 private deal lounge access.'
+        },
+        {
+          id: 4,
+          q: '4. What are the roles of Coordinators and Admins?',
+          a: 'Coordinators facilitate attendee scheduling, host meeting pods, and introduce founders to investors. Admins oversee security, KYC clearance, QR admission checks, and governance.'
         }
       ]
     },
@@ -164,8 +169,8 @@ export default function FAQPage() {
         },
         {
           id: 24,
-          q: '24. How can I contact 1ticket?',
-          a: 'Use the contact information and support channels published on this website.'
+          q: '24. How can I contact 1meet?',
+          a: 'Use the official summit support desk and hotline published on this portal.'
         },
         {
           id: 25,
@@ -179,8 +184,8 @@ export default function FAQPage() {
         },
         {
           id: 27,
-          q: '27. Can 1ticket change or withdraw an offer?',
-          a: 'Offers may be updated, suspended, or withdrawn in accordance with their published terms and applicable law. Existing confirmed purchases will be handled according to the applicable terms and legal obligations.'
+          q: '27. Can 1meet change or adjust summit session schedules?',
+          a: 'Summit sessions and lounge schedules may be updated in accordance with published guidelines. Registered pass holders will receive prompt notifications.'
         },
         {
           id: 28,
@@ -251,7 +256,7 @@ export default function FAQPage() {
         />
 
         <p style={{ color: '#9ca3af', fontSize: '1rem', lineHeight: 1.6, marginBottom: '28px' }}>
-          Find detailed answers to questions regarding passes, promotional draws, booking benefits, payments, and account support on 1ticket.
+          Find detailed answers to questions regarding passes, live pitching slots, 0% commission deals, payments, and summit support on 1meet.
         </p>
 
         {/* Search input */}
@@ -292,7 +297,7 @@ export default function FAQPage() {
         flexWrap: 'wrap',
         marginBottom: '36px'
       }}>
-        {['All', 'About 1ticket', 'Passes and Purchases', 'Lucky Dip and Promotional Offers', 'Payments and Refunds', 'Accounts and Support'].map((cat) => (
+        {['All', 'About 1meet', 'Passes and Purchases', 'Dealmaking & 0% Commission', 'Payments and Refunds', 'Accounts and Support'].map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
@@ -471,11 +476,11 @@ export default function FAQPage() {
           </div>
         </div>
         <button
-          onClick={() => alert('Support Contact: support@1ticket.com | Toll-Free: 1800-1TICKET')}
+          onClick={() => alert('Support Contact: support@1meet.com | Hotline: +91 79899 38718')}
           className="btn-gold"
           style={{ padding: '9px 20px', fontSize: '0.86rem' }}
         >
-          Contact 1ticket Support
+          Contact 1meet Support
         </button>
       </div>
     </div>

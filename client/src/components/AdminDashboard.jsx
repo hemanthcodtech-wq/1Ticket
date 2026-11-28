@@ -260,7 +260,7 @@ export default function AdminDashboard({ user, token, onLogout, onReturnHome }) 
           },
           {
             id: 'coupons',
-            label: 'Passes Management',
+            label: '1meet Passes (Investor & Business)',
             badge: coupons.length ? `${coupons.length}` : null,
             icon: <Ticket size={18} />
           }

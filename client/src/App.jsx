@@ -309,369 +309,223 @@ export default function App() {
         width: '100%',
         maxWidth: '1440px',
         margin: '0 auto',
-        padding: '30px 24px 20px'
+        padding: '28px 24px 20px'
       }}>
         {/* Hero Card Container */}
         <div style={{
           position: 'relative',
-          borderRadius: '16px',
+          borderRadius: '28px',
           overflow: 'hidden',
-          minHeight: '420px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          border: '1px solid rgba(212, 175, 55, 0.25)',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8)'
+          minHeight: '560px',
+          border: '1.5px solid rgba(246, 192, 66, 0.4)',
+          boxShadow: '0 30px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(246, 192, 66, 0.12)',
+          background: 'radial-gradient(ellipse at top left, #1a150b 0%, #08090d 60%, #040507 100%)'
         }}>
-          {/* Background Hero Villa Image */}
+          {/* Background Hero Summit Image */}
           <div style={{
             position: 'absolute',
             inset: 0,
             zIndex: 1
           }}>
             <img
-              src="/coupons/hero_villa.jpg"
-              alt="Luxury Villa"
+              src="/hero-summit.jpg"
+              alt="1meet Summit Delegates"
               style={{
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                objectPosition: 'center 40%'
+                objectPosition: 'right 25%',
+                filter: 'contrast(1.08) brightness(0.92)'
               }}
             />
-            {/* Dark gradient overlay for text readability on left, festive banner on right */}
+            {/* Multi-stage luxury cinematic gradient: deep black shadow across left, golden radial accent */}
             <div style={{
               position: 'absolute',
               inset: 0,
-              background: 'linear-gradient(90deg, rgba(6, 7, 9, 0.94) 0%, rgba(6, 7, 9, 0.85) 38%, rgba(6, 7, 9, 0.45) 65%, rgba(136, 19, 55, 0.3) 100%)'
+              background: 'linear-gradient(90deg, rgba(6, 7, 10, 0.98) 0%, rgba(6, 7, 10, 0.92) 48%, rgba(6, 7, 10, 0.6) 72%, rgba(6, 7, 10, 0.25) 100%)'
+            }} />
+            <div style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'radial-gradient(ellipse at 15% 30%, rgba(246, 192, 66, 0.14) 0%, transparent 60%)',
+              pointerEvents: 'none'
             }} />
           </div>
 
-          {/* Festive Durga & Hanging Diya Artwork on Right */}
-          <div
-            className="hero-festive-badge-container"
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: 0,
-              bottom: 0,
-              width: '420px',
-              zIndex: 2,
-              pointerEvents: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              justifyContent: 'flex-start',
-              padding: '24px 30px'
-            }}
-          >
-            {/* Festive Golden Goddess/Diya Badge */}
-            <div style={{
-              background: 'linear-gradient(135deg, #991b1b 0%, #4c0519 100%)',
-              border: '2px solid #f6c042',
-              borderRadius: '12px',
-              padding: '16px 24px',
-              textAlign: 'center',
-              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(246, 192, 66, 0.3)'
-            }}>
-              {/* Eye & Bindi symbol */}
-              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '4px' }}>
-                <svg width="44" height="24" viewBox="0 0 44 24" fill="none">
-                  <path d="M22 2C22 2 12 12 2 12C12 12 22 22 22 22C22 22 32 12 42 12C32 12 22 2 22 2Z" fill="#F6C042" fillOpacity="0.2" stroke="#F6C042" strokeWidth="1.5"/>
-                  <circle cx="22" cy="12" r="4" fill="#F6C042"/>
-                  <circle cx="22" cy="4" r="2" fill="#EF4444"/>
-                </svg>
-              </div>
-              <span style={{
-                fontFamily: 'var(--font-cinzel)',
-                fontSize: '1.15rem',
-                fontWeight: 900,
-                color: '#ffffff',
-                letterSpacing: '0.06em',
-                display: 'block'
-              }}>
-                DURGASHTAMI
-              </span>
-              <span style={{
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                color: '#fde68a',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase'
-              }}>
-                SPECIAL OFFERS
-              </span>
-            </div>
-
-            {/* Golden 1ticket Universal Coupon Floating Graphic with Light Sweep */}
-            <motion.div
-              className="hero-floating-ticket"
-              animate={{
-                y: [0, -12, 0],
-                rotate: [-4, -2, -4]
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: 'easeInOut'
-              }}
-              whileHover={{ scale: 1.05, rotate: 0 }}
-              style={{
-                marginTop: '36px',
-                marginRight: '24px',
-                background: 'linear-gradient(135deg, #161922 0%, #0d0f17 100%)',
-                padding: '20px 24px',
-                borderRadius: '14px',
-                border: '1.8px solid #f6c042',
-                color: '#ffffff',
-                boxShadow: '0 20px 45px rgba(0, 0, 0, 0.85), 0 0 30px rgba(246, 192, 66, 0.35)',
-                textAlign: 'left',
-                position: 'relative',
-                overflow: 'hidden',
-                width: '320px',
-                cursor: 'pointer'
-              }}
-              onClick={() => {
-                const el = document.getElementById('explore-coupons-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              {/* Metallic Gold Light Sweep across the coupon */}
-              <motion.div
-                animate={{ left: ['-100%', '200%'] }}
-                transition={{ duration: 3.5, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  bottom: 0,
-                  width: '60px',
-                  background: 'linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.35), transparent)',
-                  transform: 'skewX(-25deg)',
-                  pointerEvents: 'none'
-                }}
-              />
-
-              {/* Perforated Semicircle Notches */}
-              <div
-                style={{
-                  position: 'absolute',
-                  left: '-10px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  width: '18px',
-                  height: '18px',
-                  borderRadius: '50%',
-                  background: '#060709',
-                  border: '1.5px solid #f6c042'
-                }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  right: '-10px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  width: '18px',
-                  height: '18px',
-                  borderRadius: '50%',
-                  background: '#060709',
-                  border: '1.5px solid #f6c042'
-                }}
-              />
-
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Ticket size={16} color="#f6c042" />
-                  <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 800, fontSize: '0.95rem', color: '#f6c042' }}>
-                    1ticket PASS
-                  </span>
-                </div>
-                <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '2px 6px', background: 'rgba(246, 192, 66, 0.15)', color: '#f6c042', borderRadius: '4px', border: '1px solid rgba(246, 192, 66, 0.3)' }}>
-                  AUTHENTIC
-                </span>
-              </div>
-
-              <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#ffffff', marginBottom: '4px' }}>
-                Universal Promotional Pass
-              </div>
-              <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginBottom: '14px' }}>
-                Verified Admission & Instant QR Benefits
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px dashed rgba(212, 175, 55, 0.35)', paddingTop: '10px' }}>
-                <span style={{ fontFamily: 'monospace', fontSize: '0.8rem', color: '#f6c042', fontWeight: 700 }}>
-                  1TKT-UNIVERSAL
-                </span>
-                <span style={{ fontSize: '0.72rem', color: '#22c55e', fontWeight: 700 }}>
-                  ● Tap to Explore
-                </span>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Left Text Content */}
-          <div style={{
+          {/* Grid Layout: Left Content & Right Floating Cards */}
+          <div className="hero-summit-grid" style={{
             position: 'relative',
             zIndex: 3,
-            padding: 'clamp(24px, 5vw, 50px) clamp(16px, 4vw, 48px) 20px',
-            maxWidth: '680px'
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+            gap: '36px',
+            alignItems: 'center',
+            padding: 'clamp(28px, 5vw, 64px) clamp(20px, 4vw, 54px)'
           }}>
-            {/* Mobile Festive Badge: shown cleanly above text on small screens */}
-            <div className="hero-mobile-festive-badge">
-              <Sparkles size={14} color="#f6c042" />
-              <span>DURGASHTAMI FESTIVE SPECIAL</span>
-            </div>
 
-            {/* Tagline */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              style={{
-                fontSize: 'clamp(0.7rem, 2.2vw, 0.78rem)',
-                fontWeight: 800,
-                letterSpacing: '0.14em',
-                color: '#f6c042',
-                textTransform: 'uppercase',
-                marginBottom: '14px',
-                display: 'flex',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '8px'
-              }}
-            >
-              <span>PREMIUM OFFERS</span>
-              <span>•</span>
-              <span>REAL VALUE</span>
-              <span>•</span>
-              <span>LIMITED TIME</span>
-            </motion.div>
-
-            {/* Main Headline with Typewriter Animation */}
-            <TypewriterHeader
-              as="h1"
-              segments={[
-                { text: 'One Ticket. ' },
-                { text: 'Endless Possibilities.', className: 'gold-gradient-text' }
-              ]}
-              speed={48}
-              delay={350}
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(2.1rem, 5.8vw, 3.8rem)',
-                lineHeight: 1.15,
-                fontWeight: 800,
-                color: '#ffffff',
-                marginBottom: '14px',
-                textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)'
-              }}
-            />
-
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.55 }}
-              style={{
-                fontSize: 'clamp(0.95rem, 2.6vw, 1.15rem)',
-                color: '#d1d5db',
-                lineHeight: 1.55,
-                marginBottom: '26px',
-                maxWidth: '580px'
-              }}
-            >
-              Discover exclusive passes, exciting offers, and extraordinary experiences.
-            </motion.p>
-
-            {/* Prominent Explore Offers CTA Button */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.7 }}
-              style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '28px' }}
-            >
-              <motion.button
-                whileHover={{ scale: 1.04, boxShadow: '0 0 25px rgba(246, 192, 66, 0.5)' }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => {
-                  const el = document.getElementById('explore-coupons-section');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="btn-gold"
+            {/* Left Column: Headlines, Trust badges & Call to Action */}
+            <div className="hero-left-content" style={{ maxWidth: '640px' }}>
+              {/* Badge Strip */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="hero-badge-strip"
                 style={{
-                  padding: '13px 28px',
-                  fontSize: '0.96rem',
-                  fontWeight: 800,
-                  borderRadius: '10px',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                  cursor: 'pointer'
+                  background: 'rgba(246, 192, 66, 0.12)',
+                  border: '1px solid rgba(246, 192, 66, 0.35)',
+                  borderRadius: '30px',
+                  padding: '5px 16px',
+                  marginBottom: '20px'
                 }}
               >
-                <span>Explore Offers</span>
-                <ArrowRight size={17} />
-              </motion.button>
+                <Sparkles size={14} color="#f6c042" />
+                <span style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.14em', color: '#f6c042', textTransform: 'uppercase' }}>
+                  CONNECT • NETWORK • GROW • 0% COMMISSION
+                </span>
+              </motion.div>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setActiveTab('how-it-works')}
-                className="btn-gold-outline"
-                style={{
-                  padding: '13px 22px',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  borderRadius: '10px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}
-              >
-                <Ticket size={16} />
-                <span>How It Works</span>
-              </motion.button>
-            </motion.div>
-          </div>
+              {/* Main Headline */}
+              <h1 className="hero-main-title" style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(2.1rem, 5.5vw, 4.2rem)',
+                lineHeight: 1.1,
+                fontWeight: 900,
+                color: '#ffffff',
+                marginBottom: '18px',
+                letterSpacing: '-0.02em',
+                textShadow: '0 4px 25px rgba(0, 0, 0, 0.9)'
+              }}>
+                Where Vision <span className="gold-gradient-text">Meets Capital.</span>
+              </h1>
 
-          {/* Search & Filter Bar at Bottom of Hero */}
-          <div
-            className="hero-search-container"
-            style={{
-              position: 'relative',
-              zIndex: 4,
-              padding: '0 clamp(16px, 4vw, 48px) clamp(24px, 4vw, 40px)'
-            }}
-          >
-            <div
-              className="hero-search-bar"
-              style={{
-                background: 'rgba(10, 12, 17, 0.94)',
-                backdropFilter: 'blur(16px)',
-                border: '1px solid rgba(212, 175, 55, 0.35)',
-                padding: '6px 8px 6px 16px',
+              {/* Subtitle */}
+              <p className="hero-main-subtitle" style={{
+                fontSize: 'clamp(0.94rem, 2vw, 1.15rem)',
+                color: '#d1d5db',
+                lineHeight: 1.65,
+                marginBottom: '28px',
+                maxWidth: '560px'
+              }}>
+                Investors (<strong style={{ color: '#f6c042' }}>₹5,000 to ₹500 Cr</strong>) meet verified businesses with <span style={{ color: '#4ade80', fontWeight: 800 }}>0% commission</span>. Free investor passes, paid business passes, and direct dealmaking.
+              </p>
+
+              {/* 3 Live Metric Counter Pills */}
+              <div className="hero-metrics-row" style={{
                 display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                maxWidth: '920px',
-                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.6)'
-              }}
-            >
-              {/* Text Search Input */}
+                gap: '14px',
+                flexWrap: 'wrap',
+                marginBottom: '28px',
+                paddingBottom: '4px'
+              }}>
+                <div className="hero-metric-pill" style={{
+                  background: 'rgba(255, 255, 255, 0.04)',
+                  border: '1px solid rgba(246, 192, 66, 0.25)',
+                  borderRadius: '12px',
+                  padding: '8px 16px',
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}>
+                  <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#f6c042', fontFamily: 'monospace' }}>₹5K - ₹500Cr</span>
+                  <span style={{ fontSize: '0.68rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Deal Size Range</span>
+                </div>
+
+                <div className="hero-metric-pill" style={{
+                  background: 'rgba(255, 255, 255, 0.04)',
+                  border: '1px solid rgba(34, 197, 94, 0.3)',
+                  borderRadius: '12px',
+                  padding: '8px 16px',
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}>
+                  <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#4ade80', fontFamily: 'monospace' }}>0%</span>
+                  <span style={{ fontSize: '0.68rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Brokerage Fee</span>
+                </div>
+
+                <div className="hero-metric-pill" style={{
+                  background: 'rgba(255, 255, 255, 0.04)',
+                  border: '1px solid rgba(246, 192, 66, 0.25)',
+                  borderRadius: '12px',
+                  padding: '8px 16px',
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}>
+                  <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#ffffff', fontFamily: 'monospace' }}>1-on-1</span>
+                  <span style={{ fontSize: '0.68rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Deal Pod Access</span>
+                </div>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="hero-cta-buttons" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '32px' }}>
+                <motion.button
+                  whileHover={{ scale: 1.04, boxShadow: '0 0 35px rgba(246, 192, 66, 0.65)' }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => {
+                    const el = document.getElementById('explore-coupons-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="btn-gold hero-primary-btn"
+                  style={{
+                    padding: '14px 32px',
+                    fontSize: '0.98rem',
+                    fontWeight: 800,
+                    borderRadius: '12px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    cursor: 'pointer',
+                    boxShadow: '0 8px 24px rgba(246, 192, 66, 0.35)'
+                  }}
+                >
+                  <span>Explore Summit Passes</span>
+                  <ArrowRight size={17} />
+                </motion.button>
+
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setActiveTab('how-it-works')}
+                  className="btn-gold-outline hero-secondary-btn"
+                  style={{
+                    padding: '14px 24px',
+                    fontSize: '0.94rem',
+                    fontWeight: 700,
+                    borderRadius: '12px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    background: 'rgba(255, 255, 255, 0.04)'
+                  }}
+                >
+                  <Ticket size={17} color="#f6c042" />
+                  <span>How It Works</span>
+                </motion.button>
+              </div>
+
+              {/* Quick Search & Filter Bar */}
               <div
-                className="hero-search-input-group"
+                className="hero-search-wrapper"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '10px',
-                  flex: '1.8',
-                  minWidth: '180px'
+                  background: 'rgba(10, 12, 18, 0.92)',
+                  backdropFilter: 'blur(16px)',
+                  WebkitBackdropFilter: 'blur(16px)',
+                  borderRadius: '14px',
+                  border: '1.5px solid rgba(246, 192, 66, 0.35)',
+                  padding: '6px 8px 6px 16px',
+                  gap: '12px',
+                  maxWidth: '560px',
+                  boxShadow: '0 12px 30px rgba(0, 0, 0, 0.7)'
                 }}
               >
-                <Search size={18} color="#9ca3af" style={{ flexShrink: 0 }} />
+                <Search size={18} color="#f6c042" style={{ flexShrink: 0 }} />
                 <input
                   type="text"
-                  placeholder="Search offers, locations, categories..."
+                  placeholder="Search passes, ticket sizes, roles..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   style={{
@@ -679,83 +533,175 @@ export default function App() {
                     background: 'transparent',
                     border: 'none',
                     color: '#ffffff',
-                    fontSize: '0.88rem'
+                    fontSize: '0.88rem',
+                    outline: 'none'
                   }}
                 />
-              </div>
 
-              {/* Divider */}
-              <div className="hero-search-divider" style={{ width: '1px', height: '24px', background: 'rgba(255, 255, 255, 0.12)' }} />
+                <div className="hero-search-vert-divider" style={{ width: '1px', height: '24px', background: 'rgba(255, 255, 255, 0.12)' }} />
 
-              {/* All Categories Dropdown */}
-              <div
-                className="hero-search-select-group"
-                style={{ flex: '1', minWidth: '130px', display: 'flex', alignItems: 'center' }}
-              >
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   style={{
-                    width: '100%',
                     background: 'transparent',
                     border: 'none',
-                    color: '#d1d5db',
-                    fontSize: '0.85rem',
-                    cursor: 'pointer'
+                    color: '#f6c042',
+                    fontSize: '0.84rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    outline: 'none',
+                    minWidth: '135px'
                   }}
                 >
-                  <option value="All Categories" style={{ background: '#121620' }}>All Categories</option>
-                  <option value="Villas" style={{ background: '#121620' }}>Villas</option>
-                  <option value="Plots & Land" style={{ background: '#121620' }}>Plots & Land</option>
-                  <option value="Construction" style={{ background: '#121620' }}>Construction</option>
-                  <option value="Heritage & Art" style={{ background: '#121620' }}>Heritage & Art</option>
+                  <option value="All Categories" style={{ background: '#121620', color: '#fff' }}>All Roles</option>
+                  <option value="Investor Passes" style={{ background: '#121620', color: '#f6c042' }}>Investors (Free)</option>
+                  <option value="Business Passes" style={{ background: '#121620', color: '#f6c042' }}>Business (Paid)</option>
                 </select>
-              </div>
 
-              {/* Divider */}
-              <div className="hero-search-divider" style={{ width: '1px', height: '24px', background: 'rgba(255, 255, 255, 0.12)' }} />
-
-              {/* All Offer Types Dropdown */}
-              <div
-                className="hero-search-select-group"
-                style={{ flex: '1', minWidth: '130px', display: 'flex', alignItems: 'center' }}
-              >
-                <select
-                  value={selectedOfferType}
-                  onChange={(e) => setSelectedOfferType(e.target.value)}
+                <button
+                  onClick={() => {
+                    const el = document.getElementById('explore-coupons-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="btn-gold"
                   style={{
-                    width: '100%',
-                    background: 'transparent',
-                    border: 'none',
-                    color: '#d1d5db',
-                    fontSize: '0.85rem',
-                    cursor: 'pointer'
+                    padding: '9px 20px',
+                    fontSize: '0.86rem',
+                    borderRadius: '8px'
                   }}
                 >
-                  <option value="All Offer Types" style={{ background: '#121620' }}>All Offer Types</option>
-                  <option value="Lucky Draw" style={{ background: '#121620' }}>Lucky Draw</option>
-                  <option value="Booking Benefit" style={{ background: '#121620' }}>Booking Benefit</option>
-                  <option value="Bumper Draw" style={{ background: '#121620' }}>Bumper Draw</option>
-                  <option value="Discount Offer" style={{ background: '#121620' }}>Discount Offer</option>
-                </select>
+                  <span>Filter</span>
+                </button>
               </div>
+            </div>
 
-              {/* Search Button */}
-              <button
-                onClick={() => {
-                  const el = document.getElementById('explore-coupons-section');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="btn-gold hero-search-btn"
+            {/* Right Column: Luxury Frosted 1meet Pass Showcase */}
+            <div className="hero-right-card-wrap" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                transition={{ duration: 0.3 }}
                 style={{
-                  padding: '9px 24px',
-                  fontSize: '0.88rem'
+                  background: 'rgba(14, 17, 24, 0.88)',
+                  backdropFilter: 'blur(20px)',
+                  WebkitBackdropFilter: 'blur(20px)',
+                  border: '1.8px solid rgba(246, 192, 66, 0.55)',
+                  borderRadius: '22px',
+                  padding: '28px 26px',
+                  maxWidth: '380px',
+                  width: '100%',
+                  boxShadow: '0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(246, 192, 66, 0.25)',
+                  position: 'relative',
+                  overflow: 'hidden'
                 }}
               >
-                <Search size={15} />
-                <span>Search</span>
-              </button>
+                {/* Light Sweep Animation */}
+                <motion.div
+                  animate={{ left: ['-100%', '200%'] }}
+                  transition={{ duration: 4, repeat: Infinity, repeatDelay: 1, ease: 'easeInOut' }}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    bottom: 0,
+                    width: '60px',
+                    background: 'linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.3), transparent)',
+                    transform: 'skewX(-25deg)',
+                    pointerEvents: 'none'
+                  }}
+                />
+
+                {/* Summit Header */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Sparkles size={16} color="#f6c042" />
+                    <span style={{ fontFamily: 'var(--font-cinzel)', fontSize: '1.05rem', fontWeight: 900, color: '#ffffff', letterSpacing: '0.06em' }}>
+                      1MEET SUMMIT
+                    </span>
+                  </div>
+                  <span style={{
+                    fontSize: '0.62rem',
+                    fontWeight: 800,
+                    background: 'rgba(34, 197, 94, 0.15)',
+                    color: '#4ade80',
+                    border: '1px solid rgba(34, 197, 94, 0.35)',
+                    padding: '3px 8px',
+                    borderRadius: '6px'
+                  }}>
+                    0% COMMISSION
+                  </span>
+                </div>
+
+                {/* 2 Roles Quick Action Grid */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
+                  {/* Investor Pass */}
+                  <div
+                    onClick={() => {
+                      setSelectedCategory('Investor Passes');
+                      const el = document.getElementById('explore-coupons-section');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    style={{
+                      background: 'rgba(246, 192, 66, 0.1)',
+                      border: '1px solid rgba(246, 192, 66, 0.35)',
+                      borderRadius: '12px',
+                      padding: '12px 14px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s'
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff' }}>🎟️ Investor VIP Pass</div>
+                      <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginTop: '2px' }}>Access Vetted Deals • VIP Lounge</div>
+                    </div>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#4ade80' }}>FREE (₹0) ➔</span>
+                  </div>
+
+                  {/* Businessman Pass */}
+                  <div
+                    onClick={() => {
+                      setSelectedCategory('Business Passes');
+                      const el = document.getElementById('explore-coupons-section');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.04)',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      borderRadius: '12px',
+                      padding: '12px 14px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s'
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff' }}>💼 Business Man Pass</div>
+                      <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginTop: '2px' }}>Pitch Live • Stall & Directory</div>
+                    </div>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#f6c042' }}>₹499 / mo ➔</span>
+                  </div>
+                </div>
+
+                {/* Trust Footer */}
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  borderTop: '1px dashed rgba(212, 175, 55, 0.3)',
+                  paddingTop: '12px',
+                  fontSize: '0.76rem',
+                  color: '#9ca3af'
+                }}>
+                  <span>Ticket Size: <strong style={{ color: '#f6c042' }}>₹5K to ₹500 Cr+</strong></span>
+                  <span style={{ color: '#4ade80', fontWeight: 700 }}>● Instant QR Pass</span>
+                </div>
+              </motion.div>
             </div>
+
           </div>
         </div>
       </section>
@@ -797,57 +743,47 @@ export default function App() {
             color: '#9ca3af',
             marginTop: '6px'
           }}>
-            Handpicked offers to help you build your dreams, upgrade your lifestyle and celebrate more.
+            Select your summit role: Free VIP admission for Investors (₹0) or official Pitch & Exhibition Pass for Business Founders.
           </p>
         </div>
 
-        {/* Category Filters with sliding active indicator */}
+        {/* Category Filters with sliding active indicator: ONLY Investors & Business Man */}
         <div style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '10px',
+          gap: '12px',
           flexWrap: 'wrap',
           marginBottom: '28px',
           paddingBottom: '4px'
         }}>
-          {['All Categories', 'Property', 'Construction', 'Gifts', 'Courses', 'Festival Offers'].map((cat) => {
-            const active = selectedCategory.toLowerCase() === cat.toLowerCase() ||
-              (cat === 'Property' && selectedCategory === 'Villas') ||
-              (cat === 'Gifts' && selectedCategory === 'Plots & Land') ||
-              (cat === 'Festival Offers' && selectedCategory === 'All Categories' && cat === 'All Categories');
+          {[
+            { label: 'All Passes', value: 'All Categories' },
+            { label: '🎟️ Investors (Free ₹0)', value: 'Investor Passes' },
+            { label: '💼 Business Man (Paid)', value: 'Business Passes' }
+          ].map((cat) => {
+            const active = selectedCategory.toLowerCase() === cat.value.toLowerCase();
             return (
               <motion.button
-                key={cat}
+                key={cat.value}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => {
-                  if (cat === 'Property') setSelectedCategory('Villas');
-                  else if (cat === 'Festival Offers') setSelectedCategory('All Categories');
-                  else setSelectedCategory(cat);
-                }}
+                onClick={() => setSelectedCategory(cat.value)}
                 style={{
                   position: 'relative',
-                  background: (selectedCategory === cat || (cat === 'Property' && selectedCategory === 'Villas'))
+                  background: active
                     ? 'linear-gradient(135deg, #f6c042 0%, #ca8a04 100%)'
                     : 'rgba(255, 255, 255, 0.04)',
-                  color: (selectedCategory === cat || (cat === 'Property' && selectedCategory === 'Villas'))
-                    ? '#000000'
-                    : '#d1d5db',
-                  border: (selectedCategory === cat || (cat === 'Property' && selectedCategory === 'Villas'))
-                    ? '1px solid #f6c042'
-                    : '1px solid rgba(255, 255, 255, 0.08)',
-                  borderRadius: '24px',
-                  padding: '7px 18px',
-                  fontSize: '0.82rem',
-                  fontWeight: (selectedCategory === cat || (cat === 'Property' && selectedCategory === 'Villas')) ? 700 : 500,
+                  color: active ? '#000000' : '#d1d5db',
+                  border: active ? '1px solid #f6c042' : '1px solid rgba(255, 255, 255, 0.1)',
+                  borderRadius: '30px',
+                  padding: '9px 20px',
+                  fontSize: '0.86rem',
+                  fontWeight: 700,
                   cursor: 'pointer',
-                  boxShadow: (selectedCategory === cat || (cat === 'Property' && selectedCategory === 'Villas'))
-                    ? '0 4px 16px rgba(246, 192, 66, 0.35)'
-                    : 'none',
-                  transition: 'all 0.2s ease'
+                  boxShadow: active ? '0 4px 18px rgba(246, 192, 66, 0.35)' : 'none'
                 }}
               >
-                <span>{cat}</span>
+                {cat.label}
               </motion.button>
             );
           })}
@@ -1026,7 +962,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Overview & Story - About 1ticket (Matching User Reference Design) */}
+      {/* Overview & Story - About 1meet Change Life */}
       <section
         id="overview-story-section"
         style={{
@@ -1060,7 +996,7 @@ export default function App() {
               letterSpacing: '-0.01em',
               lineHeight: 1.15
             }}>
-              ABOUT <span className="gold-gradient-text">1TICKET</span>
+              ABOUT <span className="gold-gradient-text">1MEET</span>
             </h2>
 
             <div style={{
@@ -1071,19 +1007,19 @@ export default function App() {
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.65)'
             }}>
               <p style={{ fontSize: '0.94rem', color: '#e5e7eb', lineHeight: 1.7, margin: '0 0 16px' }}>
-                Presented by <strong style={{ color: '#f6c042', fontWeight: 700 }}>1ticket</strong>, your destination for exclusive promotional passes, exciting offers, and extraordinary opportunities.
+                Presented by <strong style={{ color: '#f6c042', fontWeight: 700 }}>1meet Change Life</strong>, India's premier summit and dealmaking network where capital allocators and high-impact businesses converge.
               </p>
               <p style={{ fontSize: '0.91rem', color: '#9ca3af', lineHeight: 1.7, margin: '0 0 16px' }}>
-                Created with a vision to make discovering special offers more convenient and rewarding, 1ticket brings together a curated range of promotional campaigns spanning property benefits, luxury gifts, construction offers, festive specials, and unique learning experiences.
+                Created with a transformative vision to eliminate middlemen and traditional brokerage barriers, 1meet enables verified businesses — from neighborhood vendors and regional retailers to high-growth tech innovators and industrial manufacturers — to pitch directly to active angel investors and venture funds allocating from ₹5,000 to ₹500 Cr+.
               </p>
               <p style={{ fontSize: '0.91rem', color: '#9ca3af', lineHeight: 1.7, margin: '0 0 16px' }}>
-                From exploring exclusive villa and plot promotions to discovering exciting gift campaigns and special festival offers, 1ticket delivers a premium digital experience where customers can explore opportunities, understand the benefits, and access eligible passes with ease.
+                With a strict <strong style={{ color: '#4ade80' }}>0% Commission policy</strong>, every single rupee of capital pledged during our summits goes straight into enterprise growth, inventory expansion, and technological scale.
               </p>
               <p style={{ fontSize: '0.91rem', color: '#9ca3af', lineHeight: 1.7, margin: '0 0 24px' }}>
-                Whether you are looking for an exciting promotional offer, a special gift opportunity, or a valuable deal for your next big decision, 1ticket makes every discovery feel special through a seamless, customer-focused experience.
+                Through an orchestrated 4-tier ecosystem — <strong style={{ color: '#f6c042' }}>Investors (Free Pass)</strong>, <strong style={{ color: '#f6c042' }}>Business Owners (Paid Pass)</strong>, <strong style={{ color: '#f6c042' }}>Coordinators</strong>, and <strong style={{ color: '#f6c042' }}>Admins</strong> — 1meet creates an authentic, transparent bridge for sustainable growth.
               </p>
 
-              {/* 2x2 Feature Highlights (Matching exact screenshot cards) */}
+              {/* 2x2 Feature Highlights */}
               <div className="story-highlights-grid">
                 <div style={{
                   background: 'rgba(255, 255, 255, 0.02)',
@@ -1101,10 +1037,10 @@ export default function App() {
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase'
                   }}>
-                    Exclusive Promotional Offers
+                    0% Brokerage & Commission
                   </h4>
                   <p style={{ fontSize: '0.8rem', color: '#9ca3af', lineHeight: 1.5, margin: 0 }}>
-                    Discover exciting passes, special campaigns, and offers across multiple categories.
+                    Keep 100% of your capital. 1meet takes zero fees or cut from any direct investments closed on the platform.
                   </p>
                 </div>
 
@@ -1124,10 +1060,10 @@ export default function App() {
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase'
                   }}>
-                    Premium Digital Experience
+                    Ticket Sizes: ₹5K to ₹500 Cr+
                   </h4>
                   <p style={{ fontSize: '0.8rem', color: '#9ca3af', lineHeight: 1.5, margin: 0 }}>
-                    Explore offers, access pass details, and follow redemption instructions through one convenient platform.
+                    From micro seed funding for micro-enterprises to institutional growth rounds for large manufacturers.
                   </p>
                 </div>
 
@@ -1147,10 +1083,10 @@ export default function App() {
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase'
                   }}>
-                    Transparent Offer Details
+                    Free Passes for Capital Allocators
                   </h4>
                   <p style={{ fontSize: '0.8rem', color: '#9ca3af', lineHeight: 1.5, margin: 0 }}>
-                    Understand pass values, eligibility requirements, validity periods, and applicable terms before making a purchase.
+                    Zero friction for active angel investors, venture funds, and HNIs with exclusive VIP deal lounge access.
                   </p>
                 </div>
 
@@ -1170,15 +1106,15 @@ export default function App() {
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase'
                   }}>
-                    Extraordinary Opportunities
+                    Guaranteed Live Pitch Opportunities
                   </h4>
                   <p style={{ fontSize: '0.8rem', color: '#9ca3af', lineHeight: 1.5, margin: 0 }}>
-                    Discover property-related benefits, construction promotions, gift campaigns, and learning experiences, subject to specific offer conditions.
+                    Business pass holders pitch on live summit stages, gain 24/7 directory presence, and exhibition stalls.
                   </p>
                 </div>
               </div>
 
-              {/* Endless Possibilities Tag */}
+              {/* Tagline Banner */}
               <div style={{
                 background: 'rgba(246, 192, 66, 0.06)',
                 border: '1px solid rgba(246, 192, 66, 0.25)',
@@ -1198,10 +1134,10 @@ export default function App() {
                   gap: '8px'
                 }}>
                   <Sparkles size={16} color="#f6c042" />
-                  <span>One Ticket. Endless Possibilities.</span>
+                  <span>1meet. Change Life.</span>
                 </h4>
                 <p style={{ fontSize: '0.84rem', color: '#d1d5db', lineHeight: 1.6, margin: 0 }}>
-                  At 1ticket, every offer begins with an opportunity to discover something special. Explore the possibilities, choose the offer that suits you, and experience a smarter way to discover promotions.
+                  At 1meet, one handshake can change everything. Join thousands of visionary leaders and capital providers shaping India’s future.
                 </p>
               </div>
             </div>
@@ -1386,32 +1322,32 @@ export default function App() {
           }}>
             {[
               {
-                q: 'What is 1ticket and how do promotional campaigns work?',
-                a: '1ticket is an authentic digital discovery and ticketing platform for exclusive promotional campaigns, lucky dip opportunities, and special festive offers. Customers can explore curated campaigns spanning property benefits, luxury gifts, construction promotions, and art workshops, then purchase digital passes with transparent terms.'
+                q: 'What is 1meet Change Life and how do summits work?',
+                a: '1meet is India’s premier capital networking platform connecting verified businesses directly with active investors allocating from ₹5,000 to ₹500 Cr+. Investors get free VIP passes, while business founders get guaranteed live pitching slots with 0% brokerage.'
               },
               {
-                q: 'Will I receive my QR pass and booking receipt immediately?',
-                a: 'Yes, immediately! As soon as payment is confirmed, your digital pass featuring a unique QR code is displayed on your screen and simultaneously sent to your registered email address via Nodemailer. You can also view or save your voucher passes anytime under "My Passes".'
+                q: 'Are Investor passes really 100% free?',
+                a: 'Yes. Accredited investors, angels, and venture funds receive complimentary VIP entry (₹0) to evaluate curated deals, attend private presentations, and conduct 1-on-1 handshakes.'
               },
               {
-                q: 'How does the Lucky Dip Villa & Promotional Draw work?',
-                a: 'Participation in draw-based campaigns (such as the Lucky Dip Villa Pass) is confirmed upon purchasing your pass. The official, transparent draw takes place at White House Convention on the announced date. All verified ticket codes are entered into the draw, and winners are contacted via registered email and phone.'
+                q: 'What is included in the Business Man Summit Pass?',
+                a: 'The Business Man Pass (₹499) gives entrepreneurs a guaranteed live pitching slot before active investors, an on-ground exhibition stall, 24/7 business directory visibility, and access to private deal pods.'
               },
               {
-                q: 'Can I purchase passes for multiple guests or family members?',
-                a: 'Yes! When purchasing more than 1 pass, our checkout automatically prompts you for the names and mobile numbers of all individual attendees so that distinct, verified passes are generated for each guest.'
+                q: 'Can I register multiple founders or executive team members?',
+                a: 'Yes! When registering multiple passes, our checkout prompts you for the names and contact details of all co-founders and team delegates so each attendee receives a distinct, verified QR credential.'
               },
               {
-                q: 'How do I redeem my pass at the venue on event day?',
-                a: 'Simply present your QR pass on your mobile phone or printout at the counter or gate. Our ground coordinators scan and verify the voucher in real-time using high-speed camera scanners for instant entry verification.'
+                q: 'How does check-in work on summit day?',
+                a: 'Simply present your digital pass QR on your mobile phone or printout at the registration counter. Dedicated summit Coordinators scan and verify your pass in real-time for fast-track badge collection.'
               },
               {
                 q: 'Which payment methods are accepted and is transaction data secure?',
-                a: 'We support all major payment methods including UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, and NetBanking through Razorpay’s 256-bit bank-grade SSL encrypted gateway. Transactions are 100% safe and verified.'
+                a: 'We support all major payment methods including UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, and NetBanking through bank-grade 256-bit SSL encrypted gateways.'
               },
               {
-                q: 'Who do I contact if I have questions or need assistance?',
-                a: 'Our dedicated customer care team is available via direct helpline at +91 79899 38718 and email at 1ticket0308@gmail.com. You can also visit our venue desk at White House Convention, Mahabubnagar.'
+                q: 'Who do I contact if I have questions or need summit assistance?',
+                a: 'Our dedicated summit desk is available via direct helpline at +91 79899 38718 and email at support@1meet.com. You can also visit our registration counter at the summit venue.'
               }
             ].map((faq, idx) => {
               const isOpen = !!openHomeFaqs[idx];
@@ -1653,9 +1589,9 @@ export default function App() {
       {isSignInOpen && (
         <div className="modal-overlay" onClick={() => setIsSignInOpen(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '420px', padding: '28px' }}>
-            <h3 style={{ fontSize: '1.35rem', color: '#ffffff', marginBottom: '8px' }}>Sign In to 1ticket</h3>
+            <h3 style={{ fontSize: '1.35rem', color: '#ffffff', marginBottom: '8px' }}>Sign In to 1meet</h3>
             <p style={{ color: '#9ca3af', fontSize: '0.82rem', marginBottom: '20px' }}>
-              Access your lucky dip coupon vouchers, booking benefits, and saved offers.
+              Access your verified summit passes, live pitch slots, and dealmaker credentials.
             </p>
             <input
               type="email"

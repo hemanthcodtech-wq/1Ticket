@@ -32,9 +32,9 @@ export default function ExploreCouponsPage({
   const [selectedOfferType, setSelectedOfferType] = useState('All');
   const [priceSort, setPriceSort] = useState('featured'); // 'featured' | 'price-asc' | 'price-desc'
 
-  // Extract unique categories and offer types
-  const categories = ['All', ...Array.from(new Set(coupons.map(c => c.category).filter(Boolean)))];
-  const offerTypes = ['All', ...Array.from(new Set(coupons.map(c => c.offer_type).filter(Boolean)))];
+  // Extract unique categories: Only Investor Passes and Business Passes
+  const categories = ['All', 'Investor Passes', 'Business Passes'];
+  const offerTypes = ['All', 'Free VIP Admission', 'Live Pitch & Exhibition'];
 
   // Category Icon helper
   const getCategoryIcon = (cat) => {

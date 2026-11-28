@@ -46,17 +46,21 @@ export default function Footer({ onNavigate, onOpenLegal }) {
             <div
               onClick={() => onNavigate('home')}
               style={{
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px',
                 cursor: 'pointer',
-                marginBottom: '14px'
+                marginBottom: '16px'
               }}
             >
               <img
-                src="/logo.png"
-                alt="1ticket"
-                style={{ height: '36px', width: 'auto', objectFit: 'contain' }}
+                src="/meet.png"
+                alt="1meet Change Life"
+                style={{
+                  height: '46px',
+                  width: 'auto',
+                  objectFit: 'contain',
+                  filter: 'drop-shadow(0 2px 10px rgba(246, 192, 66, 0.4))'
+                }}
               />
             </div>
             <p style={{
@@ -65,7 +69,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
               lineHeight: 1.6,
               marginBottom: '16px'
             }}>
-              Your premier destination for verified real estate passes, festive promotions, lifestyle draws, and high-value booking benefits.
+              1meet Change Life — India's premier summit connecting verified businesses directly with active investors with 0% commission.
             </p>
             <div style={{
               display: 'inline-flex',
@@ -93,7 +97,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
               marginBottom: '14px',
               letterSpacing: '0.02em'
             }}>
-              Explore 1ticket
+              Explore 1meet
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <li>
@@ -159,7 +163,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}
                 >
                   <ChevronRight size={13} color="#f6c042" />
-                  <span>How 1ticket Works</span>
+                  <span>How 1meet Works</span>
                 </button>
               </li>
               <li>
@@ -289,7 +293,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#d1d5db' }}>
                 <Mail size={15} color="#f6c042" />
-                <span>support@1ticket.com</span>
+                <span>support@1meet.com</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#d1d5db' }}>
                 <Phone size={15} color="#f6c042" />
@@ -316,7 +320,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
           color: '#6b7280'
         }}>
           <div>
-            © {new Date().getFullYear()} 1ticket. All rights reserved. Built with Neon Serverless Postgres.
+            © {new Date().getFullYear()} 1meet Change Life. All rights reserved. Built with Neon Serverless Postgres.
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <span
