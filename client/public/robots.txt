@@ -1,0 +1,22 @@
+# https://www.robotstxt.org/robotstxt.html
+# Robots.txt for 1meet - Change Life (https://www.1meet.in)
+
+User-agent: *
+Allow: /
+Allow: /meet.png
+Allow: /logo.png
+Allow: /hero-summit.jpg
+Allow: /coupons/
+
+# Disallow private/admin endpoints
+Disallow: /#admin
+Disallow: /#admin/
+Disallow: /#admin/coupons
+Disallow: /#admin/coordinators
+Disallow: /#admin/reports
+Disallow: /#coordinator
+Disallow: /api/admin/
+Disallow: /api/coordinators/
+
+# Sitemap location
+Sitemap: https://www.1meet.in/sitemap.xml

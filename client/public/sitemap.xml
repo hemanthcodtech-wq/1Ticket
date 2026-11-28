@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Primary Landing & Summit Homepage -->
+  <url>
+    <loc>https://www.1meet.in/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.1meet.in/meet.png</image:loc>
+      <image:title>1meet Change Life Official Logo</image:title>
+      <image:caption>1meet - The Ultimate Business &amp; Investor Summit Platform</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.1meet.in/hero-summit.jpg</image:loc>
+      <image:title>1meet Executive Summit Stage</image:title>
+      <image:caption>Where Vision Meets Capital - 0% Commission Direct Deals</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Passes & Summit Offerings -->
+  <url>
+    <loc>https://www.1meet.in/#explore</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.1meet.in/coupons/pass_investor.jpg</image:loc>
+      <image:title>1meet Investor VIP Pass</image:title>
+      <image:caption>Free VIP Admission (₹0) for Active Angel Investors &amp; VCs</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.1meet.in/coupons/pass_businessman.jpg</image:loc>
+      <image:title>1meet Business Man Summit Pass</image:title>
+      <image:caption>Official Business Pitch, Exhibition Stall &amp; Networking Pass</image:caption>
+    </image:image>
+  </url>
+
+  <!-- How It Works (4-Role Framework & Deal Flow) -->
+  <url>
+    <loc>https://www.1meet.in/#how-it-works</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- FAQs & Contact Support -->
+  <url>
+    <loc>https://www.1meet.in/#faq</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Pass Booking & Verification Desk -->
+  <url>
+    <loc>https://www.1meet.in/#my-tickets</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

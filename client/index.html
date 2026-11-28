@@ -2,14 +2,124 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>1meet — CHANGE LIFE | The Ultimate Summit Platform</title>
-    <meta name="description" content="Investors (₹5,000 to ₹500 Cr) meet verified businesses. Free investor passes, paid business passes, 0% commission direct deals." />
+    <title>1meet — CHANGE LIFE | Where Vision Meets Capital | Official Summit</title>
+    
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="1meet — CHANGE LIFE | Where Vision Meets Capital | Official Summit" />
+    <meta name="description" content="Connect directly at 1meet Summit. Investors (₹5,000 to ₹500 Cr+) meet verified business founders with 0% brokerage or commission. Claim Free Investor Passes (₹0) and Official Business Passes." />
+    <meta name="keywords" content="1meet, 1meet Change Life, 1meet.in, business summit, investor pass, startup funding, angel investors, business pitch, dealmaking, zero commission summit, business networking India" />
+    <meta name="author" content="1meet Platforms" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://www.1meet.in/" />
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/png" href="/meet.png" />
+    <link rel="apple-touch-icon" href="/meet.png" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.1meet.in/" />
+    <meta property="og:site_name" content="1meet — CHANGE LIFE" />
+    <meta property="og:title" content="1meet — CHANGE LIFE | Where Vision Meets Capital" />
+    <meta property="og:description" content="Investors (₹5,000 to ₹500 Cr) meet verified businesses with 0% commission. Claim Free Investor VIP Passes (₹0) & Business Passes now." />
+    <meta property="og:image" content="https://www.1meet.in/hero-summit.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="1meet Executive Summit Stage" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.1meet.in/" />
+    <meta name="twitter:title" content="1meet — CHANGE LIFE | Where Vision Meets Capital" />
+    <meta name="twitter:description" content="Investors (₹5,000 to ₹500 Cr) meet verified businesses with 0% commission. Free investor passes, paid business passes." />
+    <meta name="twitter:image" content="https://www.1meet.in/hero-summit.jpg" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#07090e" />
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Schema.org JSON-LD Structured Data for Google Indexing -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.1meet.in/#organization",
+          "name": "1meet — Change Life",
+          "url": "https://www.1meet.in/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.1meet.in/meet.png"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-9396430548",
+            "contactType": "customer service",
+            "email": "1meetchangelife@gmail.com",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "hi", "te"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.1meet.in/#website",
+          "url": "https://www.1meet.in/",
+          "name": "1meet",
+          "publisher": {
+            "@id": "https://www.1meet.in/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://www.1meet.in/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Event",
+          "@id": "https://www.1meet.in/#summit-event",
+          "name": "1meet Executive Summit — Change Life",
+          "description": "Premier business and investment summit connecting angel investors (₹5K to ₹500 Cr+) with verified businesses under a 0% commission framework.",
+          "image": [
+            "https://www.1meet.in/hero-summit.jpg",
+            "https://www.1meet.in/coupons/pass_investor.jpg",
+            "https://www.1meet.in/coupons/pass_businessman.jpg"
+          ],
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "organizer": {
+            "@id": "https://www.1meet.in/#organization"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Investor VIP Pass",
+              "price": "0",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.1meet.in/#explore",
+              "validFrom": "2026-01-01"
+            },
+            {
+              "@type": "Offer",
+              "name": "Business Man Summit Pass",
+              "price": "499",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.1meet.in/#explore",
+              "validFrom": "2026-01-01"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

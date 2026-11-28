@@ -143,6 +143,8 @@ const upload = multer({
 
 // Middlewares: Allow official production frontend URLs and local origins
 const allowedOrigins = [
+  'https://www.1meet.in',
+  'https://1meet.in',
   'https://1-ticket-nqxo.vercel.app',
   'https://1-ticket.vercel.app',
   process.env.FRONTEND_URL,
@@ -158,6 +160,7 @@ app.use(cors({
     if (!origin) return callback(null, true);
     if (
       allowedOrigins.includes(origin) ||
+      origin.endsWith('.1meet.in') ||
       origin.endsWith('.vercel.app') ||
       origin.startsWith('http://localhost:')
     ) {
@@ -234,16 +237,79 @@ export function requireAdmin(req, res, next) {
 }
 
 // ==========================================
-// 1. HEALTH & SYSTEM ROUTES
+// 1. HEALTH, SEO & SYSTEM ROUTES
 // ==========================================
 app.get('/api/health', (req, res) => {
   const dbStatus = getDbStatus();
   res.json({
     status: 'ok',
-    service: '1ticket-api',
+    service: '1meet-api',
+    domain: 'https://www.1meet.in',
     timestamp: new Date().toISOString(),
     database: dbStatus
   });
+});
+
+// Dynamic robots.txt
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send(`# Robots.txt for 1meet - Change Life (https://www.1meet.in)
+User-agent: *
+Allow: /
+Allow: /meet.png
+Allow: /logo.png
+Allow: /hero-summit.jpg
+Allow: /coupons/
+
+Disallow: /#admin
+Disallow: /#admin/
+Disallow: /#coordinator
+Disallow: /api/admin/
+Disallow: /api/coordinators/
+
+Sitemap: https://www.1meet.in/sitemap.xml
+`);
+});
+
+// Dynamic sitemap.xml
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.1meet.in/</loc>
+    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.1meet.in/meet.png</image:loc>
+      <image:title>1meet Change Life Official Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.1meet.in/hero-summit.jpg</image:loc>
+      <image:title>1meet Executive Summit Stage</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.1meet.in/#explore</loc>
+    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.1meet.in/#how-it-works</loc>
+    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.1meet.in/#faq</loc>
+    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>`);
 });
 
 // ==========================================

@@ -83,36 +83,36 @@ export async function sendCouponConfirmationEmail({
     : '';
 
   const mailOptions = {
-    from: `"1ticket Official" <${process.env.EMAIL_USER || 'no-reply@1ticket.com'}>`,
+    from: `"1meet Official" <${process.env.EMAIL_USER || '1meetchangelife@gmail.com'}>`,
     to: customerEmail,
-    subject: `🎟️ Your 1ticket Exclusive Coupon Confirmed: ${couponTitle} [${ticketCode}]`,
+    subject: `🎟️ Your 1meet Summit Pass Confirmed: ${couponTitle} [${ticketCode}]`,
     html: `
       <div style="background-color: #060709; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #ffffff;">
         <div style="max-width: 620px; margin: 0 auto; background-color: #0d1017; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.8);">
           
           {/* Header Banner */}
           <div style="background: linear-gradient(135deg, #f6c042 0%, #eab308 50%, #ca8a04 100%); padding: 24px; text-align: center; color: #000000;">
-            <div style="font-size: 11px; letter-spacing: 0.15em; font-weight: 800; text-transform: uppercase; margin-bottom: 4px;">OFFICIAL 1TICKET VERIFIED VOUCHER</div>
-            <h1 style="margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.02em;">BOOKING CONFIRMED</h1>
-            <p style="margin: 6px 0 0; font-weight: 600; font-size: 13px; opacity: 0.9;">Durgashtami Festive Special • Exclusive Pass</p>
+            <div style="font-size: 11px; letter-spacing: 0.15em; font-weight: 800; text-transform: uppercase; margin-bottom: 4px;">OFFICIAL 1MEET SUMMIT PASS</div>
+            <h1 style="margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.02em;">PASS CONFIRMED</h1>
+            <p style="margin: 6px 0 0; font-weight: 600; font-size: 13px; opacity: 0.9;">Where Vision Meets Capital • 0% Commission</p>
           </div>
 
           <div style="padding: 28px;">
             <p style="font-size: 16px; color: #ffffff; margin-top: 0;">Dear <strong>${customerName}</strong>,</p>
             <p style="color: #9ca3af; line-height: 1.6; font-size: 14px;">
-              Your payment has been successfully verified! Below is your official digital coupon pass and QR code for entry and benefit redemption.
+              Your pass has been successfully verified! Below is your official digital summit pass and QR code for event entry and 1-on-1 deal pod access.
             </p>
             
             {/* Coupon Card Container */}
             <div style="background: #11141f; border: 2px dashed #f6c042; border-radius: 12px; padding: 22px; margin: 24px 0; text-align: center;">
               
               <div style="display: inline-block; background: #060709; padding: 12px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.35); margin-bottom: 16px;">
-                <img src="${qrUrl}" alt="Coupon QR Code" style="width: 160px; height: 160px; display: block; margin: 0 auto;" />
+                <img src="${qrUrl}" alt="Pass QR Code" style="width: 160px; height: 160px; display: block; margin: 0 auto;" />
                 <span style="display: block; color: #9ca3af; font-size: 10px; margin-top: 6px; letter-spacing: 0.05em;">SCAN TO VERIFY AT VENUE</span>
               </div>
 
               <div style="margin-bottom: 14px;">
-                <span style="color: #9ca3af; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; display: block;">VOUCHER SERIAL CODE</span>
+                <span style="color: #9ca3af; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; display: block;">PASS SERIAL CODE</span>
                 <span style="color: #f6c042; font-family: monospace; font-size: 22px; font-weight: 800; letter-spacing: 0.08em;">${ticketCode}</span>
               </div>
 
@@ -144,17 +144,17 @@ export async function sendCouponConfirmationEmail({
 
             <div style="background: rgba(246, 192, 66, 0.08); border-left: 3px solid #f6c042; padding: 12px 14px; border-radius: 0 6px 6px 0; margin-bottom: 20px;">
               <p style="margin: 0; color: #fef08a; font-size: 12.5px; line-height: 1.5;">
-                ⚡ <strong>Redemption Instructions:</strong> Present this email or QR pass to the authorized coordinator at the check-in desk. Our scanner will verify and stamp your voucher instantly.
+                ⚡ <strong>Entry Instructions:</strong> Present this email or QR pass to the authorized coordinator at the summit check-in desk.
               </p>
             </div>
 
             <p style="color: #6b7280; font-size: 12px; line-height: 1.5; margin: 0;">
-              You can also view, save, and download your passes anytime at <strong style="color: #ffffff;">http://localhost:5174/#my-coupons</strong> using your email (<strong>${customerEmail}</strong>) and phone (<strong>${customerPhone}</strong>).
+              You can also view and download your passes anytime at <strong style="color: #ffffff;"><a href="https://www.1meet.in/#my-tickets" style="color: #f6c042;">https://www.1meet.in</a></strong> using your email (<strong>${customerEmail}</strong>).
             </p>
           </div>
 
           <div style="background-color: #080a0f; padding: 16px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: #6b7280;">
-            © 2026 1ticket Platforms • Verified by Neon PostgreSQL & Express
+            © 2026 1meet Platforms • Helpline: +91 93964 30548 • 1meetchangelife@gmail.com
           </div>
         </div>
       </div>
