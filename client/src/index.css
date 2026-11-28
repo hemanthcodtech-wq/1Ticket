@@ -637,66 +637,17 @@ html, body {
     margin-bottom: 20px !important;
   }
 
+  /* Hide Deal size metrics, CTA buttons, and Search filter bar on mobile per request */
   .hero-metrics-row {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 8px !important;
-    margin-bottom: 22px !important;
-  }
-
-  .hero-metric-pill {
-    padding: 8px 10px !important;
-    text-align: center;
-  }
-
-  .hero-metric-pill span:first-child {
-    font-size: 0.92rem !important;
-  }
-
-  .hero-metric-pill span:last-child {
-    font-size: 0.58rem !important;
-  }
-
-  .hero-cta-buttons {
-    flex-direction: column !important;
-    gap: 10px !important;
-    margin-bottom: 24px !important;
-  }
-
-  .hero-primary-btn,
-  .hero-secondary-btn {
-    width: 100% !important;
-    justify-content: center !important;
-    padding: 13px 20px !important;
-    font-size: 0.92rem !important;
-  }
-
-  .hero-search-wrapper {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    padding: 12px !important;
-    gap: 10px !important;
-    background: rgba(10, 12, 18, 0.96) !important;
-  }
-
-  .hero-search-wrapper input,
-  .hero-search-wrapper select {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(212, 175, 55, 0.25) !important;
-    border-radius: 8px !important;
-    padding: 10px 12px !important;
-    font-size: 0.86rem !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  .hero-search-vert-divider {
     display: none !important;
   }
 
-  .hero-search-wrapper button {
-    width: 100% !important;
-    padding: 12px !important;
+  .hero-cta-buttons {
+    display: none !important;
+  }
+
+  .hero-search-wrapper {
+    display: none !important;
   }
 
   .hero-right-card-wrap {
@@ -707,6 +658,50 @@ html, body {
     max-width: 100% !important;
     width: 100% !important;
     padding: 20px 18px !important;
+  }
+
+  /* Explore Passes Page Mobile Responsive Enhancements */
+  .explore-main-content-wrap {
+    padding: 0 14px !important;
+    margin-top: 20px !important;
+  }
+
+  .explore-filter-card {
+    padding: 16px 14px !important;
+    margin-bottom: 20px !important;
+    border-radius: 12px !important;
+  }
+
+  .explore-filter-top-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .explore-search-input-box {
+    width: 100% !important;
+    min-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .explore-dropdown-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .explore-dropdown-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+
+  .explore-dropdown-item select {
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .hero-search-bar {

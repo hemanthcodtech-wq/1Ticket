@@ -125,7 +125,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
                   onClick={() => {
                     onNavigate('home');
                     setTimeout(() => {
-                      const el = document.getElementById('explore-coupons-section');
+                      const el = document.getElementById('explore-passes-section');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }, 50);
                   }}
@@ -188,7 +188,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('my-coupons')}
+                  onClick={() => onNavigate('my-passes')}
                   style={{
                     background: 'transparent',
                     color: '#9ca3af',
@@ -247,10 +247,9 @@ export default function Footer({ onNavigate, onOpenLegal }) {
                 { id: 'privacy', name: 'Privacy Policy' },
                 { id: 'refund', name: 'Refund & Cancellation' },
                 { id: 'disclaimer', name: 'Statutory Disclaimer' },
-                { id: 'coupon-policy', name: 'Pass Redemption Policy' },
+                { id: 'pass-policy', name: 'Summit Pass Policy' },
                 { id: 'cookie', name: 'Cookie Policy' },
-                { id: 'campaign-cancel', name: 'Campaign Cancellation' },
-                { id: 'shipping', name: 'Shipping & Delivery' }
+                { id: 'event-cancel', name: 'Summit Cancellation & Postponement' }
               ].map((policy) => (
                 <li key={policy.id}>
                   <button

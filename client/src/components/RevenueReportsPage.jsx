@@ -110,7 +110,7 @@ export default function RevenueReportsPage({ stats, bookings = [], onRefresh, lo
             {stats?.totalSold || 0}
           </div>
           <span style={{ fontSize: '0.74rem', color: '#9ca3af', marginTop: '8px', display: 'block' }}>
-            Customer vouchers allocated
+            Customer passs allocated
           </span>
         </div>
 
@@ -146,7 +146,7 @@ export default function RevenueReportsPage({ stats, bookings = [], onRefresh, lo
           </span>
         </div>
 
-        {/* Active Festive Offers */}
+        {/* Active Summit Passes */}
         <div style={{
           background: '#0d1017',
           border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -155,7 +155,7 @@ export default function RevenueReportsPage({ stats, bookings = [], onRefresh, lo
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
             <span style={{ fontSize: '0.76rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>
-              Active Festive Campaigns
+              Active Summit Passes
             </span>
             <div style={{
               width: '36px',
@@ -193,7 +193,7 @@ export default function RevenueReportsPage({ stats, bookings = [], onRefresh, lo
               Transactional Ledger & Nodemailer Dispatch Log
             </h3>
             <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: '#9ca3af' }}>
-              Real-time audit record of buyer checkout, customer mobile, and email voucher distribution
+              Real-time audit record of buyer checkout, customer mobile, and email pass distribution
             </p>
           </div>
 
@@ -202,7 +202,7 @@ export default function RevenueReportsPage({ stats, bookings = [], onRefresh, lo
             <button
               onClick={() => {
                 if (!bookings || bookings.length === 0) return;
-                const headers = ['Voucher Code', 'Customer Name', 'Customer Email', 'Mobile Number', 'Campaign Offer', 'Amount (INR)', 'Pass Count', 'Payment Status', 'Nodemailer Status', 'Date'];
+                const headers = ['Pass Code', 'Customer Name', 'Customer Email', 'Mobile Number', 'Campaign Offer', 'Amount (INR)', 'Pass Count', 'Payment Status', 'Nodemailer Status', 'Date'];
                 const rows = bookings.map(b => [
                   b.ticket_code || '',
                   `"${(b.customer_name || '').replace(/"/g, '""')}"`,
@@ -219,7 +219,7 @@ export default function RevenueReportsPage({ stats, bookings = [], onRefresh, lo
                 const encodedUri = encodeURI(csvContent);
                 const link = document.createElement('a');
                 link.setAttribute('href', encodedUri);
-                link.setAttribute('download', `1ticket_transactional_ledger_${new Date().toISOString().slice(0, 10)}.csv`);
+                link.setAttribute('download', `1meet_transactional_ledger_${new Date().toISOString().slice(0, 10)}.csv`);
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
@@ -280,7 +280,7 @@ export default function RevenueReportsPage({ stats, bookings = [], onRefresh, lo
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)', color: '#9ca3af' }}>
-                  <th style={{ padding: '12px 14px', fontWeight: 600 }}>Voucher Code</th>
+                  <th style={{ padding: '12px 14px', fontWeight: 600 }}>Pass Code</th>
                   <th style={{ padding: '12px 14px', fontWeight: 600 }}>Customer</th>
                   <th style={{ padding: '12px 14px', fontWeight: 600 }}>Mobile Number</th>
                   <th style={{ padding: '12px 14px', fontWeight: 600 }}>Campaign Offer</th>

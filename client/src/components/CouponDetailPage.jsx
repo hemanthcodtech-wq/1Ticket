@@ -51,8 +51,8 @@ export default function CouponDetailPage({
 
   // Pre-fill from localStorage if customer previously searched or booked
   useEffect(() => {
-    const savedEmail = localStorage.getItem('1ticket_customer_email') || '';
-    const savedPhone = localStorage.getItem('1ticket_customer_phone') || '';
+    const savedEmail = localStorage.getItem('1meet_customer_email') || '';
+    const savedPhone = localStorage.getItem('1meet_customer_phone') || '';
     if (savedEmail) setPrimaryEmail(savedEmail);
     if (savedPhone) setPrimaryPhone(savedPhone);
   }, []);
@@ -188,8 +188,8 @@ export default function CouponDetailPage({
 
           const bookingData = await bookingRes.json();
           if (bookingData.success) {
-            localStorage.setItem('1ticket_customer_email', primaryEmail.trim().toLowerCase());
-            localStorage.setItem('1ticket_customer_phone', cleanPrimaryPhone);
+            localStorage.setItem('1meet_customer_email', primaryEmail.trim().toLowerCase());
+            localStorage.setItem('1meet_customer_phone', cleanPrimaryPhone);
             setPaymentStep('confirmed');
             if (onBookingSuccess) {
               onBookingSuccess(bookingData.data);
@@ -199,7 +199,7 @@ export default function CouponDetailPage({
           }
         } catch (bookingErr) {
           console.error('Finalize booking error:', bookingErr);
-          setError('Payment succeeded but voucher confirmation had a network error. Your receipt is saved.');
+          setError('Payment succeeded but pass confirmation had a network error. Your receipt is saved.');
         } finally {
           setLoading(false);
         }
@@ -211,7 +211,7 @@ export default function CouponDetailPage({
           key: keyId,
           amount: order.amount,
           currency: order.currency || 'INR',
-          name: '1ticket Platforms',
+          name: '1meet Platforms',
           description: `${coupon.title} (${passCount} Pass${passCount > 1 ? 'es' : ''})`,
           image: '/logo.png',
           order_id: order.id,
@@ -310,7 +310,7 @@ export default function CouponDetailPage({
         <div className="coupon-detail-grid">
           
           {/* ========================================================= */}
-          {/* LEFT COLUMN: HERO BANNER, SPECS, FESTIVE PERKS, TABS      */}
+          {/* LEFT COLUMN: HERO BANNER, SPECS, SUMMIT PERKS, TABS      */}
           {/* ========================================================= */}
           <div className="coupon-detail-main-col" style={{ minWidth: 0, maxWidth: '100%', width: '100%', boxSizing: 'border-box' }}>
             {/* Visual Hero Image Card */}
@@ -362,7 +362,7 @@ export default function CouponDetailPage({
                     gap: '6px'
                   }}>
                     <Sparkles size={12} />
-                    <span>{coupon.badge || 'DURGASHTAMI SPECIAL'}</span>
+                    <span>{coupon.badge || 'SUMMIT PASS'}</span>
                   </div>
                   {coupon.offer_type && (
                     <div style={{
@@ -494,10 +494,10 @@ export default function CouponDetailPage({
                 <div>
                   <h3 style={{ fontSize: '1.15rem', color: '#ffffff', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <Sparkles size={18} color="#f6c042" />
-                    About This Festive Opportunity
+                    About This Summit Opportunity
                   </h3>
                   <p style={{ color: '#d1d5db', fontSize: '0.94rem', marginBottom: '20px', lineHeight: 1.7, wordBreak: 'break-word', overflowWrap: 'break-word' }}>
-                    {coupon.description || 'Celebrate with 1ticket exclusive vouchers. This pass grants priority entitlement to booking discounts, festive draws, and exclusive gifts upon on-site verification.'}
+                    {coupon.description || 'Join the premier 1meet executive summit. Connect directly with angel investors (₹5K to ₹500 Cr+) and verified business founders with 0% commission.'}
                   </p>
 
                   <h4 style={{ fontSize: '0.95rem', color: '#f6c042', margin: '18px 0 10px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
@@ -517,7 +517,7 @@ export default function CouponDetailPage({
                         <Zap size={16} /> Instant Email Delivery
                       </div>
                       <p style={{ color: '#9ca3af', fontSize: '0.78rem', margin: '4px 0 0' }}>
-                        Nodemailer dispatches your QR voucher with details instantly.
+                        Nodemailer dispatches your QR pass with details instantly.
                       </p>
                     </div>
                     <div style={{ background: '#11141e', padding: '12px 14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
@@ -547,13 +547,13 @@ export default function CouponDetailPage({
                   </h3>
                   <ul style={{ paddingLeft: '20px', color: '#d1d5db', fontSize: '0.92rem' }}>
                     <li style={{ marginBottom: '10px' }}>
-                      <strong style={{ color: '#f6c042' }}>Official 1ticket Voucher Pass:</strong> Downloadable and printable PNG pass with crisp QR code.
+                      <strong style={{ color: '#f6c042' }}>Official 1meet Summit Pass:</strong> Downloadable and printable PNG pass with crisp QR code.
                     </li>
                     <li style={{ marginBottom: '10px' }}>
                       <strong style={{ color: '#f6c042' }}>Guaranteed Redemption Status:</strong> Scannable only once by authorized coordinator staff to prevent unauthorized duplication.
                     </li>
                     <li style={{ marginBottom: '10px' }}>
-                      <strong style={{ color: '#f6c042' }}>Email Confirmation with Voucher:</strong> Immediate backup sent directly to your registered inbox.
+                      <strong style={{ color: '#f6c042' }}>Email Confirmation with Pass:</strong> Immediate backup sent directly to your registered inbox.
                     </li>
                     <li style={{ marginBottom: '10px' }}>
                       <strong style={{ color: '#f6c042' }}>Wallet Access:</strong> Retrieve anytime from the "My Passes" navigation bar using your email & mobile number.
@@ -873,7 +873,7 @@ export default function CouponDetailPage({
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', color: '#9ca3af', marginBottom: '10px' }}>
                     <span>Convenience / Platform Fee</span>
-                    <span style={{ color: '#22c55e' }}>FREE (Festive Promo)</span>
+                    <span style={{ color: '#22c55e' }}>FREE (Investor Pass)</span>
                   </div>
                   <div style={{
                     display: 'flex',

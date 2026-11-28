@@ -250,7 +250,7 @@ export default function CoordinatorsManagementPage({
                 <input
                   type="email"
                   required
-                  placeholder="e.g. rahul.coord@1ticket.com"
+                  placeholder="e.g. rahul.coord@1meet.in"
                   value={newCoord.email}
                   onChange={(e) => setNewCoord({ ...newCoord, email: e.target.value })}
                   style={{

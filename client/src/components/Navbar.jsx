@@ -38,10 +38,10 @@ export default function Navbar({
 
   const navLinks = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'explore', label: 'Explore Offers', icon: Compass },
+    { id: 'explore', label: 'Explore Passes', icon: Compass },
     { id: 'how-it-works', label: 'How It Works', icon: Layers },
     { id: 'faq', label: 'FAQ', icon: HelpCircle },
-    { id: 'my-coupons', label: 'My Passes', icon: Ticket }
+    { id: 'my-passes', label: 'My Passes', icon: Ticket }
   ];
 
   return (
@@ -179,7 +179,7 @@ export default function Navbar({
             }}
           >
             <Sparkles size={14} />
-            <span>Explore Offers</span>
+            <span>Explore Passes</span>
           </motion.button>
 
           {/* Desktop Staff Portal Button */}

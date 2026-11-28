@@ -47,7 +47,7 @@ export default function AdminDashboard({ user, token, onLogout, onReturnHome }) 
         return page;
       }
     }
-    const saved = localStorage.getItem('1ticket_admin_page');
+    const saved = localStorage.getItem('1meet_admin_page');
     if (saved && ['revenue', 'coupons', 'bookings', 'scanner', 'coordinators', 'verified-roster'].includes(saved)) {
       if (user.role === 'coordinator' && !['scanner', 'bookings', 'verified-roster'].includes(saved)) {
         return 'scanner';
@@ -61,7 +61,7 @@ export default function AdminDashboard({ user, token, onLogout, onReturnHome }) 
 
   const setActivePage = (page) => {
     setActivePageState(page);
-    localStorage.setItem('1ticket_admin_page', page);
+    localStorage.setItem('1meet_admin_page', page);
     window.history.replaceState(null, '', `#admin/${page}`);
   };
 
@@ -412,7 +412,7 @@ export default function AdminDashboard({ user, token, onLogout, onReturnHome }) 
         }}>
           <img
             src="/logo.png"
-            alt="1ticket"
+            alt="1meet"
             style={{ height: '32px', width: 'auto', cursor: 'pointer' }}
             onClick={onReturnHome}
           />

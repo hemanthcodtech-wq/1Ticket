@@ -97,7 +97,7 @@ export default function TicketPassModal({ booking, onClose, onOpenTerms }) {
 
         {/* Modal Body */}
         <div style={{ padding: '22px' }}>
-          {/* Golden Physical-style Voucher Pass */}
+          {/* Golden Physical-style Summit Pass */}
           <div
             ref={cardRef}
             style={{
@@ -139,11 +139,11 @@ export default function TicketPassModal({ booking, onClose, onOpenTerms }) {
                 </span>
               </div>
               <span style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.05em' }}>
-                {booking.badge || 'FESTIVE PRIVILEGE'}
+                {booking.badge || 'SUMMIT PASS'}
               </span>
             </div>
 
-            {/* Pass Hero Image if available (Auto-adjusted to voucher card) */}
+            {/* Pass Hero Image if available (Auto-adjusted to pass card) */}
             {booking.image_url && (
               <div
                 style={{
@@ -174,13 +174,13 @@ export default function TicketPassModal({ booking, onClose, onOpenTerms }) {
               </div>
             )}
 
-            {/* Voucher Body */}
+            {/* Pass Body */}
             <div style={{ padding: '18px 18px 16px' }}>
               <h3 style={{ fontSize: '1.2rem', color: '#ffffff', margin: '0 0 6px', lineHeight: 1.25, fontWeight: 800, fontFamily: 'var(--font-serif)' }}>
                 {booking.event_title || 'Exclusive Pass Offer'}
               </h3>
               <p style={{ margin: '0 0 16px', fontSize: '0.78rem', color: '#9ca3af' }}>
-                Present this certified QR voucher at the partner venue or customer registration desk.
+                Present this certified QR pass at the partner venue or customer registration desk.
               </p>
 
               <div
@@ -255,7 +255,7 @@ export default function TicketPassModal({ booking, onClose, onOpenTerms }) {
                 />
               </div>
 
-              {/* QR and Unique Voucher Code with Gold Shimmer */}
+              {/* QR and Unique Pass Code with Gold Shimmer */}
               <div
                 style={{
                   display: 'flex',

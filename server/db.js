@@ -56,7 +56,7 @@ let memoryUsers = [
   {
     id: 'usr-admin-1',
     name: 'Super Administrator',
-    email: 'admin@1ticket.com',
+    email: 'admin@1meet.in',
     password: 'admin123',
     role: 'admin',
     phone: '+91 98888 11111',
@@ -66,7 +66,7 @@ let memoryUsers = [
   {
     id: 'usr-coord-1',
     name: 'Bangalore Coordinator',
-    email: 'coordinator@1ticket.com',
+    email: 'coordinator@1meet.in',
     password: 'coord123',
     role: 'coordinator',
     phone: '+91 97777 22222',
@@ -166,8 +166,8 @@ export async function initDb() {
           await sql`
             INSERT INTO users (id, name, email, password, role, phone, status)
             VALUES 
-              ('usr-admin-1', 'Super Administrator', 'admin@1ticket.com', 'admin123', 'admin', '+91 98888 11111', 'active'),
-              ('usr-coord-1', 'Bangalore Coordinator', 'coordinator@1ticket.com', 'coord123', 'coordinator', '+91 97777 22222', 'active');
+              ('usr-admin-1', 'Super Administrator', 'admin@1meet.in', 'admin123', 'admin', '+91 98888 11111', 'active'),
+              ('usr-coord-1', 'Bangalore Coordinator', 'coordinator@1meet.in', 'coord123', 'coordinator', '+91 97777 22222', 'active');
           `;
           console.log('✅ Default users seeded in Neon!');
         }
@@ -363,7 +363,7 @@ export async function createEvent(eventData) {
     subtitle: eventData.subtitle || null,
     description: eventData.description,
     category: eventData.category || 'Villas',
-    offer_type: eventData.offer_type || 'Lucky Draw',
+    offer_type: eventData.offer_type || 'Summit Admission',
     badge: eventData.badge || 'SPECIAL OFFER',
     venue: eventData.venue,
     location: eventData.location,
@@ -486,14 +486,14 @@ export async function verifyAndScanTicket(ticketCode, verifiedBy = null) {
   }
 
   if (!booking) {
-    return { valid: false, message: 'Invalid coupon code. Voucher not found in database.' };
+    return { valid: false, message: 'Invalid pass code. Pass not found in database.' };
   }
 
   if (booking.status === 'redeemed' || booking.status === 'used') {
     return {
       valid: false,
       alreadyRedeemed: true,
-      message: `Coupon was already redeemed on ${booking.redeemed_at ? new Date(booking.redeemed_at).toLocaleString('en-IN') : 'prior date'}${booking.verified_by_name ? ` by ${booking.verified_by_name}` : ''}.`,
+      message: `Pass was already verified/redeemed on ${booking.redeemed_at ? new Date(booking.redeemed_at).toLocaleString('en-IN') : 'prior date'}${booking.verified_by_name ? ` by ${booking.verified_by_name}` : ''}.`,
       booking
     };
   }
@@ -529,7 +529,7 @@ export async function verifyAndScanTicket(ticketCode, verifiedBy = null) {
 
   return {
     valid: true,
-    message: 'Coupon verified & successfully marked as REDEEMED!',
+    message: 'Pass verified & successfully marked as REDEEMED!',
     booking: {
       ...booking,
       status: 'redeemed',
@@ -585,7 +585,7 @@ export async function updateEvent(id, eventData) {
   }
 
   const idx = memoryEvents.findIndex(e => e.id === id);
-  if (idx === -1) throw new Error('Coupon not found');
+  if (idx === -1) throw new Error('Pass not found');
   memoryEvents[idx] = {
     ...memoryEvents[idx],
     ...eventData,

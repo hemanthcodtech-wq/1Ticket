@@ -1,4 +1,4 @@
--- Neon PostgreSQL Schema for 1ticket
+-- Neon PostgreSQL Schema for 1meet
 
 CREATE TABLE IF NOT EXISTS events (
   id VARCHAR(64) PRIMARY KEY,

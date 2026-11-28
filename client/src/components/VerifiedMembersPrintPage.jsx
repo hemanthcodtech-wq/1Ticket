@@ -78,7 +78,7 @@ export default function VerifiedMembersPrintPage({ bookings = [], user }) {
   const handleExportCSV = () => {
     const headers = [
       'Sl No',
-      'Voucher Serial Code',
+      'Pass Serial Code',
       'Customer Name',
       'Email Address',
       'Mobile Phone',
@@ -110,7 +110,7 @@ export default function VerifiedMembersPrintPage({ bookings = [], user }) {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `1ticket_verified_members_report_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `1meet_verified_members_report_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -361,7 +361,7 @@ export default function VerifiedMembersPrintPage({ bookings = [], user }) {
           <Search size={16} color="#9ca3af" />
           <input
             type="text"
-            placeholder="Search by attendee, voucher code, or staff..."
+            placeholder="Search by attendee, pass code, or staff..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
@@ -445,7 +445,7 @@ export default function VerifiedMembersPrintPage({ bookings = [], user }) {
       }}>
         {/* Printable Official Header (Shows when printed) */}
         <div className="print-header" style={{ display: 'none', padding: '16px 20px', textAlign: 'center' }}>
-          <h1 style={{ margin: 0, fontSize: '20pt', fontWeight: 800 }}>1TICKET OFFICIAL VERIFIED MEMBERS ROSTER</h1>
+          <h1 style={{ margin: 0, fontSize: '20pt', fontWeight: 800 }}>1MEET OFFICIAL VERIFIED SUMMIT ROSTER</h1>
           <p style={{ margin: '4px 0 0', fontSize: '10pt', color: '#555' }}>
             Generated on: {new Date().toLocaleString('en-IN')} • Total Verified Attendees: {totalVerifiedMembers} • Gross Value: ₹{totalRedeemedValue.toLocaleString('en-IN')}
           </p>
@@ -469,7 +469,7 @@ export default function VerifiedMembersPrintPage({ bookings = [], user }) {
                   background: 'rgba(255, 255, 255, 0.03)'
                 }}>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>#</th>
-                  <th style={{ padding: '14px 16px', fontWeight: 600 }}>Voucher Serial</th>
+                  <th style={{ padding: '14px 16px', fontWeight: 600 }}>Pass Serial</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Attendee / Customer</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Contact Details</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Offer Campaign</th>

@@ -65,7 +65,7 @@ export default function CouponsManagementPage({
       subtitle: '',
       description: '',
       category: 'Villas',
-      offer_type: 'Lucky Draw',
+      offer_type: 'Summit Admission',
       price: 999,
       original_price: 2500,
       badge: 'INVESTOR PASS • 100% FREE',
@@ -118,7 +118,7 @@ export default function CouponsManagementPage({
       data.append('image', file);
 
       // Pass Authorization header with Bearer token
-      const authToken = token || localStorage.getItem('1ticket_token');
+      const authToken = token || localStorage.getItem('1meet_token');
       const headers = {};
       if (authToken) {
         headers['Authorization'] = `Bearer ${authToken}`;
@@ -400,7 +400,7 @@ export default function CouponsManagementPage({
                 color: '#f6c042',
                 fontWeight: 700
               }}>
-                {c.badge || 'FESTIVE OFFER'}
+                {c.badge || 'SUMMIT PASS'}
               </div>
 
               <div style={{
@@ -588,7 +588,7 @@ export default function CouponsManagementPage({
                       alt="Banner Preview"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       onError={(e) => {
-                        e.target.src = '/coupons/lucky_dip_villa.jpg';
+                        e.target.src = '/coupons/pass_investor.jpg';
                       }}
                     />
                   </div>
@@ -694,7 +694,7 @@ export default function CouponsManagementPage({
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Lucky Dip Villa Pass"
+                  placeholder="e.g. 1meet Summit Pass"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   style={{
@@ -738,7 +738,7 @@ export default function CouponsManagementPage({
                 <textarea
                   rows="3"
                   required
-                  placeholder="Detail the redemption terms, lucky dip dates, or booking waiver inclusions..."
+                  placeholder="Detail the redemption terms, deal pod access, pitch guidelines, or pass inclusions..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   style={{

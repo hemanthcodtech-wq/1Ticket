@@ -28,11 +28,11 @@ export function initMailer() {
         port: Number(process.env.EMAIL_PORT) || 587,
         secure: Number(process.env.EMAIL_PORT) === 465,
         auth: {
-          user: user || 'support@1ticket.com',
+          user: user || '1meetchangelife@gmail.com',
           pass: pass || 'secret'
         }
       });
-      console.log('📧 Nodemailer service initialized for 1ticket notifications');
+      console.log('📧 Nodemailer service initialized for 1meet notifications');
     }
   } catch (err) {
     console.warn('⚠️ Nodemailer initialization fallback mode:', err.message);
@@ -167,7 +167,7 @@ export async function sendCouponConfirmationEmail({
       console.log(`✉️ Email dispatched to ${customerEmail}:`, info.messageId || 'OK');
       return { success: true, messageId: info.messageId };
     }
-    console.log(`ℹ️ [Email Simulation] Voucher sent to ${customerEmail} (Code: ${ticketCode})`);
+    console.log(`ℹ️ [Email Simulation] Pass sent to ${customerEmail} (Code: ${ticketCode})`);
     return { success: true, simulated: true };
   } catch (err) {
     console.warn(`⚠️ Error sending confirmation email to ${customerEmail}:`, err.message);
@@ -178,19 +178,19 @@ export async function sendCouponConfirmationEmail({
 // Send coordinator invitation email
 export async function sendCoordinatorWelcomeEmail({ email, name, role, defaultPassword }) {
   const mailOptions = {
-    from: `"1ticket Staff Portal" <${process.env.EMAIL_USER || 'no-reply@1ticket.com'}>`,
+    from: `"1meet Staff Portal" <${process.env.EMAIL_USER || '1meetchangelife@gmail.com'}>`,
     to: email,
-    subject: `🔐 1ticket Staff Access: Your ${role} Account Credentials`,
+    subject: `🔐 1meet Staff Access: Your ${role} Account Credentials`,
     html: `
       <div style="background-color: #0c0e14; padding: 30px; font-family: Arial, sans-serif; color: #ffffff;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #121622; border: 1px solid #d4af37; border-radius: 12px; overflow: hidden;">
           <div style="background: linear-gradient(135deg, #f6c042, #ca8a04); padding: 20px; text-align: center; color: #000000;">
-            <h1 style="margin: 0; font-size: 22px; font-weight: 800;">1ticket Staff Portal Access</h1>
+            <h1 style="margin: 0; font-size: 22px; font-weight: 800;">1meet Staff Portal Access</h1>
             <p style="margin: 4px 0 0; font-weight: 600; font-size: 13px;">OFFICIAL INVITATION</p>
           </div>
           <div style="padding: 24px;">
             <p style="font-size: 16px;">Hello <strong>${name}</strong>,</p>
-            <p style="color: #9ca3af; line-height: 1.6;">You have been granted <strong>${role}</strong> access on the 1ticket platform. Here are your sign-in details:</p>
+            <p style="color: #9ca3af; line-height: 1.6;">You have been granted <strong>${role}</strong> access on the 1meet platform. Here are your sign-in details:</p>
             <div style="background-color: #181d2c; border: 1px dashed #f6c042; border-radius: 8px; padding: 16px; margin: 20px 0;">
               <p style="margin: 0 0 6px; color: #9ca3af; font-size: 13px;">PORTAL URL: <strong style="color: #ffffff;">http://localhost:5174 (Staff Portal)</strong></p>
               <p style="margin: 0 0 6px; color: #9ca3af; font-size: 13px;">EMAIL: <strong style="color: #ffffff;">${email}</strong></p>

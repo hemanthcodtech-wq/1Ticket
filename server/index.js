@@ -47,7 +47,7 @@ if (fs.existsSync(envProductionPath)) {
 
 const app = express();
 const PORT = process.env.PORT || 5001;
-const JWT_SECRET = process.env.JWT_SECRET || '1ticket_super_secret_jwt_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET || '1meet_super_secret_jwt_key_2026';
 
 import { v2 as cloudinary } from 'cloudinary';
 import { CloudinaryStorage } from 'multer-storage-cloudinary';
@@ -86,7 +86,7 @@ try {
   }
 } catch (e) {
   // Read-only filesystem in Vercel serverless runtime: use os tmpdir
-  uploadsDir = path.join(os.tmpdir(), '1ticket-uploads');
+  uploadsDir = path.join(os.tmpdir(), '1meet-uploads');
   try {
     if (!fs.existsSync(uploadsDir)) {
       fs.mkdirSync(uploadsDir, { recursive: true });
@@ -101,7 +101,7 @@ if (isCloudinaryConfigured) {
   storage = new CloudinaryStorage({
     cloudinary: cloudinary,
     params: {
-      folder: '1ticket-coupons',
+      folder: '1meet-passes',
       allowed_formats: ['jpg', 'png', 'jpeg', 'webp', 'gif', 'avif'],
       transformation: [{ width: 1200, crop: 'limit', quality: 'auto' }]
     }
@@ -471,7 +471,7 @@ app.post('/api/events', authenticateToken, async (req, res) => {
   try {
     const { title, venue, location, event_date, price } = req.body;
     if (!title || price === undefined) {
-      return res.status(400).json({ success: false, error: 'Coupon title and price are required' });
+      return res.status(400).json({ success: false, error: 'Pass title and price are required' });
     }
 
     const newCoupon = await createEvent({
@@ -481,10 +481,10 @@ app.post('/api/events', authenticateToken, async (req, res) => {
       event_date: event_date || '2026-11-30'
     });
 
-    res.status(201).json({ success: true, message: 'Coupon created successfully!', data: newCoupon });
+    res.status(201).json({ success: true, message: 'Pass created successfully!', data: newCoupon });
   } catch (err) {
     console.error('Error creating coupon:', err);
-    res.status(500).json({ success: false, error: err.message || 'Failed to create coupon' });
+    res.status(500).json({ success: false, error: err.message || 'Failed to create pass' });
   }
 });
 
@@ -492,10 +492,10 @@ app.post('/api/events', authenticateToken, async (req, res) => {
 app.put('/api/events/:id', authenticateToken, async (req, res) => {
   try {
     const updatedCoupon = await updateEvent(req.params.id, req.body);
-    res.json({ success: true, message: 'Coupon updated successfully!', data: updatedCoupon });
+    res.json({ success: true, message: 'Pass updated successfully!', data: updatedCoupon });
   } catch (err) {
     console.error('Error updating coupon:', err);
-    res.status(500).json({ success: false, error: err.message || 'Failed to update coupon' });
+    res.status(500).json({ success: false, error: err.message || 'Failed to update pass' });
   }
 });
 
@@ -503,7 +503,7 @@ app.put('/api/events/:id', authenticateToken, async (req, res) => {
 app.delete('/api/events/:id', authenticateToken, requireAdmin, async (req, res) => {
   try {
     await deleteEvent(req.params.id);
-    res.json({ success: true, message: 'Coupon deleted successfully' });
+    res.json({ success: true, message: 'Pass deleted successfully' });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
@@ -512,7 +512,7 @@ app.delete('/api/events/:id', authenticateToken, requireAdmin, async (req, res) 
 // ==========================================
 // 5. RAZORPAY PAYMENT GATEWAY & BOOKINGS
 // ==========================================
-const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_1ticketMockKey';
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_1meetMockKey';
 const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'rzp_test_secret_mock';
 
 // GET Razorpay Public Config for frontend checkout
@@ -628,7 +628,7 @@ app.post('/api/bookings', async (req, res) => {
       customerEmail,
       customerName,
       customerPhone,
-      couponTitle: booking.event_title || 'Exclusive Coupon Offer',
+      couponTitle: booking.event_title || '1meet Summit Pass',
       ticketCode: booking.ticket_code,
       price: booking.total_price,
       seatCount: Number(seatCount) || 1,
@@ -639,7 +639,7 @@ app.post('/api/bookings', async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Payment verified! Coupon claimed successfully and confirmation email dispatched.',
+      message: 'Payment verified! Pass claimed successfully and confirmation email dispatched.',
       data: booking
     });
   } catch (err) {
@@ -668,7 +668,7 @@ app.get('/api/bookings', async (req, res) => {
       if (!matchingBookings || matchingBookings.length === 0) {
         return res.status(404).json({
           success: false,
-          error: 'No coupons found. The email and mobile number do not match our verified records. Both must match your purchase details.',
+          error: 'No passes found. The email and mobile number do not match our verified records. Both must match your purchase details.',
           data: []
         });
       }
@@ -723,7 +723,7 @@ app.post('/api/tickets/verify-scan', authenticateToken, async (req, res) => {
   try {
     const code = req.body.ticketCode || req.body.ticket_code;
     if (!code) {
-      return res.status(400).json({ success: false, error: 'Please provide or scan a ticket voucher code.' });
+      return res.status(400).json({ success: false, error: 'Please provide or scan a summit pass code.' });
     }
 
     // Pass authenticated user so redemption is audited with staff name and ID
@@ -802,7 +802,7 @@ app.get('/api/reports/analytics', authenticateToken, async (req, res) => {
 // Start Server (only when not running under Vercel serverless runtime)
 if (!process.env.VERCEL) {
   app.listen(PORT, async () => {
-    console.log(`🚀 1ticket backend running on http://localhost:${PORT}`);
+    console.log(`🚀 1meet backend running on http://localhost:${PORT}`);
     await initDb();
     console.log(`⚡ Neon DB Status: ${getDbStatus().mode}`);
   });

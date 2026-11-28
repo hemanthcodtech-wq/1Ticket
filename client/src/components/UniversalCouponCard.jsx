@@ -311,7 +311,7 @@ export default function UniversalCouponCard({
                 VALIDITY
               </span>
               <span style={{ color: textColor, fontWeight: 600 }}>
-                {coupon?.validity_text || 'Festive Season 2026'}
+                {coupon?.validity_text || 'Executive Summit 2026'}
               </span>
             </div>
             <div>

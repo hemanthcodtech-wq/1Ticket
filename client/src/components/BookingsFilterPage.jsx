@@ -59,7 +59,7 @@ export default function BookingsFilterPage({ bookings = [], user = null }) {
           Bookings & Orders <span className="gold-gradient-text">Directory</span>
         </h2>
         <p style={{ margin: '4px 0 0', color: '#9ca3af', fontSize: '0.85rem' }}>
-          Filter confirmed vouchers, monitor real-time redemption at booths, and audit Nodemailer receipts
+          Filter confirmed summit passes, monitor real-time redemption at booths, and audit Nodemailer receipts
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export default function BookingsFilterPage({ bookings = [], user = null }) {
           <Search size={16} color="#9ca3af" />
           <input
             type="text"
-            placeholder="Search by name, email, phone, or voucher serial..."
+            placeholder="Search by name, email, phone, or pass serial..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
@@ -110,7 +110,7 @@ export default function BookingsFilterPage({ bookings = [], user = null }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <span style={{ fontSize: '0.78rem', color: '#9ca3af', fontWeight: 600 }}>Filter:</span>
           {[
-            { id: 'all', label: 'All Vouchers', count: bookings.length },
+            { id: 'all', label: 'All Passes', count: bookings.length },
             { id: 'confirmed', label: 'Unredeemed / Active', count: bookings.filter((b) => b.status === 'confirmed').length },
             { id: 'redeemed', label: 'Verified & Redeemed', count: bookings.filter((b) => b.status === 'redeemed').length },
             ...(user?.role === 'coordinator'
@@ -166,14 +166,14 @@ export default function BookingsFilterPage({ bookings = [], user = null }) {
       }}>
         {filteredBookings.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '50px 20px', color: '#6b7280' }}>
-            No matching vouchers found for the selected filter or search keyword.
+            No matching passes found for the selected filter or search keyword.
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)', color: '#9ca3af', background: 'rgba(255, 255, 255, 0.02)' }}>
-                  <th style={{ padding: '14px 16px', fontWeight: 600 }}>Voucher Code</th>
+                  <th style={{ padding: '14px 16px', fontWeight: 600 }}>Pass Code</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Attendee / Customer</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Contact Info</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Campaign Offer</th>

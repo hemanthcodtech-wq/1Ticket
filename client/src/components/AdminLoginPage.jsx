@@ -49,8 +49,8 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToHome }) {
       const data = await res.json();
       if (data.success && data.token) {
         // Save token and user in localStorage
-        localStorage.setItem('1ticket_token', data.token);
-        localStorage.setItem('1ticket_user', JSON.stringify(data.user));
+        localStorage.setItem('1meet_token', data.token);
+        localStorage.setItem('1meet_user', JSON.stringify(data.user));
         onLoginSuccess(data.user, data.token);
       } else {
         setError(data.error || 'Authentication failed. Please check credentials.');
@@ -106,7 +106,7 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToHome }) {
           <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
             <img
               src="/logo.png"
-              alt="1ticket"
+              alt="1meet"
               style={{ height: '36px', width: 'auto', objectFit: 'contain' }}
             />
           </div>

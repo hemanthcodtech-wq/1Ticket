@@ -144,10 +144,10 @@ export default function SplashScreen({ onComplete }) {
           style={{ position: 'relative' }}
         >
           <img
-            src="/logo.png"
-            alt="1meet"
+            src="/meet.png"
+            alt="1meet Change Life"
             style={{
-              height: '52px',
+              height: '56px',
               width: 'auto',
               objectFit: 'contain',
               filter: 'drop-shadow(0 4px 18px rgba(246, 192, 66, 0.4))'
@@ -186,30 +186,30 @@ export default function SplashScreen({ onComplete }) {
         <span
           style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: '1.08rem',
-            letterSpacing: '0.12em',
+            fontSize: '1.12rem',
+            letterSpacing: '0.14em',
             color: '#f6c042',
             textTransform: 'uppercase',
-            fontWeight: 700,
+            fontWeight: 800,
             textShadow: '0 2px 14px rgba(246, 192, 66, 0.35)',
             display: 'block'
           }}
         >
-          One Ticket. Endless Possibilities.
+          1meet. Change Life.
         </span>
 
         <span
           style={{
             display: 'block',
-            fontSize: '0.72rem',
-            letterSpacing: '0.24em',
-            color: '#9ca3af',
+            fontSize: '0.74rem',
+            letterSpacing: '0.22em',
+            color: '#d1d5db',
             textTransform: 'uppercase',
             marginTop: '6px',
-            fontWeight: 600
+            fontWeight: 700
           }}
         >
-          EXCLUSIVE COUPONS & OFFERS PLATFORM
+          WHERE VISION MEETS CAPITAL • 0% COMMISSION
         </span>
       </motion.div>
     </motion.div>

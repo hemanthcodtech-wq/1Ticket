@@ -19,8 +19,8 @@ import { getApiUrl } from '../config/api';
 
 export default function MyTicketsModal({ bookings = [], onSelectPass, onClose, onRefresh }) {
   // Always require email and mobile number verification first before displaying passes
-  const [userEmail, setUserEmail] = useState(() => localStorage.getItem('1ticket_customer_email') || '');
-  const [userPhone, setUserPhone] = useState(() => localStorage.getItem('1ticket_customer_phone') || '');
+  const [userEmail, setUserEmail] = useState(() => localStorage.getItem('1meet_customer_email') || '');
+  const [userPhone, setUserPhone] = useState(() => localStorage.getItem('1meet_customer_phone') || '');
   const [isVerified, setIsVerified] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -58,8 +58,8 @@ export default function MyTicketsModal({ bookings = [], onSelectPass, onClose, o
       if (data.success && Array.isArray(data.data) && data.data.length > 0) {
         setServerBookings(data.data);
         setIsVerified(true);
-        localStorage.setItem('1ticket_customer_email', emailTrim);
-        localStorage.setItem('1ticket_customer_phone', phoneTrim);
+        localStorage.setItem('1meet_customer_email', emailTrim);
+        localStorage.setItem('1meet_customer_phone', phoneTrim);
         if (onRefresh) onRefresh();
       } else {
         setServerBookings([]);
@@ -155,7 +155,7 @@ export default function MyTicketsModal({ bookings = [], onSelectPass, onClose, o
               <p style={{ margin: '3px 0 0', fontSize: '0.78rem', color: '#9ca3af' }}>
                 {isVerified
                   ? `Showing passes registered to ${userEmail}`
-                  : 'Verify your credentials to view your authentic pass vouchers'}
+                  : 'Verify your credentials to view your authentic pass passs'}
               </p>
             </div>
           </div>

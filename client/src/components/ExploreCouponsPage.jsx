@@ -100,7 +100,7 @@ export default function ExploreCouponsPage({
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(246, 192, 66, 0.1)', border: '1px solid rgba(246, 192, 66, 0.3)', borderRadius: '20px', padding: '5px 14px', marginBottom: '14px' }}>
             <Sparkles size={14} color="#f6c042" />
             <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#f6c042', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              FESTIVE CAMPAIGN CATALOG
+              1MEET SUMMIT PASS CATALOG
             </span>
           </div>
 
@@ -124,7 +124,7 @@ export default function ExploreCouponsPage({
           />
 
           <p style={{ color: '#9ca3af', fontSize: '0.96rem', maxWidth: '720px', lineHeight: 1.6, margin: 0 }}>
-            Handpicked festive privileges, lucky draw entries, land plot discounts, luxury villa vouchers, and heritage masterclass passes. Verified and scannable at venue check-in.
+            Official summit passes for the 1meet Change Life Summit. Free VIP passes for verified angel investors (₹0) and official passes for business founders with 0% brokerage.
           </p>
 
           {/* Quick Metrics Bar */}
@@ -144,17 +144,17 @@ export default function ExploreCouponsPage({
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', color: '#d1d5db' }}>
               <Gift size={16} color="#34d399" />
-              <span>Durgashtami Festive Perks</span>
+              <span>0% Brokerage • Direct Deals</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Main Content Area */}
-      <div style={{ maxWidth: '1360px', margin: '32px auto 0', padding: '0 24px' }}>
+      <div className="explore-main-content-wrap" style={{ maxWidth: '1360px', margin: '32px auto 0', padding: '0 24px' }}>
         
         {/* Filter Controls & Search Box */}
-        <div style={{
+        <div className="explore-filter-card" style={{
           background: '#0d1017',
           border: '1px solid rgba(212, 175, 55, 0.28)',
           borderRadius: '16px',
@@ -163,7 +163,7 @@ export default function ExploreCouponsPage({
           boxShadow: '0 12px 35px rgba(0, 0, 0, 0.5)'
         }}>
           {/* Top Row: Search & Sort */}
-          <div style={{
+          <div className="explore-filter-top-row" style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -172,7 +172,7 @@ export default function ExploreCouponsPage({
             marginBottom: '18px'
           }}>
             {/* Search Input */}
-            <div style={{
+            <div className="explore-search-input-box" style={{
               display: 'flex',
               alignItems: 'center',
               gap: '10px',
@@ -181,12 +181,12 @@ export default function ExploreCouponsPage({
               borderRadius: '8px',
               padding: '10px 16px',
               flex: 1,
-              minWidth: '280px'
+              minWidth: '220px'
             }}>
-              <Search size={18} color="#9ca3af" />
+              <Search size={18} color="#9ca3af" style={{ flexShrink: 0 }} />
               <input
                 type="text"
-                placeholder="Search by villa, car, lucky draw, location or keyword..."
+                placeholder="Search passes, roles, ticket size..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
@@ -209,8 +209,8 @@ export default function ExploreCouponsPage({
             </div>
 
             {/* Price Sort & Offer Type Filter */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div className="explore-dropdown-group" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <div className="explore-dropdown-item" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '0.78rem', color: '#9ca3af' }}>Sort:</span>
                 <select
                   value={priceSort}
@@ -230,7 +230,7 @@ export default function ExploreCouponsPage({
                 </select>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div className="explore-dropdown-item" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '0.78rem', color: '#9ca3af' }}>Type:</span>
                 <select
                   value={selectedOfferType}

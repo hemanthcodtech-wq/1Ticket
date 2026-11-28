@@ -4,26 +4,25 @@ import {
   ShieldCheck,
   RotateCcw,
   AlertTriangle,
-  Gift,
+  Award,
   Cookie,
   CalendarX,
-  Truck,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  Ticket
 } from 'lucide-react';
 
 export default function LegalModal({ activeTab = 'terms', onClose }) {
-  const [currentPolicy, setCurrentPolicy] = useState(activeTab);
+  const [currentPolicy, setCurrentPolicy] = useState(activeTab === 'coupon-policy' ? 'pass-policy' : activeTab);
 
   const policies = [
     { id: 'terms', name: 'Terms & Conditions', icon: <FileText size={16} /> },
     { id: 'privacy', name: 'Privacy Policy', icon: <ShieldCheck size={16} /> },
     { id: 'refund', name: 'Refund & Cancellation', icon: <RotateCcw size={16} /> },
     { id: 'disclaimer', name: 'Disclaimer', icon: <AlertTriangle size={16} /> },
-    { id: 'coupon-policy', name: 'Pass Redemption', icon: <Gift size={16} /> },
+    { id: 'pass-policy', name: 'Summit Pass Policy', icon: <Award size={16} /> },
     { id: 'cookie', name: 'Cookie Policy', icon: <Cookie size={16} /> },
-    { id: 'campaign-cancel', name: 'Campaign Cancellation', icon: <CalendarX size={16} /> },
-    { id: 'shipping', name: 'Shipping & Delivery', icon: <Truck size={16} /> },
+    { id: 'event-cancel', name: 'Summit Postponement & Cancellation', icon: <CalendarX size={16} /> }
   ];
 
   return (
@@ -68,7 +67,7 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
                 1meet Legal, Policies & Trust Center
               </h3>
               <p style={{ margin: 0, fontSize: '0.74rem', color: '#9ca3af' }}>
-                Official summit guidelines, 0% commission terms, investor disclosures, and privacy protocols
+                Official summit guidelines, 0% brokerage policy, investor admissions, and privacy protocols
               </p>
             </div>
           </div>
@@ -139,100 +138,41 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
                   Terms and Conditions
                 </h2>
                 <p style={{ color: '#9ca3af', fontSize: '0.8rem', marginBottom: '20px' }}>
-                  <strong>Last Updated:</strong> October 2026
+                  <strong>Last Updated:</strong> 2026 | 1meet Change Life Summit
                 </p>
                 <p>
-                  Welcome to 1ticket. These Terms and Conditions govern your access to and use of the 1ticket website, its pass listings, promotional campaigns, and related services.
-                </p>
-                <p>
-                  By accessing the website or purchasing an offer, you acknowledge that you have read these terms. Where required, your explicit acceptance will be obtained before purchase.
+                  Welcome to <strong>1meet</strong> (https://www.1meet.in). These Terms and Conditions govern your access to the 1meet summit platform, summit pass purchases, investor registration, business pitching, and attendance at the 1meet Change Life Summit.
                 </p>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>1. About the Platform</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>1. Summit Overview & Purpose</h3>
                 <p>
-                  1ticket provides an online interface for discovering promotional passes and offers. The role of 1ticket in each transaction, including whether it acts as a seller, intermediary, authorized agent, or campaign operator, will be disclosed where applicable.
+                  1meet is an exclusive business and investment summit platform engineered to connect angel investors, venture capitalists, and high-net-worth individuals (ticket sizes ₹5,000 to ₹500 Cr+) directly with verified business founders and entrepreneurs. 
                 </p>
                 <p>
-                  The identity of the responsible seller, promoter, property developer, course provider, or other offer provider will be stated in the relevant offer documentation.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>2. Eligibility</h3>
-                <p>
-                  You must have the legal capacity required to enter into a binding agreement under applicable law to use paid services or purchase offers.
-                </p>
-                <p>
-                  Certain campaigns may have additional age, residency, identity-verification, or other eligibility requirements. These will be described in the applicable campaign rules.
+                  <strong>0% Commission Guarantee:</strong> 1meet charges zero brokerage, zero equity cuts, and 0% commission on any funding, partnership, or financial transaction negotiated between attendees.
                 </p>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>3. Account Registration</h3>
-                <p>You agree to:</p>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>2. 4-Role Summit Framework</h3>
                 <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
-                  <li>Provide accurate and current registration details.</li>
-                  <li>Keep your login credentials confidential.</li>
-                  <li>Notify us if you suspect unauthorized access.</li>
-                  <li>Avoid creating accounts for fraudulent or prohibited purposes.</li>
-                  <li>Keep your profile and contact information updated.</li>
-                </ul>
-                <p>
-                  You are responsible for activities carried out through your account, subject to applicable law and any security obligations that apply to us.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>4. Pass Listings and Offer Information</h3>
-                <p>Each pass or offer may have separate terms covering:</p>
-                <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
-                  <li>Pass price and availability.</li>
-                  <li>Benefits and exclusions.</li>
-                  <li>Validity and expiry.</li>
-                  <li>Redemption procedure.</li>
-                  <li>Eligibility requirements.</li>
-                  <li>Transferability and purchase limits.</li>
-                  <li>Prize conditions, where applicable.</li>
-                  <li>Refunds, cancellations, and dispute handling.</li>
-                </ul>
-                <p>
-                  The offer-specific terms should be read together with these general terms. If a specific offer term conflicts with a general term, the issue will be resolved in accordance with applicable law and the terms expressly applicable to that offer.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>5. Pricing and Payment</h3>
-                <p>
-                  The price payable will be displayed before you confirm your purchase. Applicable taxes, charges, and other mandatory fees will be disclosed where required. Payments may be processed through third-party payment service providers. Payment authorization, settlement, and refund processing may depend on the relevant provider.
-                </p>
-                <p>
-                  An order is considered confirmed only when the platform or responsible seller has verified the transaction and issued the applicable confirmation.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>6. Pass Issuance and Redemption</h3>
-                <p>
-                  A pass may be issued digitally or through another method specified in the offer details. Passes must be used in accordance with their validity, eligibility, and redemption conditions. Expired, duplicated, altered, fraudulent, or previously redeemed passes may be rejected, subject to applicable law.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>7. Lucky Dip, Gifts, and Promotional Campaigns</h3>
-                <p>
-                  Campaigns involving prize draws, villas, vehicles, gifts, or other benefits will be governed by separate official rules. Those rules must explain the campaign structure, eligibility, entry mechanism, prize details, selection procedure, notification, claim requirements, and relevant dates.
-                </p>
-                <p>
-                  Participation does not guarantee a prize unless the offer explicitly provides otherwise. 1ticket will not describe a prize as guaranteed where it is conditional on a draw, selection process, or other qualifying event. Campaigns will be offered only in accordance with applicable law. If a proposed campaign structure is not legally permissible, it must not be launched in that form.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>8. Property and Construction Offers</h3>
-                <p>
-                  Property-related offers may be subject to property availability, project approvals, separate agreements, payment schedules, applicable taxes, registration charges, and other disclosed conditions. A pass does not itself constitute a property allotment, sale deed, title document, construction contract, or guarantee of appreciation unless the relevant signed documentation expressly provides otherwise.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>9. User Conduct</h3>
-                <p>You must not:</p>
-                <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
-                  <li>Use the website for unlawful or fraudulent activities.</li>
-                  <li>Manipulate pass codes, redemption records, or promotional results.</li>
-                  <li>Attempt unauthorized access to accounts or systems.</li>
-                  <li>Submit false identity, payment, or eligibility information.</li>
-                  <li>Interfere with the security or availability of the platform.</li>
-                  <li>Misrepresent an offer or resell it in violation of its terms.</li>
+                  <li><strong>Investor (Free VIP Pass ₹0):</strong> Verified angel investors, HNIs, and institutional representatives receiving complimentary VIP summit entry, 1-on-1 deal pod access, and founder pitch deck access.</li>
+                  <li><strong>Business Man / Founder (Paid Pass):</strong> Entrepreneurs, startup founders, and enterprise leaders purchasing official passes for live stage pitching, exhibition space, and direct access to registered investors.</li>
+                  <li><strong>Coordinator:</strong> Authorized event desk staff responsible for validating QR passes at summit entrance checkpoints.</li>
+                  <li><strong>Administrator:</strong> Central platform management overseeing verified registrations, venue compliance, and summit operations.</li>
                 </ul>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>10. Governing Law & Jurisdiction</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>3. Summit Passes and Admission</h3>
                 <p>
-                  These terms are subject to the laws of India, to the extent applicable. Jurisdiction and dispute-resolution provisions must be finalized based on the operating entity, its location, and applicable consumer-protection requirements.
+                  Every attendee must present a valid, digitally authenticated 1meet QR Pass issued via https://www.1meet.in. Passes are uniquely generated and validated at summit entry gates by official 1meet coordinators. Duplicated, altered, or unauthorized passes will be denied admission without liability.
+                </p>
+
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>4. Code of Conduct & Pitch Ethics</h3>
+                <p>
+                  All participants must maintain the highest standards of professional integrity. Pitch presentations must accurately represent the business financials and status. False or misleading presentations will result in immediate disqualification and removal from the summit venue.
+                </p>
+
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>5. Governing Law</h3>
+                <p>
+                  These terms are governed by and construed in accordance with the laws of India. Any disputes arising in connection with the summit will be subject to the exclusive jurisdiction of the competent courts in India.
                 </p>
               </div>
             )}
@@ -244,31 +184,28 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
                   Privacy Policy
                 </h2>
                 <p style={{ color: '#9ca3af', fontSize: '0.8rem', marginBottom: '20px' }}>
-                  <strong>Last Updated:</strong> October 2026
+                  <strong>Last Updated:</strong> 2026 | 1meet Change Life
                 </p>
                 <p>
-                  1ticket respects your privacy and aims to handle personal information responsibly. This Privacy Policy explains what information may be collected, how it may be used, when it may be shared, and the choices available to you.
+                  1meet respects the privacy of all summit attendees, investors, and business founders. This Privacy Policy outlines our transparent data practices.
                 </p>
 
                 <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>1. Information We Collect</h3>
-                <p><strong>Account information:</strong> Name, Email address, Mobile number, Login preferences.</p>
-                <p><strong>Order and pass information:</strong> Order ID, Pass ID, transaction status, redemption history, support correspondence.</p>
-                <p><strong>Payment information:</strong> Payment reference, transaction status. Payment card or bank credentials are processed via designated secure payment gateways and not stored by 1ticket.</p>
-                <p><strong>Technical information:</strong> IP address, device & browser metadata, security diagnostics, cookie preferences.</p>
+                <p><strong>Registration details:</strong> Full Name, Email Address (e.g. 1meetchangelife@gmail.com), Mobile Helpline number (+91 93964 30548), Organization/Company name, and designation.</p>
+                <p><strong>Pass details:</strong> Pass Type (Investor VIP ₹0 / Business Man Pass), Unique Pass Serial Code, Event Date, QR Verification Status, and Check-in timestamp.</p>
+                <p><strong>Payment details:</strong> Transaction IDs and payment confirmation status processed securely via standard RBI-authorized payment gateways (Razorpay). 1meet does not store credit/debit card numbers or net banking passwords.</p>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>2. How We Use Information</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>2. How Your Information is Used</h3>
                 <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
-                  <li>Create and maintain user accounts.</li>
-                  <li>Process orders, payments and deliver pass vouchers.</li>
-                  <li>Verify eligibility and prevent fraud.</li>
-                  <li>Administer campaigns and communicate results.</li>
-                  <li>Provide customer support and dispute resolution.</li>
-                  <li>Maintain platform security and comply with statutory obligations.</li>
+                  <li>To generate and email your digital 1meet Summit Pass with QR code.</li>
+                  <li>To authenticate entry at summit registration desks via coordinator scanners.</li>
+                  <li>To provide direct customer care and summit updates via 1meetchangelife@gmail.com or helpline +91 93964 30548.</li>
+                  <li>To maintain venue safety and regulatory compliance.</li>
                 </ul>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>3. Data Security & Rights</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>3. Data Protection</h3>
                 <p>
-                  We use reasonable technical and organizational safeguards designed to protect personal information from unauthorized access, loss, alteration, or disclosure. You have the right to request access, correction, or deletion of your personal data subject to applicable laws.
+                  We implement robust enterprise security protocols, encryption, and access controls to ensure your contact and registration data is securely protected against unauthorized disclosure.
                 </p>
               </div>
             )}
@@ -280,35 +217,29 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
                   Refund and Cancellation Policy
                 </h2>
                 <p style={{ color: '#9ca3af', fontSize: '0.8rem', marginBottom: '20px' }}>
-                  <strong>Last Updated:</strong> October 2026
+                  <strong>Last Updated:</strong> 2026 | 1meet Summit
                 </p>
                 <p>
-                  This policy explains how cancellations, failed payments, refund requests, and changes to 1ticket pass purchases are handled.
+                  This policy outlines guidelines for summit pass registrations, cancellations, and payment resolutions for the 1meet Change Life Summit.
                 </p>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>1. Failed or Incomplete Payments</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>1. Paid Business Passes</h3>
                 <p>
-                  If your payment fails or money has been deducted without an order confirmation:
+                  Passes purchased for the 1meet Summit grant reserved seating, pitch allocation, and exhibition networking benefits. Because venue capacity and pitch slots are strictly limited:
                 </p>
                 <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
-                  <li>Keep your payment reference or UPI / Bank transaction ID.</li>
-                  <li>Contact support with your transaction details.</li>
-                  <li>We verify with the payment provider and process any applicable refund for uncompleted orders.</li>
+                  <li>Cancellations requested at least 7 days prior to the summit date are eligible for a 80% refund (20% administrative & processing deduction).</li>
+                  <li>Cancellations within 7 days of the summit date are non-refundable, but passes may be transferred to a nominated company executive upon prior written request.</li>
                 </ul>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>2. Duplicate Payments</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>2. Free Investor Passes</h3>
                 <p>
-                  If you have paid more than once for the same order, contact support with the transaction references. Verified duplicate payments will be refunded through the original payment channel.
+                  Investor VIP passes are issued complimentary (₹0) to accredited investors. If an investor is unable to attend, we kindly request cancellation at least 48 hours in advance so the reserved deal pod may be reallocated.
                 </p>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>3. Prize-Based Campaigns</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>3. Duplicate or Failed Transactions</h3>
                 <p>
-                  Purchasing or participating in a campaign involving a lucky dip, villa, vehicle, or other prize does not by itself establish a right to a refund if the participant is not selected as a winner, unless the official campaign rules or applicable law provide otherwise.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>4. How to Request a Refund</h3>
-                <p>
-                  Submit your registered name, Order ID / Pass ID, payment reference, and reason for request to our official support team. Approved refunds typically reflect in 5-7 business days depending on your bank.
+                  In the event of accidental duplicate payments or deductions for unconfirmed passes, our team will initiate a full refund within 3 business days. Funds typically credit to your bank account within 5-7 business days. Contact <strong>1meetchangelife@gmail.com</strong> or call <strong>+91 93964 30548</strong>.
                 </p>
               </div>
             )}
@@ -317,49 +248,47 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
             {currentPolicy === 'disclaimer' && (
               <div>
                 <h2 style={{ fontFamily: 'var(--font-serif)', color: '#f6c042', fontSize: '1.8rem', marginBottom: '8px' }}>
-                  Disclaimer
+                  Summit Disclaimer
                 </h2>
                 <p style={{ color: '#9ca3af', fontSize: '0.8rem', marginBottom: '20px' }}>
-                  <strong>Last Updated:</strong> October 2026
+                  <strong>Last Updated:</strong> 2026 | 1meet Change Life
                 </p>
                 <p>
-                  The information published on 1ticket is intended to help visitors understand available passes, promotions, and related services. Please read the following information together with the terms for the specific offer you intend to purchase.
-                </p>
-
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>1. Offer Information & Illustrations</h3>
-                <p>
-                  Pass descriptions, promotional images, advertised prices, benefits, and illustrations are provided to explain the relevant offer. Images of villas, plots, cars, gifts, artwork, and other products may be illustrative. Actual specifications, availability, appearance, and inclusions may vary.
+                  The 1meet Summit serves as a premier executive networking and dealmaking conduit connecting capital investors with business founders.
                 </p>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>2. Lucky Dip and Prize Offers</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>1. No Financial Advice or Guarantee</h3>
                 <p>
-                  A lucky-dip or prize-based promotion is subject to its official rules, eligibility requirements, valid entry conditions, and applicable law. Unless explicitly stated in a legally valid offer, buying a pass does not guarantee a villa, car, cash reward, plot, or other prize.
+                  1meet is an event platform and summit organizer. 1meet is not a registered investment advisor, broker-dealer, or financial intermediary under SEBI or any regulatory agency. Pitch presentations and deal discussions represent independent information provided solely by the presenting founders.
+                </p>
+                <p>
+                  Investors are solely responsible for conducting their own independent due diligence, audits, and legal reviews before committing capital. 1meet does not guarantee investment returns or venture success.
                 </p>
 
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>3. No Investment Guarantee</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>2. 0% Brokerage & Direct Deals</h3>
                 <p>
-                  Nothing on this website should be interpreted as a guarantee of investment returns, property appreciation, resale value, or future financial gain.
+                  1meet does not take commissions, advisory fees, or success cuts on agreements concluded between attendees. All term sheets and investments are settled directly between the participating parties.
                 </p>
               </div>
             )}
 
-            {/* 5. Coupon Purchase & Redemption Policy */}
-            {currentPolicy === 'coupon-policy' && (
+            {/* 5. Summit Pass Policy */}
+            {currentPolicy === 'pass-policy' && (
               <div>
                 <h2 style={{ fontFamily: 'var(--font-serif)', color: '#f6c042', fontSize: '1.8rem', marginBottom: '8px' }}>
-                  Pass Purchase and Redemption Policy
+                  Summit Pass Issuance & Entry Policy
                 </h2>
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>1. Pass Purchase & Confirmation</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>1. Digital Pass Issuance</h3>
                 <p>
-                  Passes may be purchased through the website where an offer is available for sale. The applicable price, purchase limits, benefits, and eligibility requirements will be displayed before payment. A pass becomes valid only when it has been officially issued with a unique pass ID or QR code.
+                  Every confirmed pass is generated instantly in high-definition digital format with a tamper-resistant QR code and unique serial identifier. Passes are delivered via email and accessible anytime under the "My Passes" portal on https://www.1meet.in.
                 </p>
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>2. Redemption Procedure</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>2. Check-In & Verification</h3>
                 <p>
-                  To redeem a pass, follow the instructions on its details page. This may require presenting the pass, verifying registered contact details, booking an eligible service, or completing another specified step within the stated validity period.
+                  Attendees must present their digital or printed QR pass at the 1meet registration counter. Authorized 1meet coordinators will scan the pass for instantaneous badge issuance and venue entry.
                 </p>
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>3. Transfer & Resale Restrictions</h3>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>3. Role-Based Badges</h3>
                 <p>
-                  A pass may not be transferred or resold unless its specific terms permit it. Altered, duplicated, stolen, or fraudulently obtained passes may be suspended or rejected.
+                  Passes are designated specifically as <strong>Investor VIP Pass</strong> or <strong>Business Man Summit Pass</strong>. Badges and venue access privileges correspond strictly to the registered pass type.
                 </p>
               </div>
             )}
@@ -371,56 +300,31 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
                   Cookie Policy
                 </h2>
                 <p>
-                  1ticket may use cookies and similar technologies to operate the website, protect user accounts, remember preferences, and understand website performance.
+                  1meet uses cookies and local session storage strictly to facilitate secure login sessions, pass retrieval, and smooth navigation across summit pages.
                 </p>
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>Types of Cookies Used:</h3>
-                <p><strong>Essential cookies:</strong> Support security, authentication, session management, and core website functions.</p>
-                <p><strong>Preference cookies:</strong> Remember settings such as language or user preferences.</p>
-                <p><strong>Analytics cookies:</strong> Help us understand website usage and optimize page performance.</p>
-                <p>You may manage cookies through your browser settings. Disabling essential cookies may affect some platform features.</p>
+                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>Types of Storage Used:</h3>
+                <p><strong>Authentication Storage:</strong> Keeps coordinators and administrators securely signed into their portal.</p>
+                <p><strong>Pass Retrieval Storage:</strong> Remembers your registered email on your device so you can view your summit passes under "My Passes".</p>
+                <p><strong>Performance:</strong> Optimizes fast loading of summit graphics and agendas.</p>
               </div>
             )}
 
-            {/* 7. Campaign Cancellation */}
-            {currentPolicy === 'campaign-cancel' && (
+            {/* 7. Summit Postponement & Cancellation */}
+            {currentPolicy === 'event-cancel' && (
               <div>
                 <h2 style={{ fontFamily: 'var(--font-serif)', color: '#f6c042', fontSize: '1.8rem', marginBottom: '8px' }}>
-                  Campaign Cancellation and Postponement Policy
+                  Summit Postponement and Cancellation Policy
                 </h2>
                 <p>
-                  1ticket and the responsible campaign operator aim to conduct promotional campaigns according to their published rules. A campaign may need to be postponed, modified, suspended, or cancelled because of legal requirements, operational issues, safety concerns, force majeure events, or other circumstances described in its official terms.
+                  1meet is committed to executing world-class summits. In the rare event of severe weather, regulatory directives, or force majeure conditions requiring summit date or venue rescheduling:
                 </p>
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>Where a campaign is materially changed or cancelled:</h3>
                 <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
-                  <li>Relevant updates will be published through appropriate communication channels.</li>
-                  <li>Customers with affected orders will be informed where reasonably possible.</li>
-                  <li>The responsible operator will explain the available options under the campaign rules.</li>
-                  <li>Refunds, replacement benefits, or other remedies will be provided where promised by the applicable terms or required by law.</li>
-                  <li>Customer rights arising from confirmed purchases will be respected.</li>
+                  <li>All registered pass holders will be notified promptly via registered email and SMS helpline updates.</li>
+                  <li>Confirmed passes will automatically transfer and remain valid for the rescheduled summit date.</li>
+                  <li>If an attendee cannot attend the rescheduled summit date, a full pass transfer or credit pass for the subsequent summit edition will be provided.</li>
                 </ul>
-              </div>
-            )}
-
-            {/* 8. Shipping & Delivery Policy */}
-            {currentPolicy === 'shipping' && (
-              <div>
-                <h2 style={{ fontFamily: 'var(--font-serif)', color: '#f6c042', fontSize: '1.8rem', marginBottom: '8px' }}>
-                  Shipping and Delivery Policy
-                </h2>
-                <p>
-                  1ticket primarily provides digital pass and promotional information through its website. Delivery arrangements depend on the offer purchased.
-                </p>
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>Digital Passes:</h3>
-                <p>
-                  Passes are made available digitally in the customer's account under 'My Passes' or sent to the registered email address immediately upon payment confirmation.
-                </p>
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>Physical Products, Kits & Gifts:</h3>
-                <p>
-                  Offers including tangible items such as the Tanjore Painting Free Training Kit or promotional gift deliverables will specify delivery timelines, address verification methods, and carrier tracking on the offer voucher.
-                </p>
-                <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '20px', marginBottom: '8px' }}>Property and Construction Deliverables:</h3>
-                <p>
-                  Property documentation, site allotments, and construction agreements are conducted through direct developer consultations and registered legal instruments, not standard postal couriers.
+                <p style={{ marginTop: '20px', color: '#9ca3af' }}>
+                  For any summit assistance, contact the 1meet executive team at <strong>1meetchangelife@gmail.com</strong> or <strong>+91 93964 30548</strong>.
                 </p>
               </div>
             )}

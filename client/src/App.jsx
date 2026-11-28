@@ -47,11 +47,11 @@ export default function App() {
     if (hash.startsWith('coupon/')) {
       return 'coupon-detail';
     }
-    if (['home', 'explore', 'how-it-works', 'faq', 'admin', 'my-coupons', 'coupon-detail'].includes(hash)) {
+    if (['home', 'explore', 'how-it-works', 'faq', 'admin', 'my-passes', 'coupon-detail'].includes(hash)) {
       return hash;
     }
-    const saved = localStorage.getItem('1ticket_active_tab');
-    if (saved && ['home', 'explore', 'how-it-works', 'faq', 'admin', 'my-coupons', 'coupon-detail'].includes(saved)) {
+    const saved = localStorage.getItem('1meet_active_tab');
+    if (saved && ['home', 'explore', 'how-it-works', 'faq', 'admin', 'my-passes', 'coupon-detail'].includes(saved)) {
       return saved;
     }
     return 'home';
@@ -63,12 +63,12 @@ export default function App() {
 
   const [showSplash, setShowSplash] = useState(() => {
     // Only show splash animation on first visit in the session
-    const seen = sessionStorage.getItem('1ticket_splash_seen');
+    const seen = sessionStorage.getItem('1meet_splash_seen');
     return !seen;
   });
 
   const handleSplashComplete = () => {
-    sessionStorage.setItem('1ticket_splash_seen', 'true');
+    sessionStorage.setItem('1meet_splash_seen', 'true');
     setShowSplash(false);
   };
 
@@ -78,7 +78,7 @@ export default function App() {
 
   const setActiveTab = (tab) => {
     setActiveTabState(tab);
-    localStorage.setItem('1ticket_active_tab', tab);
+    localStorage.setItem('1meet_active_tab', tab);
     if (window.location.hash !== `#${tab}`) {
       window.history.replaceState(null, '', `#${tab}`);
     }
@@ -95,12 +95,12 @@ export default function App() {
           setDetailCoupon(matched);
         }
         setActiveTabState('coupon-detail');
-        localStorage.setItem('1ticket_active_tab', 'coupon-detail');
+        localStorage.setItem('1meet_active_tab', 'coupon-detail');
         return;
       }
-      if (['home', 'explore', 'how-it-works', 'faq', 'admin', 'my-coupons', 'coupon-detail'].includes(hash)) {
+      if (['home', 'explore', 'how-it-works', 'faq', 'admin', 'my-passes', 'coupon-detail'].includes(hash)) {
         setActiveTabState(hash);
-        localStorage.setItem('1ticket_active_tab', hash);
+        localStorage.setItem('1meet_active_tab', hash);
       }
     };
     window.addEventListener('hashchange', handleHashChange);
@@ -114,13 +114,13 @@ export default function App() {
   // Staff/Admin Auth state
   const [adminUser, setAdminUser] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('1ticket_user') || 'null');
+      return JSON.parse(localStorage.getItem('1meet_user') || 'null');
     } catch {
       return null;
     }
   });
   const [adminToken, setAdminToken] = useState(() => {
-    return localStorage.getItem('1ticket_token') || null;
+    return localStorage.getItem('1meet_token') || null;
   });
 
   // Search & Filter state matching hero bar
@@ -234,7 +234,7 @@ export default function App() {
           activeTab={activeTab}
           setActiveTab={(tab) => {
             setActiveTab(tab);
-            if (tab === 'my-coupons') setIsMyTicketsOpen(true);
+            if (tab === 'my-passes') setIsMyTicketsOpen(true);
           }}
           bookedCount={bookings.length}
           adminUser={adminUser}
@@ -248,8 +248,8 @@ export default function App() {
             user={adminUser}
             token={adminToken}
             onLogout={() => {
-              localStorage.removeItem('1ticket_token');
-              localStorage.removeItem('1ticket_user');
+              localStorage.removeItem('1meet_token');
+              localStorage.removeItem('1meet_user');
               setAdminUser(null);
               setAdminToken(null);
               setActiveTab('home');
@@ -270,7 +270,7 @@ export default function App() {
           onExploreCoupons={() => {
             setActiveTab('home');
             setTimeout(() => {
-              const el = document.getElementById('explore-coupons-section');
+              const el = document.getElementById('explore-passes-section');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }, 50);
           }}
@@ -464,7 +464,7 @@ export default function App() {
                   whileHover={{ scale: 1.04, boxShadow: '0 0 35px rgba(246, 192, 66, 0.65)' }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => {
-                    const el = document.getElementById('explore-coupons-section');
+                    const el = document.getElementById('explore-passes-section');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="btn-gold hero-primary-btn"
@@ -561,7 +561,7 @@ export default function App() {
 
                 <button
                   onClick={() => {
-                    const el = document.getElementById('explore-coupons-section');
+                    const el = document.getElementById('explore-passes-section');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="btn-gold"
@@ -637,7 +637,7 @@ export default function App() {
                   <div
                     onClick={() => {
                       setSelectedCategory('Investor Passes');
-                      const el = document.getElementById('explore-coupons-section');
+                      const el = document.getElementById('explore-passes-section');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }}
                     style={{
@@ -656,14 +656,14 @@ export default function App() {
                       <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff' }}>🎟️ Investor VIP Pass</div>
                       <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginTop: '2px' }}>Access Vetted Deals • VIP Lounge</div>
                     </div>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#4ade80' }}>FREE (₹0) ➔</span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#4ade80' }}></span>
                   </div>
 
                   {/* Businessman Pass */}
                   <div
                     onClick={() => {
                       setSelectedCategory('Business Passes');
-                      const el = document.getElementById('explore-coupons-section');
+                      const el = document.getElementById('explore-passes-section');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }}
                     style={{
@@ -708,7 +708,7 @@ export default function App() {
 
       {/* Explore Exclusive Coupons Section */}
       <section
-        id="explore-coupons-section"
+        id="explore-passes-section"
         style={{
           width: '100%',
           maxWidth: '1440px',
@@ -792,7 +792,7 @@ export default function App() {
         {/* 5 Passes Row with Reusable Universal Pass Template */}
         {loading ? (
           <div style={{ textAlign: 'center', padding: '60px 0', color: '#f6c042' }}>
-            <p>Loading festive exclusive passes...</p>
+            <p>Loading exclusive summit passes...</p>
           </div>
         ) : filteredCoupons.length === 0 ? (
           <div style={{
@@ -1308,7 +1308,7 @@ export default function App() {
               EVERYTHING YOU <span className="gold-gradient-text">NEED TO KNOW</span>
             </h2>
             <p style={{ color: '#9ca3af', fontSize: '0.9rem', margin: 0, lineHeight: 1.6 }}>
-              Quick answers to the most important questions about booking passes, lucky dip participation, QR redemption, and payments.
+              Quick answers to the most important questions about booking passes, QR redemption, and payments.
             </p>
           </div>
 
@@ -1497,7 +1497,7 @@ export default function App() {
                 padding: '4px 10px',
                 borderRadius: '4px'
               }}>
-                {selectedCouponDetails.badge || 'FESTIVE OFFER'}
+                {selectedCouponDetails.badge || 'SUMMIT PASS'}
               </div>
             </div>
 
@@ -1551,7 +1551,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Ticket Pass / Success Voucher Modal */}
+      {/* Ticket Pass / Success Pass Modal */}
       {activeTicketPass && (
         <TicketPassModal
           booking={activeTicketPass}
@@ -1641,7 +1641,7 @@ export default function App() {
         <Footer
           onNavigate={(tab) => {
             setActiveTab(tab);
-            if (tab === 'my-coupons') setIsMyTicketsOpen(true);
+            if (tab === 'my-passes') setIsMyTicketsOpen(true);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onOpenLegal={(policyId) => setActiveLegalPolicy(policyId)}
@@ -1655,12 +1655,12 @@ export default function App() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f6c042', display: 'inline-block', boxShadow: '0 0 8px rgba(246, 192, 66, 0.8)' }} />
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#e5e7eb', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                18/10/2026
+                06/12/2026
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px' }}>
               <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ffffff' }}>
-                ₹100
+                ₹499
               </span>
               <span style={{ fontSize: '0.78rem', color: '#9ca3af', fontWeight: 500 }}>
                 onwards

@@ -118,7 +118,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
         cameraSpec,
         config,
         (decodedText) => {
-          handleVoucherCodeDetected(decodedText);
+          handlePassCodeDetected(decodedText);
         },
         () => {
           // Frame callback
@@ -240,7 +240,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
     }
   };
 
-  const handleVoucherCodeDetected = async (code) => {
+  const handlePassCodeDetected = async (code) => {
     if (!code || isProcessingScanRef.current) return;
     const cleanCode = code.trim().toUpperCase();
 
@@ -253,8 +253,8 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
     scannedCodesHistoryRef.current.add(cleanCode);
     setManualCode(cleanCode);
 
-    // Verify voucher code while keeping camera running seamlessly
-    await verifyVoucherCode(cleanCode);
+    // Verify pass code while keeping camera running seamlessly
+    await verifyPassCode(cleanCode);
 
     // Start 3-second cooldown before allowing next scan
     setCooldownCountdown(3);
@@ -285,7 +285,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
     }
   };
 
-  const verifyVoucherCode = async (codeToVerify) => {
+  const verifyPassCode = async (codeToVerify) => {
     const code = (codeToVerify || manualCode).trim();
     if (!code) return;
 
@@ -325,7 +325,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
       console.error('Verify error:', err);
       setScanResult({
         valid: false,
-        error: 'Network connection failed while verifying voucher pass'
+        error: 'Network connection failed while verifying summit pass'
       });
     } finally {
       setVerifyLoading(false);
@@ -356,7 +356,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
               Live Camera <span className="gold-gradient-text">QR Scanner & Verification</span>
             </h2>
             <p style={{ margin: '4px 0 0', color: '#9ca3af', fontSize: '0.82rem' }}>
-              Aim your device camera at attendee voucher passes or enter voucher serial numbers directly.
+              Aim your device camera at attendee summit passes or enter pass serial numbers directly.
             </p>
           </div>
         </div>
@@ -532,7 +532,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
                   Camera Scanner is Ready
                 </p>
                 <p style={{ margin: 0, fontSize: '0.78rem', color: '#9ca3af', maxWidth: '280px' }}>
-                  Click "Start Camera" above to scan voucher QR passes directly from attendee screens or printouts.
+                  Click "Start Camera" above to scan summit QR passes directly from attendee screens or printouts.
                 </p>
               </div>
             )}
@@ -657,7 +657,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
                         <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>
                           {scanResult.valid
                             ? (scanResult.alreadyRedeemed ? 'Already Redeemed Prior' : 'VERIFIED & REDEEMED!')
-                            : 'Invalid Voucher'}
+                            : 'Invalid Pass'}
                         </div>
                         {(scanResult.booking || scanResult.ticket) && (
                           <div style={{ fontSize: '0.74rem', color: '#d1fae5' }}>
@@ -717,7 +717,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
                     zIndex: 10
                   }}>
                     <Sparkles size={13} />
-                    <span>Auto Continuous Scanner Active • Point at Voucher QR</span>
+                    <span>Auto Continuous Scanner Active • Point at Pass QR</span>
                   </div>
                 )}
 
@@ -784,7 +784,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
             boxShadow: '0 12px 36px rgba(0, 0, 0, 0.6)'
           }}>
             <h3 style={{ fontSize: '1rem', color: '#ffffff', margin: '0 0 12px', fontWeight: 700 }}>
-              Manual Voucher Code Lookup
+              Manual Pass Code Lookup
             </h3>
 
             <div className="scanner-manual-input-row">
@@ -793,7 +793,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
                 placeholder="e.g. 1TKT-WXYZ12-4567"
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') verifyVoucherCode(); }}
+                onKeyDown={(e) => { if (e.key === 'Enter') verifyPassCode(); }}
                 style={{
                   flex: 1,
                   padding: '11px 14px',
@@ -806,7 +806,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
                 }}
               />
               <button
-                onClick={() => verifyVoucherCode()}
+                onClick={() => verifyPassCode()}
                 disabled={verifyLoading || !manualCode.trim()}
                 className="btn-gold"
                 style={{ padding: '11px 20px', fontSize: '0.86rem' }}
@@ -819,7 +819,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
             {bookings.length > 0 && (
               <div>
                 <span style={{ fontSize: '0.72rem', color: '#9ca3af', display: 'block', marginBottom: '6px' }}>
-                  Quick Test Recent Vouchers:
+                  Quick Test Recent Passes:
                 </span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {bookings.slice(0, 4).map((b) => (
@@ -827,7 +827,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
                       key={b.id}
                       onClick={() => {
                         setManualCode(b.ticket_code);
-                        verifyVoucherCode(b.ticket_code);
+                        verifyPassCode(b.ticket_code);
                       }}
                       style={{
                         background: 'rgba(255, 255, 255, 0.04)',
@@ -872,8 +872,8 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
                     fontWeight: 800
                   }}>
                     {scanResult.valid
-                      ? (scanResult.alreadyRedeemed ? 'Pass Already Redeemed' : 'Valid Pass Voucher Verified!')
-                      : 'Invalid Voucher Code'}
+                      ? (scanResult.alreadyRedeemed ? 'Pass Already Redeemed' : 'Valid Summit Pass Verified!')
+                      : 'Invalid Pass Code'}
                   </h4>
                   <span style={{ fontSize: '0.76rem', color: '#d1d5db' }}>
                     {scanResult.message || scanResult.error}
@@ -902,7 +902,7 @@ export default function CameraScannerPage({ bookings = [], token, onScanSuccess 
                     <strong style={{ color: '#ffffff' }}>{(scanResult.booking || scanResult.ticket).customer_name}</strong>
                   </div>
                   <div>
-                    <span style={{ color: '#9ca3af', display: 'block', fontSize: '0.7rem' }}>VOUCHER SERIAL</span>
+                    <span style={{ color: '#9ca3af', display: 'block', fontSize: '0.7rem' }}>PASS SERIAL</span>
                     <strong style={{ color: '#f6c042', fontFamily: 'monospace' }}>
                       {(scanResult.booking || scanResult.ticket).ticket_code}
                     </strong>

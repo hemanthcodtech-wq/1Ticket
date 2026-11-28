@@ -47,8 +47,8 @@ export default function BookingModal({ coupon, onClose, onSuccess }) {
 
       const data = await res.json();
       if (data.success) {
-        localStorage.setItem('1ticket_customer_email', customerEmail.trim().toLowerCase());
-        localStorage.setItem('1ticket_customer_phone', cleanPhone);
+        localStorage.setItem('1meet_customer_email', customerEmail.trim().toLowerCase());
+        localStorage.setItem('1meet_customer_phone', cleanPhone);
         onSuccess(data.data);
       } else {
         setError(data.error || 'Failed to claim pass.');
@@ -88,7 +88,7 @@ export default function BookingModal({ coupon, onClose, onSuccess }) {
             </div>
             <div>
               <h2 style={{ fontSize: '1.25rem', margin: 0, color: '#ffffff' }}>Claim Exclusive Pass</h2>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: '#9ca3af' }}>Verified by 1ticket Guaranteed Trust</p>
+              <p style={{ margin: 0, fontSize: '0.78rem', color: '#9ca3af' }}>Verified by 1meet Guaranteed Trust</p>
             </div>
           </div>
           <button
@@ -139,7 +139,7 @@ export default function BookingModal({ coupon, onClose, onSuccess }) {
                 borderRadius: '4px',
                 marginBottom: '4px'
               }}>
-                {coupon.badge || 'FESTIVE SPECIAL'}
+                {coupon.badge || 'SUMMIT PASS'}
               </div>
               <h4 style={{ fontSize: '0.96rem', margin: '0 0 3px', color: '#ffffff' }}>{coupon.title}</h4>
               <p style={{ margin: 0, fontSize: '0.74rem', color: '#9ca3af' }}>{coupon.venue || 'Pan India Offers'}</p>
@@ -197,7 +197,7 @@ export default function BookingModal({ coupon, onClose, onSuccess }) {
 
             <div>
               <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#d1d5db', marginBottom: '6px' }}>
-                Email Address * (For Pass Voucher Code)
+                Email Address * (For Pass Code)
               </label>
               <div style={{ position: 'relative' }}>
                 <Mail size={16} color="#9ca3af" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
@@ -286,7 +286,7 @@ export default function BookingModal({ coupon, onClose, onSuccess }) {
           }}>
             <div>
               <span style={{ fontSize: '0.85rem', color: '#d1d5db', display: 'block' }}>Total Payable Amount</span>
-              <span style={{ fontSize: '0.72rem', color: '#9ca3af' }}>Includes festive bonus & draw entry</span>
+              <span style={{ fontSize: '0.72rem', color: '#9ca3af' }}>Includes 1-on-1 deal pod access & networking</span>
             </div>
             <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f6c042' }}>
               ₹{totalPrice.toLocaleString('en-IN')}

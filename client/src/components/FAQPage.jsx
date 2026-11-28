@@ -87,43 +87,43 @@ export default function FAQPage() {
       ]
     },
     {
-      category: 'Lucky Dip and Promotional Offers',
+      category: '1meet Summit & Pass Types',
       icon: <Gift size={18} color="#f6c042" />,
       questions: [
         {
           id: 11,
-          q: '11. Does buying a Lucky Dip Villa Pass guarantee that I will win a villa?',
-          a: 'No, not unless the specific offer explicitly states that the purchase itself entitles you to the villa. For a draw-based campaign, participation and any prize entitlement depend on the published rules, eligibility, valid entry requirements, and applicable law.'
+          q: '11. What passes are available for 1meet?',
+          a: '1meet offers two primary summit passes: Free VIP Pass (₹0) for verified Angel Investors and VCs, and the official Summit Pass (₹499) for Business Founders and Entrepreneurs.'
         },
         {
           id: 12,
-          q: '12. How does the Lucky Dip work?',
-          a: 'The procedure, entry criteria, campaign dates, winner-selection process, prize details, notification method, and claim deadline must be stated in the official rules for the particular campaign.'
+          q: '12. How does 1meet work?',
+          a: '1meet brings together investors with ticket sizes from ₹5,000 to ₹500 Cr+ and verified business founders. Businesses pitch their models live, meet investors 1-on-1 in dedicated deal pods, and close partnerships.'
         },
         {
           id: 13,
-          q: '13. How will winners be announced?',
-          a: 'If the campaign includes a prize draw, the official rules will explain how and where verified results are announced and how selected participants are contacted.'
+          q: '13. Is there really 0% commission on investments?',
+          a: 'Yes. 1meet takes 0% commission, 0% brokerage, and zero equity cuts. All funding agreements and term sheets are settled directly between the founder and the investor.'
         },
         {
           id: 14,
-          q: '14. Is the Baleno car gift guaranteed?',
-          a: 'Only if the applicable offer explicitly promises a car to every qualifying customer and the stated conditions are met. If it is a prize or draw-based offer, the published campaign rules apply.'
+          q: '14. What privileges does the Investor VIP Pass include?',
+          a: 'The Investor VIP Pass (₹0) includes complimentary access to the executive summit lounge, exclusive 1-on-1 deal pods, access to founder pitch decks, and private networking sessions.'
         },
         {
           id: 15,
-          q: '15. What is the Villa Booking Benefit?',
-          a: 'It is a promotional offer associated with eligible villa bookings. The exact benefits, including any advertised plot exchange or discount, depend on the approved offer terms, property availability, eligibility, and applicable agreements.'
+          q: '15. What does the Business Man Pass include?',
+          a: 'The Business Man Pass includes live stage pitching eligibility, showcase space, access to registered angel investors, and full-day summit session admission.'
         },
         {
           id: 16,
-          q: '16. Is the advertised construction rate applicable to every project?',
-          a: 'Not necessarily. The rate may depend on project specifications, materials, location, scope of work, and other conditions. Confirm the written quotation and inclusions with the responsible provider.'
+          q: '16. How do I receive my pass upon booking?',
+          a: 'Your digital pass with a unique QR code is generated instantly on screen, sent to your registered email via 1meetchangelife@gmail.com, and remains accessible anytime under "My Passes".'
         },
         {
           id: 17,
-          q: '17. Does the Tanjore Painting Course include a free kit?',
-          a: 'The course and kit inclusions will be stated on the relevant offer page. Any eligibility, delivery, course schedule, or other conditions must be checked before purchase.'
+          q: '17. Can I bring guests or team members?',
+          a: 'Each pass admits one verified attendee. Additional team members or co-founders can register for their own individual passes through the platform.'
         }
       ]
     },
