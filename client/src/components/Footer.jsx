@@ -293,11 +293,11 @@ export default function Footer({ onNavigate, onOpenLegal }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#d1d5db' }}>
                 <Mail size={15} color="#f6c042" />
-                <span>support@1meet.com</span>
+                <a href="mailto:1meetchangelife@gmail.com" style={{ color: '#d1d5db', textDecoration: 'none' }}>1meetchangelife@gmail.com</a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#d1d5db' }}>
                 <Phone size={15} color="#f6c042" />
-                <span>+91 (080) 4123-8899 / 24x7</span>
+                <a href="tel:+919396430548" style={{ color: '#d1d5db', textDecoration: 'none' }}>+91 93964 30548</a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#d1d5db' }}>
                 <MapPin size={15} color="#f6c042" />
