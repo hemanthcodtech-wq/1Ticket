@@ -632,9 +632,11 @@ export default function App() {
                 </div>
 
                 {/* 2 Roles Quick Action Grid */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '18px' }}>
                   {/* Investor Pass */}
-                  <div
+                  <motion.div
+                    whileHover={{ scale: 1.02, backgroundColor: 'rgba(246, 192, 66, 0.16)', borderColor: 'rgba(74, 222, 128, 0.65)' }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => {
                       setSelectedCategory('Investor Passes');
                       const el = document.getElementById('explore-passes-section');
@@ -642,48 +644,84 @@ export default function App() {
                     }}
                     style={{
                       background: 'rgba(246, 192, 66, 0.1)',
-                      border: '1px solid rgba(246, 192, 66, 0.35)',
+                      border: '1px solid rgba(246, 192, 66, 0.4)',
                       borderRadius: '12px',
                       padding: '12px 14px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
+                      gap: '10px',
                       cursor: 'pointer',
+                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.25)',
                       transition: 'all 0.2s'
                     }}
                   >
-                    <div>
+                    <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff' }}>🎟️ Investor VIP Pass</div>
                       <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginTop: '2px' }}>Access Vetted Deals • VIP Lounge</div>
                     </div>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#4ade80' }}></span>
-                  </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px', flexShrink: 0 }}>
+                      <span style={{ fontSize: '0.76rem', fontWeight: 900, color: '#4ade80' }}>FREE ₹0</span>
+                      <span style={{
+                        fontSize: '0.68rem',
+                        fontWeight: 800,
+                        color: '#060709',
+                        background: 'linear-gradient(135deg, #4ade80 0%, #22c55e 100%)',
+                        padding: '3px 9px',
+                        borderRadius: '999px',
+                        boxShadow: '0 0 12px rgba(74, 222, 128, 0.45)',
+                        letterSpacing: '0.02em',
+                        whiteSpace: 'nowrap'
+                      }}>
+                        Click Here ➔
+                      </span>
+                    </div>
+                  </motion.div>
 
                   {/* Businessman Pass */}
-                  <div
+                  <motion.div
+                    whileHover={{ scale: 1.02, backgroundColor: 'rgba(246, 192, 66, 0.12)', borderColor: 'rgba(246, 192, 66, 0.65)' }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => {
                       setSelectedCategory('Business Passes');
                       const el = document.getElementById('explore-passes-section');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }}
                     style={{
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      background: 'rgba(255, 255, 255, 0.05)',
+                      border: '1px solid rgba(246, 192, 66, 0.28)',
                       borderRadius: '12px',
                       padding: '12px 14px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
+                      gap: '10px',
                       cursor: 'pointer',
+                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.25)',
                       transition: 'all 0.2s'
                     }}
                   >
-                    <div>
+                    <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff' }}>💼 Business Man Pass</div>
                       <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginTop: '2px' }}>Pitch Live • Stall & Directory</div>
                     </div>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#f6c042' }}>₹499 / mo ➔</span>
-                  </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px', flexShrink: 0 }}>
+                      <span style={{ fontSize: '0.76rem', fontWeight: 900, color: '#f6c042' }}>₹499 / mo</span>
+                      <span style={{
+                        fontSize: '0.68rem',
+                        fontWeight: 800,
+                        color: '#060709',
+                        background: 'linear-gradient(135deg, #fde047 0%, #f6c042 100%)',
+                        padding: '3px 9px',
+                        borderRadius: '999px',
+                        boxShadow: '0 0 12px rgba(246, 192, 66, 0.45)',
+                        letterSpacing: '0.02em',
+                        whiteSpace: 'nowrap'
+                      }}>
+                        Click Here ➔
+                      </span>
+                    </div>
+                  </motion.div>
                 </div>
 
                 {/* Trust Footer */}
