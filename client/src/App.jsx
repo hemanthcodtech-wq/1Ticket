@@ -1232,8 +1232,8 @@ export default function App() {
                   <Phone size={16} color="#f6c042" style={{ marginTop: '2px', flexShrink: 0 }} />
                   <div>
                     <div style={{ fontSize: '0.72rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Helpline & Support</div>
-                    <a href="tel:+919396430548" style={{ fontSize: '0.94rem', color: '#f6c042', fontWeight: 700, textDecoration: 'none' }}>
-                      +91 93964 30548
+                    <a href="tel:+917989938718" style={{ fontSize: '0.94rem', color: '#f6c042', fontWeight: 700, textDecoration: 'none' }}>
+                      +91 79899 38718
                     </a>
                   </div>
                 </div>
@@ -1385,7 +1385,7 @@ export default function App() {
               },
               {
                 q: 'Who do I contact if I have questions or need summit assistance?',
-                a: 'Our dedicated summit desk is available via direct helpline at +91 93964 30548 and email at 1meetchangelife@gmail.com. You can also visit our registration counter at the summit venue.'
+                a: 'Our dedicated summit desk is available via direct helpline at +91 79899 38718 and email at 1meetchangelife@gmail.com. You can also visit our registration counter at the summit venue.'
               }
             ].map((faq, idx) => {
               const isOpen = !!openHomeFaqs[idx];

@@ -257,7 +257,7 @@ export async function createBooking({
   const bookingId = 'bk-' + Math.random().toString(36).substring(2, 9);
   const ticketCode = '1TKT-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Math.floor(1000 + Math.random() * 9000);
   const calculatedTotal = totalPrice !== undefined ? Number(totalPrice) : (Number(event.price) * seatCount);
-  const finalStatus = status || (calculatedTotal > 0 && paymentScreenshot ? 'pending_approval' : 'confirmed');
+  const finalStatus = status || (calculatedTotal > 0 ? 'pending_approval' : 'confirmed');
   const attendeesJson = JSON.stringify(attendees || []);
 
   if (isNeonConnected && sql) {

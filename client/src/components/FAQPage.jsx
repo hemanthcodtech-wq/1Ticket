@@ -476,7 +476,7 @@ export default function FAQPage() {
           </div>
         </div>
         <button
-          onClick={() => alert('Support Contact: 1meetchangelife@gmail.com | Helpline: +91 93964 30548')}
+          onClick={() => alert('Support Contact: 1meetchangelife@gmail.com | Helpline: +91 79899 38718')}
           className="btn-gold"
           style={{ padding: '9px 20px', fontSize: '0.86rem' }}
         >

@@ -191,7 +191,7 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
                 </p>
 
                 <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>1. Information We Collect</h3>
-                <p><strong>Registration details:</strong> Full Name, Email Address (e.g. 1meetchangelife@gmail.com), Mobile Helpline number (+91 93964 30548), Organization/Company name, and designation.</p>
+                <p><strong>Registration details:</strong> Full Name, Email Address (e.g. 1meetchangelife@gmail.com), Mobile Helpline number (+91 79899 38718), Organization/Company name, and designation.</p>
                 <p><strong>Pass details:</strong> Pass Type (Investor VIP ₹0 / Business Man Pass), Unique Pass Serial Code, Event Date, QR Verification Status, and Check-in timestamp.</p>
                 <p><strong>Payment details:</strong> Transaction IDs and payment confirmation status processed securely via standard RBI-authorized payment gateways (Razorpay). 1meet does not store credit/debit card numbers or net banking passwords.</p>
 
@@ -199,7 +199,7 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
                 <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
                   <li>To generate and email your digital 1meet Summit Pass with QR code.</li>
                   <li>To authenticate entry at summit registration desks via coordinator scanners.</li>
-                  <li>To provide direct customer care and summit updates via 1meetchangelife@gmail.com or helpline +91 93964 30548.</li>
+                  <li>To provide direct customer care and summit updates via 1meetchangelife@gmail.com or helpline +91 79899 38718.</li>
                   <li>To maintain venue safety and regulatory compliance.</li>
                 </ul>
 
@@ -239,7 +239,7 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
 
                 <h3 style={{ color: '#fff', fontSize: '1.2rem', marginTop: '24px', marginBottom: '8px' }}>3. Duplicate or Failed Transactions</h3>
                 <p>
-                  In the event of accidental duplicate payments or deductions for unconfirmed passes, our team will initiate a full refund within 3 business days. Funds typically credit to your bank account within 5-7 business days. Contact <strong>1meetchangelife@gmail.com</strong> or call <strong>+91 93964 30548</strong>.
+                  In the event of accidental duplicate payments or deductions for unconfirmed passes, our team will initiate a full refund within 3 business days. Funds typically credit to your bank account within 5-7 business days. Contact <strong>1meetchangelife@gmail.com</strong> or call <strong>+91 79899 38718</strong>.
                 </p>
               </div>
             )}
@@ -324,7 +324,7 @@ export default function LegalModal({ activeTab = 'terms', onClose }) {
                   <li>If an attendee cannot attend the rescheduled summit date, a full pass transfer or credit pass for the subsequent summit edition will be provided.</li>
                 </ul>
                 <p style={{ marginTop: '20px', color: '#9ca3af' }}>
-                  For any summit assistance, contact the 1meet executive team at <strong>1meetchangelife@gmail.com</strong> or <strong>+91 93964 30548</strong>.
+                  For any summit assistance, contact the 1meet executive team at <strong>1meetchangelife@gmail.com</strong> or <strong>+91 79899 38718</strong>.
                 </p>
               </div>
             )}

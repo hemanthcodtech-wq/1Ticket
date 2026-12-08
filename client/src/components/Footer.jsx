@@ -296,7 +296,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#d1d5db' }}>
                 <Phone size={15} color="#f6c042" />
-                <a href="tel:+919396430548" style={{ color: '#d1d5db', textDecoration: 'none' }}>+91 93964 30548</a>
+                <a href="tel:+919396430548" style={{ color: '#d1d5db', textDecoration: 'none' }}>+91 79899 38718</a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#d1d5db' }}>
                 <MapPin size={15} color="#f6c042" />

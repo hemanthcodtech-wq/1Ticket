@@ -56,7 +56,7 @@ export default function CouponDetailPage({
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'terms' | 'benefits'
 
   // UPI & Screenshot Upload State
-  const [upiConfig, setUpiConfig] = useState({ upiId: 'gurrala388@federal', merchantName: 'GURRALA RAMAKANTH RAYAL' });
+  const [upiConfig, setUpiConfig] = useState({ upiId: 'gurrala-388@federal', merchantName: 'GURRALA RAMAKANTH RAYAL' });
   const [upiCopied, setUpiCopied] = useState(false);
   const [screenshotFile, setScreenshotFile] = useState(null);
   const [screenshotPreview, setScreenshotPreview] = useState('');

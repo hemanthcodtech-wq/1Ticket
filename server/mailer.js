@@ -154,7 +154,7 @@ export async function sendCouponConfirmationEmail({
           </div>
 
           <div style="background-color: #080a0f; padding: 16px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: #6b7280;">
-            © 2026 1meet Platforms • Helpline: +91 93964 30548 • 1meetchangelife@gmail.com
+            © 2026 1meet Platforms • Helpline: +91 79899 38718 • 1meetchangelife@gmail.com
           </div>
         </div>
       </div>

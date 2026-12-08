@@ -56,7 +56,22 @@ export default function MyTicketsModal({ bookings = [], onSelectPass, onClose, o
       const data = await res.json();
 
       if (data.success && Array.isArray(data.data) && data.data.length > 0) {
-        setServerBookings(data.data);
+        const approved = data.data.filter(b => b.status !== 'pending_approval' && b.status !== 'rejected');
+        const hasPending = data.data.some(b => b.status === 'pending_approval');
+        const hasRejected = data.data.some(b => b.status === 'rejected');
+
+        if (approved.length === 0) {
+          setServerBookings([]);
+          setIsVerified(false);
+          if (hasPending) {
+            setError('Your payment is pending admin approval. Please wait for the admin to approve your booking before accessing your passes.');
+          } else if (hasRejected) {
+            setError('Your payment was rejected by the admin. Please contact support for assistance.');
+          }
+          return;
+        }
+
+        setServerBookings(approved);
         setIsVerified(true);
         localStorage.setItem('1meet_customer_email', emailTrim);
         localStorage.setItem('1meet_customer_phone', phoneTrim);
