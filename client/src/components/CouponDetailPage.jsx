@@ -23,8 +23,14 @@ import {
   Share2,
   ExternalLink,
   Loader2,
-  ArrowRight
+  ArrowRight,
+  QrCode,
+  Upload,
+  Copy,
+  Check,
+  Smartphone
 } from 'lucide-react';
+import { QRCodeCanvas } from 'qrcode.react';
 import TypewriterHeader from './TypewriterHeader';
 import { getApiUrl } from '../config/api';
 
@@ -46,15 +52,33 @@ export default function CouponDetailPage({
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [paymentStep, setPaymentStep] = useState('details'); // 'details' | 'processing' | 'confirmed'
+  const [paymentStep, setPaymentStep] = useState('details'); // 'details' | 'upi_payment' | 'pending_approval' | 'confirmed'
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'terms' | 'benefits'
 
-  // Pre-fill from localStorage if customer previously searched or booked
+  // UPI & Screenshot Upload State
+  const [upiConfig, setUpiConfig] = useState({ upiId: 'gurrala388@federal', merchantName: 'GURRALA RAMAKANTH RAYAL' });
+  const [upiCopied, setUpiCopied] = useState(false);
+  const [screenshotFile, setScreenshotFile] = useState(null);
+  const [screenshotPreview, setScreenshotPreview] = useState('');
+  const [screenshotUrl, setScreenshotUrl] = useState('');
+  const [uploadingScreenshot, setUploadingScreenshot] = useState(false);
+  const [utrNumber, setUtrNumber] = useState('');
+
+  // Pre-fill from localStorage & fetch UPI config
   useEffect(() => {
     const savedEmail = localStorage.getItem('1meet_customer_email') || '';
     const savedPhone = localStorage.getItem('1meet_customer_phone') || '';
     if (savedEmail) setPrimaryEmail(savedEmail);
     if (savedPhone) setPrimaryPhone(savedPhone);
+
+    fetch(getApiUrl('/api/payment/upi-config'))
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && d.upiId) {
+          setUpiConfig({ upiId: d.upiId, merchantName: d.merchantName || '1meet Change Life' });
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Sync attendees array length whenever passCount changes
@@ -146,114 +170,125 @@ export default function CouponDetailPage({
       }))
     ];
 
+    // If Free Pass (₹0), book immediately without UPI payment
+    if (totalAmount === 0) {
+      try {
+        setLoading(true);
+        const bookingRes = await fetch(getApiUrl('/api/bookings'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            eventId: coupon.id,
+            customerName: primaryName.trim(),
+            customerEmail: primaryEmail.trim().toLowerCase(),
+            customerPhone: cleanPrimaryPhone,
+            seatCount: passCount,
+            seats: Array.from({ length: passCount }, (_, i) => `CPN-${coupon.id.slice(-4).toUpperCase()}-P${i + 1}`),
+            totalPrice: 0,
+            attendees: compiledAttendees,
+            paymentId: `FREE_${Date.now()}`
+          })
+        });
+        const bookingData = await bookingRes.json();
+        if (bookingData.success) {
+          localStorage.setItem('1meet_customer_email', primaryEmail.trim().toLowerCase());
+          localStorage.setItem('1meet_customer_phone', cleanPrimaryPhone);
+          setPaymentStep('confirmed');
+          if (onBookingSuccess) onBookingSuccess(bookingData.data);
+        } else {
+          setError(bookingData.error || 'Failed to claim free pass.');
+        }
+      } catch (err) {
+        setError('Network error while claiming pass. Please retry.');
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    // Paid Pass: Move to UPI QR + App Redirect + Screenshot Upload step on the same page
+    setPaymentStep('upi_payment');
+  };
+
+  // Handle Payment Screenshot Upload
+  const handleScreenshotChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError(null);
+    setScreenshotFile(file);
+    setScreenshotPreview(URL.createObjectURL(file));
+
+    try {
+      setUploadingScreenshot(true);
+      const formData = new FormData();
+      formData.append('image', file);
+      const res = await fetch(getApiUrl('/api/upload'), {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (data.success && data.imageUrl) {
+        setScreenshotUrl(data.imageUrl);
+      } else {
+        setError(data.error || 'Failed to upload screenshot. Please try again.');
+      }
+    } catch (err) {
+      setError('Network error uploading screenshot.');
+    } finally {
+      setUploadingScreenshot(false);
+    }
+  };
+
+  // Submit UPI Payment Screenshot for Admin Approval
+  const handleSubmitUpiBooking = async (e) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!screenshotUrl) {
+      setError('Please upload your UPI payment screenshot before submitting.');
+      return;
+    }
+
+    const cleanPrimaryPhone = primaryPhone.replace(/[^0-9]/g, '');
+    const compiledAttendees = [
+      { name: primaryName.trim(), phone: cleanPrimaryPhone, isPrimary: true },
+      ...attendees.slice(1).map((att, idx) => ({
+        name: att.name.trim(),
+        phone: att.phone.replace(/[^0-9]/g, ''),
+        passNumber: idx + 2
+      }))
+    ];
+
     try {
       setLoading(true);
-
-      // 1. Fetch Razorpay Order from server
-      const orderRes = await fetch(getApiUrl('/api/payment/create-order'), {
+      const bookingRes = await fetch(getApiUrl('/api/bookings'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          amount: totalAmount,
-          receipt: `rcpt_${coupon.id}_${Date.now()}`
+          eventId: coupon.id,
+          customerName: primaryName.trim(),
+          customerEmail: primaryEmail.trim().toLowerCase(),
+          customerPhone: cleanPrimaryPhone,
+          seatCount: passCount,
+          seats: Array.from({ length: passCount }, (_, i) => `CPN-${coupon.id.slice(-4).toUpperCase()}-P${i + 1}`),
+          totalPrice: totalAmount,
+          attendees: compiledAttendees,
+          paymentScreenshot: screenshotUrl,
+          utrNumber: utrNumber.trim() || null
         })
       });
 
-      const orderData = await orderRes.json();
-      if (!orderData.success || !orderData.order) {
-        throw new Error(orderData.error || 'Failed to initialize payment gateway.');
-      }
-
-      const { order, keyId } = orderData;
-
-      // Function to finalize booking on the backend AFTER payment verification
-      const finalizeBooking = async (paymentId, razorpayOrderId) => {
-        try {
-          const bookingRes = await fetch(getApiUrl('/api/bookings'), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              eventId: coupon.id,
-              customerName: primaryName.trim(),
-              customerEmail: primaryEmail.trim().toLowerCase(),
-              customerPhone: cleanPrimaryPhone,
-              seatCount: passCount,
-              seats: Array.from({ length: passCount }, (_, i) => `CPN-${coupon.id.slice(-4).toUpperCase()}-P${i + 1}`),
-              totalPrice: totalAmount,
-              attendees: compiledAttendees,
-              paymentId: paymentId,
-              razorpayOrderId: razorpayOrderId
-            })
-          });
-
-          const bookingData = await bookingRes.json();
-          if (bookingData.success) {
-            localStorage.setItem('1meet_customer_email', primaryEmail.trim().toLowerCase());
-            localStorage.setItem('1meet_customer_phone', cleanPrimaryPhone);
-            setPaymentStep('confirmed');
-            if (onBookingSuccess) {
-              onBookingSuccess(bookingData.data);
-            }
-          } else {
-            setError(bookingData.error || 'Booking recording failed after payment. Please contact support.');
-          }
-        } catch (bookingErr) {
-          console.error('Finalize booking error:', bookingErr);
-          setError('Payment succeeded but pass confirmation had a network error. Your receipt is saved.');
-        } finally {
-          setLoading(false);
-        }
-      };
-
-      // 2. Trigger Razorpay Standard Modal if Razorpay SDK loaded
-      if (typeof window !== 'undefined' && window.Razorpay) {
-        const options = {
-          key: keyId,
-          amount: order.amount,
-          currency: order.currency || 'INR',
-          name: '1meet Platforms',
-          description: `${coupon.title} (${passCount} Pass${passCount > 1 ? 'es' : ''})`,
-          image: '/logo.png',
-          order_id: order.id,
-          prefill: {
-            name: primaryName,
-            email: primaryEmail,
-            contact: cleanPrimaryPhone
-          },
-          notes: {
-            coupon_id: coupon.id,
-            pass_count: passCount
-          },
-          theme: {
-            color: '#f6c042'
-          },
-          handler: function (response) {
-            // Success handler called strictly upon completion of payment
-            const paymentId = response.razorpay_payment_id || `pay_${Date.now()}`;
-            finalizeBooking(paymentId, response.razorpay_order_id || order.id);
-          },
-          modal: {
-            ondismiss: function () {
-              setLoading(false);
-            }
-          }
-        };
-
-        const rzpInstance = new window.Razorpay(options);
-        rzpInstance.on('payment.failed', function (resp) {
-          setError(`Payment failed: ${resp.error?.description || 'Transaction declined'}`);
-          setLoading(false);
-        });
-        rzpInstance.open();
+      const bookingData = await bookingRes.json();
+      if (bookingData.success) {
+        localStorage.setItem('1meet_customer_email', primaryEmail.trim().toLowerCase());
+        localStorage.setItem('1meet_customer_phone', cleanPrimaryPhone);
+        setPaymentStep('pending_approval');
       } else {
-        // Fallback simulate instant verified checkout if Razorpay script is blocked or offline
-        console.warn('Razorpay SDK not loaded, executing instant verified sandbox checkout');
-        const simulatedPaymentId = 'pay_sim_' + Math.random().toString(36).substring(2, 10).toUpperCase();
-        await finalizeBooking(simulatedPaymentId, order.id);
+        setError(bookingData.error || 'Failed to submit booking.');
       }
     } catch (err) {
-      console.error('Checkout processing error:', err);
-      setError(err.message || 'Payment initiation failed. Please try again.');
+      setError('Network error while submitting payment proof. Please retry.');
+    } finally {
       setLoading(false);
     }
   };
@@ -889,51 +924,397 @@ export default function CouponDetailPage({
                   </div>
                 </div>
 
-                {/* Razorpay Purchase Button */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn-gold"
-                  style={{
-                    width: '100%',
-                    padding: '14px',
-                    fontSize: '0.98rem',
-                    fontWeight: 800,
-                    borderRadius: '8px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '10px',
-                    boxShadow: '0 8px 24px rgba(246, 192, 66, 0.35)',
-                    opacity: loading ? 0.75 : 1,
-                    cursor: loading ? 'wait' : 'pointer'
-                  }}
-                >
-                  {loading ? (
-                    <Loader2 size={18} className="animate-spin" />
-                  ) : (
-                    <CreditCard size={18} />
-                  )}
-                  <span>
-                    {loading ? 'Opening Razorpay Gateway...' : `Pay ₹${totalAmount.toLocaleString('en-IN')} via Razorpay`}
-                  </span>
-                </button>
+                {/* Purchase / Continue Button */}
+                {paymentStep === 'details' && (
+                  <>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="btn-gold"
+                      style={{
+                        width: '100%',
+                        padding: '14px',
+                        fontSize: '0.98rem',
+                        fontWeight: 800,
+                        borderRadius: '8px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '10px',
+                        boxShadow: '0 8px 24px rgba(246, 192, 66, 0.35)',
+                        opacity: loading ? 0.75 : 1,
+                        cursor: loading ? 'wait' : 'pointer'
+                      }}
+                    >
+                      {loading ? (
+                        <Loader2 size={18} className="animate-spin" />
+                      ) : (
+                        <QrCode size={18} />
+                      )}
+                      <span>
+                        {loading
+                          ? 'Processing...'
+                          : totalAmount === 0
+                            ? 'Claim Free Pass (₹0)'
+                            : `Pay ₹${totalAmount.toLocaleString('en-IN')} via UPI / QR`}
+                      </span>
+                    </button>
 
-                {/* Secure Trust Badges */}
-                <div className="coupon-trust-badges">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <Lock size={12} color="#22c55e" /> Razorpay 256-bit SSL
-                  </span>
-                  <span className="coupon-trust-dot">•</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <Mail size={12} color="#f6c042" /> QR Pass via Email
-                  </span>
-                  <span className="coupon-trust-dot">•</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <ShieldCheck size={12} color="#22c55e" /> Instant Activation
-                  </span>
-                </div>
+                    {/* Secure Trust Badges */}
+                    <div className="coupon-trust-badges">
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <Lock size={12} color="#22c55e" /> Direct UPI Verified
+                      </span>
+                      <span className="coupon-trust-dot">•</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <Mail size={12} color="#f6c042" /> QR Pass via Email
+                      </span>
+                      <span className="coupon-trust-dot">•</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <ShieldCheck size={12} color="#22c55e" /> Admin Verified
+                      </span>
+                    </div>
+                  </>
+                )}
               </form>
+
+              {/* STEP 2: UPI QR + PhonePe / GPay App Redirect + Screenshot Upload */}
+              {paymentStep === 'upi_payment' && (() => {
+                const upiQuery = `pa=${encodeURIComponent(upiConfig.upiId)}&pn=${encodeURIComponent(upiConfig.merchantName)}&am=${totalAmount}&cu=INR&tn=${encodeURIComponent(`1meet ${coupon.title}`)}`;
+                const upiUri = `upi://pay?${upiQuery}`;
+                const phonePeUri = `phonepe://pay?${upiQuery}`;
+                const gpayUri = `tez://upi/pay?${upiQuery}`;
+                const paytmUri = `paytmmp://pay?${upiQuery}`;
+
+                return (
+                  <form onSubmit={handleSubmitUpiBooking} style={{ marginTop: '8px' }}>
+                    <div style={{
+                      background: 'rgba(246, 192, 66, 0.06)',
+                      border: '1px solid rgba(246, 192, 66, 0.35)',
+                      borderRadius: '12px',
+                      padding: '16px',
+                      textAlign: 'center',
+                      marginBottom: '16px'
+                    }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#f6c042', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>
+                        Step 1: Scan QR or Open UPI App
+                      </div>
+
+                      {/* Dynamic UPI QR Code */}
+                      <div style={{
+                        display: 'inline-block',
+                        background: '#ffffff',
+                        padding: '10px',
+                        borderRadius: '10px',
+                        marginBottom: '10px'
+                      }}>
+                        <QRCodeCanvas value={upiUri} size={160} level="M" />
+                      </div>
+
+                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff', marginBottom: '2px' }}>
+                        Amount: <span style={{ color: '#f6c042' }}>₹{totalAmount.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginBottom: '8px' }}>
+                        Payee: <strong style={{ color: '#e5e7eb' }}>{upiConfig.merchantName}</strong>
+                      </div>
+
+                      {/* Copy UPI ID */}
+                      <div style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        background: '#131722',
+                        border: '1px solid rgba(255,255,255,0.12)',
+                        borderRadius: '8px',
+                        padding: '6px 10px',
+                        fontSize: '0.78rem',
+                        color: '#d1d5db',
+                        marginBottom: '12px'
+                      }}>
+                        <span>UPI ID: <strong style={{ color: '#ffffff' }}>{upiConfig.upiId}</strong></span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(upiConfig.upiId);
+                            setUpiCopied(true);
+                            setTimeout(() => setUpiCopied(false), 2000);
+                          }}
+                          style={{ background: 'transparent', border: 'none', color: '#f6c042', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+                          title="Copy UPI ID"
+                        >
+                          {upiCopied ? <Check size={14} color="#4ade80" /> : <Copy size={14} />}
+                        </button>
+                      </div>
+
+                      {/* Direct App Redirect Buttons (PhonePe, GPay, Paytm, Any UPI) */}
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '4px' }}>
+                        <a
+                          href={phonePeUri}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '8px',
+                            padding: '9px 10px',
+                            borderRadius: '8px',
+                            background: '#5f259f',
+                            color: '#ffffff',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            textDecoration: 'none'
+                          }}
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="11" fill="#ffffff" />
+                            <text x="12" y="16" textAnchor="middle" fontSize="12" fontWeight="800" fill="#5f259f" fontFamily="sans-serif">पे</text>
+                          </svg>
+                          PhonePe
+                        </a>
+                        <a
+                          href={gpayUri}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '8px',
+                            padding: '9px 10px',
+                            borderRadius: '8px',
+                            background: '#1f2937',
+                            border: '1px solid rgba(255,255,255,0.18)',
+                            color: '#ffffff',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            textDecoration: 'none'
+                          }}
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.57-5.15 3.57-8.82z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.11A12 12 0 0 0 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.61H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.39l3.99-3.11z"/>
+                            <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.69 1.29 6.61l3.99 3.11c.95-2.84 3.6-4.95 6.72-4.95z"/>
+                          </svg>
+                          Google Pay
+                        </a>
+                        <a
+                          href={paytmUri}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '8px',
+                            padding: '9px 10px',
+                            borderRadius: '8px',
+                            background: '#00baf2',
+                            color: '#002970',
+                            fontSize: '0.78rem',
+                            fontWeight: 800,
+                            textDecoration: 'none'
+                          }}
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <rect x="1" y="4" width="22" height="16" rx="4" fill="#002970" />
+                            <text x="12" y="15" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#00baf2" fontFamily="sans-serif">PAY</text>
+                          </svg>
+                          Paytm
+                        </a>
+                        <a
+                          href={upiUri}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '8px',
+                            padding: '9px 10px',
+                            borderRadius: '8px',
+                            background: 'rgba(255, 255, 255, 0.1)',
+                            border: '1px solid rgba(255, 255, 255, 0.2)',
+                            color: '#ffffff',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            textDecoration: 'none'
+                          }}
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M13 3L4 14h7l-2 7 9-11h-7l2-7z" fill="#f6c042" />
+                          </svg>
+                          Other UPI
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Step 2: Upload Payment Screenshot */}
+                    <div style={{
+                      background: '#131722',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      borderRadius: '12px',
+                      padding: '14px',
+                      marginBottom: '14px'
+                    }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#f6c042', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                        Step 2: Upload Payment Screenshot *
+                      </div>
+                      <p style={{ fontSize: '0.74rem', color: '#9ca3af', margin: '0 0 10px' }}>
+                        After paying in PhonePe / GPay / Paytm, return here and upload your payment screenshot for Admin approval.
+                      </p>
+
+                      <label style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '6px',
+                        padding: '14px',
+                        border: '1.5px dashed rgba(246, 192, 66, 0.45)',
+                        borderRadius: '10px',
+                        background: 'rgba(246, 192, 66, 0.04)',
+                        cursor: 'pointer',
+                        color: '#ffffff',
+                        fontSize: '0.8rem',
+                        fontWeight: 600
+                      }}>
+                        {uploadingScreenshot ? (
+                          <>
+                            <Loader2 size={18} className="animate-spin" color="#f6c042" />
+                            <span>Uploading screenshot...</span>
+                          </>
+                        ) : screenshotUrl ? (
+                          <>
+                            <CheckCircle2 size={18} color="#4ade80" />
+                            <span style={{ color: '#4ade80' }}>Screenshot Uploaded! ({screenshotFile?.name || 'Ready'})</span>
+                          </>
+                        ) : (
+                          <>
+                            <Upload size={18} color="#f6c042" />
+                            <span>Tap to Upload Payment Screenshot</span>
+                          </>
+                        )}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleScreenshotChange}
+                          style={{ display: 'none' }}
+                        />
+                      </label>
+
+                      {screenshotPreview && (
+                        <div style={{ marginTop: '10px', textAlign: 'center' }}>
+                          <img
+                            src={screenshotPreview}
+                            alt="Payment Screenshot Preview"
+                            style={{ maxHeight: '140px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.15)' }}
+                          />
+                        </div>
+                      )}
+
+                      <input
+                        type="text"
+                        placeholder="Optional: 12-digit UTR / Transaction ID"
+                        value={utrNumber}
+                        onChange={(e) => setUtrNumber(e.target.value)}
+                        style={{
+                          width: '100%',
+                          marginTop: '10px',
+                          background: '#0d1017',
+                          border: '1px solid rgba(255,255,255,0.12)',
+                          borderRadius: '8px',
+                          padding: '9px 12px',
+                          color: '#ffffff',
+                          fontSize: '0.82rem'
+                        }}
+                      />
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '10px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentStep('details')}
+                        className="btn-gold-outline"
+                        style={{ padding: '12px 14px', fontSize: '0.84rem', borderRadius: '8px' }}
+                      >
+                        Back
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={loading || uploadingScreenshot || !screenshotUrl}
+                        className="btn-gold"
+                        style={{
+                          flex: 1,
+                          padding: '12px',
+                          fontSize: '0.9rem',
+                          fontWeight: 800,
+                          borderRadius: '8px',
+                          opacity: (loading || uploadingScreenshot || !screenshotUrl) ? 0.6 : 1,
+                          cursor: (loading || uploadingScreenshot || !screenshotUrl) ? 'not-allowed' : 'pointer'
+                        }}
+                      >
+                        {loading ? 'Submitting...' : 'Submit Payment for Approval'}
+                      </button>
+                    </div>
+                  </form>
+                );
+              })()}
+
+              {/* STEP 3: Pending Admin Approval */}
+              {paymentStep === 'pending_approval' && (
+                <div style={{
+                  marginTop: '12px',
+                  background: 'rgba(245, 158, 11, 0.08)',
+                  border: '1px solid rgba(245, 158, 11, 0.35)',
+                  borderRadius: '12px',
+                  padding: '20px',
+                  textAlign: 'center'
+                }}>
+                  <CheckCircle2 size={36} color="#f59e0b" style={{ margin: '0 auto 10px' }} />
+                  <h4 style={{ color: '#ffffff', fontSize: '1.05rem', margin: '0 0 6px' }}>
+                    Payment Screenshot Submitted!
+                  </h4>
+                  <p style={{ color: '#d1d5db', fontSize: '0.82rem', lineHeight: 1.5, margin: '0 0 14px' }}>
+                    Your booking is now <strong>Pending Admin Approval</strong>. Once our admin verifies your payment screenshot, your official QR Pass will be emailed to <strong>{primaryEmail}</strong> and unlocked in <strong>My Passes</strong>.
+                  </p>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <a
+                      href={`https://wa.me/917989938718?text=${encodeURIComponent(
+                        `Hello 1meet Team, I have completed the UPI payment for my summit pass.\n\n` +
+                        `Name: ${primaryName}\n` +
+                        `Email: ${primaryEmail}\n` +
+                        `Phone: ${primaryPhone}\n` +
+                        `Pass: ${coupon.title} (${passCount}x)\n` +
+                        `Amount: ₹${totalAmount.toLocaleString('en-IN')}\n` +
+                        (utrNumber ? `UTR/Ref: ${utrNumber}\n` : '') +
+                        (screenshotUrl ? `Screenshot: ${screenshotUrl.startsWith('http') ? screenshotUrl : `https://www.1meet.in${screenshotUrl}`}` : '')
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        width: '100%',
+                        padding: '12px',
+                        borderRadius: '8px',
+                        background: '#25D366',
+                        color: '#000000',
+                        fontSize: '0.9rem',
+                        fontWeight: 800,
+                        textDecoration: 'none',
+                        boxShadow: '0 4px 14px rgba(37, 211, 102, 0.35)'
+                      }}
+                    >
+                      <Smartphone size={18} />
+                      <span>Send via WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onBack}
+                      className="btn-gold-outline"
+                      style={{ width: '100%', padding: '10px', fontSize: '0.84rem' }}
+                    >
+                      Return to Passes
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 

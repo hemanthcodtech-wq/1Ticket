@@ -13,16 +13,47 @@ import {
   Phone
 } from 'lucide-react';
 
-export default function BookingsFilterPage({ bookings = [], user = null }) {
-  const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'confirmed' | 'redeemed' | 'my-scans'
+import { getApiUrl, getImageUrl } from '../config/api';
+
+export default function BookingsFilterPage({ bookings = [], user = null, token = null, onRefresh = null }) {
+  const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'pending_approval' | 'confirmed' | 'redeemed' | 'rejected' | 'my-scans'
   const [searchQuery, setSearchQuery] = useState('');
+  const [actionLoadingId, setActionLoadingId] = useState(null);
+  const [previewImage, setPreviewImage] = useState(null);
+
+  const handleBookingAction = async (bookingId, action) => {
+    try {
+      setActionLoadingId(bookingId);
+      const res = await fetch(getApiUrl(`/api/bookings/${bookingId}/${action}`), {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        }
+      });
+      const data = await res.json();
+      if (data.success && onRefresh) {
+        await onRefresh();
+      } else if (!data.success) {
+        alert(data.error || `Failed to ${action} booking`);
+      }
+    } catch (err) {
+      alert(`Network error while trying to ${action} booking`);
+    } finally {
+      setActionLoadingId(null);
+    }
+  };
 
   const filteredBookings = bookings.filter((b) => {
     let matchesStatus = true;
-    if (statusFilter === 'confirmed') {
+    if (statusFilter === 'pending_approval') {
+      matchesStatus = b.status === 'pending_approval';
+    } else if (statusFilter === 'confirmed') {
       matchesStatus = b.status === 'confirmed';
     } else if (statusFilter === 'redeemed') {
       matchesStatus = b.status === 'redeemed';
+    } else if (statusFilter === 'rejected') {
+      matchesStatus = b.status === 'rejected';
     } else if (statusFilter === 'my-scans') {
       matchesStatus = b.status === 'redeemed' && (
         (user?.id && b.verified_by_id === user.id) ||
@@ -111,8 +142,10 @@ export default function BookingsFilterPage({ bookings = [], user = null }) {
           <span style={{ fontSize: '0.78rem', color: '#9ca3af', fontWeight: 600 }}>Filter:</span>
           {[
             { id: 'all', label: 'All Passes', count: bookings.length },
-            { id: 'confirmed', label: 'Unredeemed / Active', count: bookings.filter((b) => b.status === 'confirmed').length },
+            { id: 'pending_approval', label: 'Pending Approval', count: bookings.filter((b) => b.status === 'pending_approval').length, highlight: true },
+            { id: 'confirmed', label: 'Confirmed / Active', count: bookings.filter((b) => b.status === 'confirmed').length },
             { id: 'redeemed', label: 'Verified & Redeemed', count: bookings.filter((b) => b.status === 'redeemed').length },
+            { id: 'rejected', label: 'Rejected', count: bookings.filter((b) => b.status === 'rejected').length },
             ...(user?.role === 'coordinator'
               ? [{ id: 'my-scans', label: 'Scanned by Me', count: myScannedCount, highlight: true }]
               : [])
@@ -178,7 +211,8 @@ export default function BookingsFilterPage({ bookings = [], user = null }) {
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Contact Info</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Campaign Offer</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Amount</th>
-                  <th style={{ padding: '14px 16px', fontWeight: 600 }}>Status</th>
+                  <th style={{ padding: '14px 16px', fontWeight: 600 }}>Payment Proof</th>
+                  <th style={{ padding: '14px 16px', fontWeight: 600 }}>Status / Action</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Verified By Staff</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Redeemed On</th>
                   <th style={{ padding: '14px 16px', fontWeight: 600 }}>Booked On</th>
@@ -213,21 +247,120 @@ export default function BookingsFilterPage({ bookings = [], user = null }) {
                       ₹{Number(b.total_price || 0).toLocaleString('en-IN')}
                     </td>
                     <td style={{ padding: '14px 16px' }}>
-                      <span style={{
-                        padding: '4px 10px',
-                        borderRadius: '12px',
-                        fontSize: '0.74rem',
-                        fontWeight: 700,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                        background: b.status === 'redeemed' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-                        color: b.status === 'redeemed' ? '#34d399' : '#f59e0b',
-                        border: b.status === 'redeemed' ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(245, 158, 11, 0.3)'
-                      }}>
-                        {b.status === 'redeemed' ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
-                        <span>{b.status === 'redeemed' ? 'VERIFIED' : 'CONFIRMED'}</span>
-                      </span>
+                      {b.payment_screenshot ? (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          <button
+                            type="button"
+                            onClick={() => setPreviewImage(getImageUrl(b.payment_screenshot))}
+                            style={{
+                              background: 'rgba(246, 192, 66, 0.12)',
+                              border: '1px solid rgba(246, 192, 66, 0.35)',
+                              color: '#f6c042',
+                              padding: '4px 10px',
+                              borderRadius: '6px',
+                              fontSize: '0.72rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              width: 'fit-content'
+                            }}
+                          >
+                            View Screenshot
+                          </button>
+                          {b.utr_number && (
+                            <span style={{ fontSize: '0.68rem', color: '#9ca3af', fontFamily: 'monospace' }}>
+                              UTR: {b.utr_number}
+                            </span>
+                          )}
+                        </div>
+                      ) : (
+                        <span style={{ color: '#6b7280', fontSize: '0.75rem' }}>
+                          {Number(b.total_price) === 0 ? 'Free Pass' : (b.payment_id || '—')}
+                        </span>
+                      )}
+                    </td>
+                    <td style={{ padding: '14px 16px' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start' }}>
+                        <span style={{
+                          padding: '4px 10px',
+                          borderRadius: '12px',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          background: b.status === 'redeemed'
+                            ? 'rgba(16, 185, 129, 0.15)'
+                            : b.status === 'pending_approval'
+                              ? 'rgba(245, 158, 11, 0.18)'
+                              : b.status === 'rejected'
+                                ? 'rgba(239, 68, 68, 0.15)'
+                                : 'rgba(59, 130, 246, 0.15)',
+                          color: b.status === 'redeemed'
+                            ? '#34d399'
+                            : b.status === 'pending_approval'
+                              ? '#fbbf24'
+                              : b.status === 'rejected'
+                                ? '#f87171'
+                                : '#60a5fa',
+                          border: b.status === 'redeemed'
+                            ? '1px solid rgba(16, 185, 129, 0.3)'
+                            : b.status === 'pending_approval'
+                              ? '1px solid rgba(245, 158, 11, 0.35)'
+                              : b.status === 'rejected'
+                                ? '1px solid rgba(239, 68, 68, 0.35)'
+                                : '1px solid rgba(59, 130, 246, 0.35)'
+                        }}>
+                          {b.status === 'redeemed' ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
+                          <span>
+                            {b.status === 'redeemed'
+                              ? 'VERIFIED'
+                              : b.status === 'pending_approval'
+                                ? 'PENDING APPROVAL'
+                                : b.status === 'rejected'
+                                  ? 'REJECTED'
+                                  : 'CONFIRMED'}
+                          </span>
+                        </span>
+
+                        {user?.role === 'admin' && b.status === 'pending_approval' && (
+                          <div style={{ display: 'flex', gap: '6px' }}>
+                            <button
+                              type="button"
+                              disabled={actionLoadingId === b.id}
+                              onClick={() => handleBookingAction(b.id, 'approve')}
+                              style={{
+                                background: '#22c55e',
+                                color: '#000000',
+                                border: 'none',
+                                borderRadius: '6px',
+                                padding: '4px 10px',
+                                fontSize: '0.72rem',
+                                fontWeight: 800,
+                                cursor: 'pointer'
+                              }}
+                            >
+                              {actionLoadingId === b.id ? '...' : 'Approve'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={actionLoadingId === b.id}
+                              onClick={() => handleBookingAction(b.id, 'reject')}
+                              style={{
+                                background: 'rgba(239, 68, 68, 0.2)',
+                                color: '#f87171',
+                                border: '1px solid rgba(239, 68, 68, 0.4)',
+                                borderRadius: '6px',
+                                padding: '4px 10px',
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                cursor: 'pointer'
+                              }}
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     </td>
                     <td style={{ padding: '14px 16px' }}>
                       {b.status === 'redeemed' ? (
@@ -273,6 +406,54 @@ export default function BookingsFilterPage({ bookings = [], user = null }) {
           </div>
         )}
       </div>
+
+      {/* Screenshot Preview Modal */}
+      {previewImage && (
+        <div
+          className="modal-overlay"
+          onClick={() => setPreviewImage(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.85)',
+            zIndex: 9999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: '#0d1017',
+              border: '1px solid rgba(246, 192, 66, 0.4)',
+              borderRadius: '14px',
+              padding: '16px',
+              maxWidth: '520px',
+              width: '100%',
+              textAlign: 'center'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <strong style={{ color: '#f6c042', fontSize: '0.95rem' }}>UPI Payment Screenshot</strong>
+              <button
+                type="button"
+                onClick={() => setPreviewImage(null)}
+                className="btn-gold-outline"
+                style={{ padding: '4px 12px', fontSize: '0.78rem' }}
+              >
+                Close
+              </button>
+            </div>
+            <img
+              src={previewImage}
+              alt="UPI Payment Screenshot"
+              style={{ maxWidth: '100%', maxHeight: '70vh', borderRadius: '8px' }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

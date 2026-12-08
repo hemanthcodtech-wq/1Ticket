@@ -686,7 +686,7 @@ export default function AdminDashboard({ user, token, onLogout, onReturnHome }) 
               )}
 
               {activePage === 'bookings' && (
-                <BookingsFilterPage bookings={bookings} user={user} />
+                <BookingsFilterPage bookings={bookings} user={user} token={token} onRefresh={loadDashboardData} />
               )}
 
               {activePage === 'verified-roster' && (

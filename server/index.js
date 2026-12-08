@@ -25,6 +25,7 @@ import {
   createCoordinator,
   deleteCoordinator,
   verifyAndScanTicket,
+  updateBookingStatus,
   getDashboardStats
 } from './db.js';
 
@@ -515,6 +516,16 @@ app.delete('/api/events/:id', authenticateToken, requireAdmin, async (req, res) 
 const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_1meetMockKey';
 const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'rzp_test_secret_mock';
 
+// GET UPI Merchant Config for QR & App Deep Link checkout
+app.get('/api/payment/upi-config', (req, res) => {
+  res.json({
+    success: true,
+    upiId: process.env.UPI_ID || 'gurrala388@federal',
+    merchantName: process.env.UPI_MERCHANT_NAME || 'GURRALA RAMAKANTH RAYAL',
+    currency: 'INR'
+  });
+});
+
 // GET Razorpay Public Config for frontend checkout
 app.get('/api/payment/config', (req, res) => {
   res.json({
@@ -580,7 +591,7 @@ app.post('/api/payment/create-order', async (req, res) => {
   }
 });
 
-// Create Confirmed Booking (after verified Razorpay payment)
+// Create Booking (Free ₹0 instant OR Paid via UPI Screenshot pending admin approval)
 app.post('/api/bookings', async (req, res) => {
   try {
     const {
@@ -593,7 +604,8 @@ app.post('/api/bookings', async (req, res) => {
       totalPrice,
       attendees,
       paymentId,
-      razorpayOrderId
+      paymentScreenshot,
+      utrNumber
     } = req.body;
 
     if (!eventId || !customerName || !customerEmail) {
@@ -603,13 +615,17 @@ app.post('/api/bookings', async (req, res) => {
       });
     }
 
-    // Require payment confirmation
-    if (!paymentId) {
+    const numericTotal = Number(totalPrice) || 0;
+
+    // For paid passes, require either a payment screenshot or paymentId
+    if (numericTotal > 0 && !paymentScreenshot && !paymentId) {
       return res.status(400).json({
         success: false,
-        error: 'Payment verification failed: paymentId is required to finalize booking.'
+        error: 'Please upload your UPI payment screenshot to submit your pass request.'
       });
     }
+
+    const initialStatus = numericTotal > 0 && paymentScreenshot ? 'pending_approval' : 'confirmed';
 
     const booking = await createBooking({
       eventId,
@@ -618,33 +634,85 @@ app.post('/api/bookings', async (req, res) => {
       customerPhone: customerPhone || '',
       seatCount: Number(seatCount) || 1,
       seats: seats || [`CPN-P${Math.floor(100 + Math.random() * 899)}`],
-      totalPrice,
+      totalPrice: numericTotal,
       attendees: attendees || [{ name: customerName, phone: customerPhone }],
-      paymentId: paymentId || `pay_${Date.now()}`
+      paymentId: paymentId || (utrNumber ? `UPI-${utrNumber}` : `pay_${Date.now()}`),
+      paymentScreenshot: paymentScreenshot || null,
+      utrNumber: utrNumber || null,
+      status: initialStatus
     });
 
-    // Send enhanced confirmation email via Nodemailer asynchronously
-    sendCouponConfirmationEmail({
-      customerEmail,
-      customerName,
-      customerPhone,
-      couponTitle: booking.event_title || '1meet Summit Pass',
-      ticketCode: booking.ticket_code,
-      price: booking.total_price,
-      seatCount: Number(seatCount) || 1,
-      attendees: attendees || [{ name: customerName, phone: customerPhone }],
-      venue: booking.venue || 'Authorized Partner Location',
-      eventDate: booking.event_date
-    }).catch(err => console.warn('Email send background error:', err.message));
+    // Send confirmation email immediately only when confirmed (e.g. Free ₹0 Investor Pass)
+    if (booking.status === 'confirmed') {
+      sendCouponConfirmationEmail({
+        customerEmail,
+        customerName,
+        customerPhone,
+        couponTitle: booking.event_title || '1meet Summit Pass',
+        ticketCode: booking.ticket_code,
+        price: booking.total_price,
+        seatCount: Number(seatCount) || 1,
+        attendees: attendees || [{ name: customerName, phone: customerPhone }],
+        venue: booking.venue || 'Authorized Partner Location',
+        eventDate: booking.event_date
+      }).catch(err => console.warn('Email send background error:', err.message));
+    }
 
     res.status(201).json({
       success: true,
-      message: 'Payment verified! Pass claimed successfully and confirmation email dispatched.',
+      message: booking.status === 'pending_approval'
+        ? 'Payment screenshot submitted! Your pass is pending Admin approval.'
+        : 'Pass claimed successfully and confirmation email dispatched.',
       data: booking
     });
   } catch (err) {
     console.error('Error creating booking:', err);
     res.status(400).json({ success: false, error: err.message || 'Booking failed' });
+  }
+});
+
+// Admin: Approve UPI Payment Screenshot & Issue Pass
+app.patch('/api/bookings/:id/approve', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const updated = await updateBookingStatus(req.params.id, 'confirmed', req.user);
+
+    // Dispatch QR pass confirmation email upon Admin approval
+    sendCouponConfirmationEmail({
+      customerEmail: updated.customer_email,
+      customerName: updated.customer_name,
+      customerPhone: updated.customer_phone,
+      couponTitle: updated.event_title || '1meet Summit Pass',
+      ticketCode: updated.ticket_code,
+      price: updated.total_price,
+      seatCount: Number(updated.seat_count) || 1,
+      attendees: updated.attendees || [{ name: updated.customer_name, phone: updated.customer_phone }],
+      venue: updated.venue || 'Authorized Partner Location',
+      eventDate: updated.event_date
+    }).catch(err => console.warn('Approval email send error:', err.message));
+
+    res.json({
+      success: true,
+      message: 'Payment approved! Pass confirmed and email sent to attendee.',
+      data: updated
+    });
+  } catch (err) {
+    console.error('Approve booking error:', err);
+    res.status(400).json({ success: false, error: err.message || 'Failed to approve booking' });
+  }
+});
+
+// Admin: Reject UPI Payment Screenshot
+app.patch('/api/bookings/:id/reject', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const updated = await updateBookingStatus(req.params.id, 'rejected', req.user);
+    res.json({
+      success: true,
+      message: 'Payment marked as rejected.',
+      data: updated
+    });
+  } catch (err) {
+    console.error('Reject booking error:', err);
+    res.status(400).json({ success: false, error: err.message || 'Failed to reject booking' });
   }
 });
 

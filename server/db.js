@@ -136,6 +136,8 @@ export async function initDb() {
           await sql`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS customer_phone VARCHAR(32);`;
           await sql`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS attendees JSONB;`;
           await sql`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_id VARCHAR(128);`;
+          await sql`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_screenshot TEXT;`;
+          await sql`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS utr_number VARCHAR(64);`;
           await sql`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS verified_by_id VARCHAR(64);`;
           await sql`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS verified_by_name VARCHAR(255);`;
           await sql`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS verified_by_email VARCHAR(255);`;
@@ -170,6 +172,14 @@ export async function initDb() {
               ('usr-coord-1', 'Bangalore Coordinator', 'coordinator@1meet.in', 'coord123', 'coordinator', '+91 97777 22222', 'active');
           `;
           console.log('✅ Default users seeded in Neon!');
+        } else {
+          // Migrate legacy 1ticket emails to 1meet.in if present
+          try {
+            await sql`UPDATE users SET email = 'admin@1meet.in' WHERE email = 'admin@1ticket.com' AND NOT EXISTS (SELECT 1 FROM users WHERE email = 'admin@1meet.in');`;
+            await sql`UPDATE users SET email = 'coordinator@1meet.in' WHERE email = 'coordinator@1ticket.com' AND NOT EXISTS (SELECT 1 FROM users WHERE email = 'coordinator@1meet.in');`;
+          } catch (migErr) {
+            console.warn('User email migration note:', migErr.message);
+          }
         }
         const existingEvents = await sql`SELECT COUNT(*)::int as count FROM events`;
         if (existingEvents[0].count === 0) {
@@ -230,7 +240,10 @@ export async function createBooking({
   seats = [],
   totalPrice,
   attendees = [],
-  paymentId = null
+  paymentId = null,
+  paymentScreenshot = null,
+  utrNumber = null,
+  status = null
 }) {
   const event = await getEventById(eventId);
   if (!event) {
@@ -243,15 +256,16 @@ export async function createBooking({
 
   const bookingId = 'bk-' + Math.random().toString(36).substring(2, 9);
   const ticketCode = '1TKT-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Math.floor(1000 + Math.random() * 9000);
-  const calculatedTotal = totalPrice || (Number(event.price) * seatCount);
+  const calculatedTotal = totalPrice !== undefined ? Number(totalPrice) : (Number(event.price) * seatCount);
+  const finalStatus = status || (calculatedTotal > 0 && paymentScreenshot ? 'pending_approval' : 'confirmed');
   const attendeesJson = JSON.stringify(attendees || []);
 
   if (isNeonConnected && sql) {
     await sql`UPDATE events SET available_seats = available_seats - ${seatCount} WHERE id = ${eventId}`;
     try {
       const result = await sql`
-        INSERT INTO bookings (id, event_id, customer_name, customer_email, customer_phone, seat_count, seats, total_price, ticket_code, attendees, payment_id, status)
-        VALUES (${bookingId}, ${eventId}, ${customerName}, ${customerEmail}, ${customerPhone || ''}, ${seatCount}, ${seats || []}, ${calculatedTotal}, ${ticketCode}, ${attendeesJson}::jsonb, ${paymentId}, 'confirmed')
+        INSERT INTO bookings (id, event_id, customer_name, customer_email, customer_phone, seat_count, seats, total_price, ticket_code, attendees, payment_id, payment_screenshot, utr_number, status)
+        VALUES (${bookingId}, ${eventId}, ${customerName}, ${customerEmail}, ${customerPhone || ''}, ${seatCount}, ${seats || []}, ${calculatedTotal}, ${ticketCode}, ${attendeesJson}::jsonb, ${paymentId}, ${paymentScreenshot}, ${utrNumber}, ${finalStatus})
         RETURNING *
       `;
       const booking = result[0];
@@ -260,11 +274,11 @@ export async function createBooking({
       console.warn('Fallback inserting booking:', colErr.message);
       const result = await sql`
         INSERT INTO bookings (id, event_id, customer_name, customer_email, customer_phone, seat_count, seats, total_price, ticket_code, status)
-        VALUES (${bookingId}, ${eventId}, ${customerName}, ${customerEmail}, ${customerPhone || ''}, ${seatCount}, ${seats || []}, ${calculatedTotal}, ${ticketCode}, 'confirmed')
+        VALUES (${bookingId}, ${eventId}, ${customerName}, ${customerEmail}, ${customerPhone || ''}, ${seatCount}, ${seats || []}, ${calculatedTotal}, ${ticketCode}, ${finalStatus})
         RETURNING *
       `;
       const booking = result[0];
-      return { ...booking, customer_phone: customerPhone, attendees, payment_id: paymentId, event_title: event.title, event_date: event.event_date, event_time: event.event_time, venue: event.venue, image_url: event.image_url };
+      return { ...booking, customer_phone: customerPhone, attendees, payment_id: paymentId, payment_screenshot: paymentScreenshot, utr_number: utrNumber, event_title: event.title, event_date: event.event_date, event_time: event.event_time, venue: event.venue, image_url: event.image_url };
     }
   } else {
     event.available_seats -= seatCount;
@@ -285,7 +299,9 @@ export async function createBooking({
       ticket_code: ticketCode,
       attendees: attendees || [],
       payment_id: paymentId,
-      status: 'confirmed',
+      payment_screenshot: paymentScreenshot,
+      utr_number: utrNumber,
+      status: finalStatus,
       created_at: new Date().toISOString()
     };
     memoryBookings.unshift(newBooking);
@@ -489,6 +505,14 @@ export async function verifyAndScanTicket(ticketCode, verifiedBy = null) {
     return { valid: false, message: 'Invalid pass code. Pass not found in database.' };
   }
 
+  if (booking.status === 'pending_approval') {
+    return { valid: false, message: 'Payment is still pending Admin approval. Please approve in Admin Dashboard first.', booking };
+  }
+
+  if (booking.status === 'rejected') {
+    return { valid: false, message: 'This pass payment was rejected by Admin.', booking };
+  }
+
   if (booking.status === 'redeemed' || booking.status === 'used') {
     return {
       valid: false,
@@ -539,6 +563,33 @@ export async function verifyAndScanTicket(ticketCode, verifiedBy = null) {
       verified_by_email: vEmail
     }
   };
+}
+
+// Update booking status (Admin approve / reject UPI screenshot payment)
+export async function updateBookingStatus(id, status, adminUser = null) {
+  if (isNeonConnected && sql) {
+    const rows = await sql`
+      UPDATE bookings
+      SET status = ${status},
+          verified_by_id = COALESCE(${adminUser?.id || null}, verified_by_id),
+          verified_by_name = COALESCE(${adminUser?.name || null}, verified_by_name),
+          verified_by_email = COALESCE(${adminUser?.email || null}, verified_by_email)
+      WHERE id = ${id}
+      RETURNING *
+    `;
+    if (!rows[0]) throw new Error('Booking not found');
+    return await getBookingById(id);
+  }
+
+  const idx = memoryBookings.findIndex(b => b.id === id);
+  if (idx === -1) throw new Error('Booking not found');
+  memoryBookings[idx].status = status;
+  if (adminUser) {
+    memoryBookings[idx].verified_by_id = adminUser.id || null;
+    memoryBookings[idx].verified_by_name = adminUser.name || null;
+    memoryBookings[idx].verified_by_email = adminUser.email || null;
+  }
+  return memoryBookings[idx];
 }
 
 // Update coupon offer
