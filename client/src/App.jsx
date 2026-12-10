@@ -661,7 +661,7 @@ export default function App() {
                       <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginTop: '2px' }}>Access Vetted Deals • VIP Lounge</div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px', flexShrink: 0 }}>
-                      <span style={{ fontSize: '0.76rem', fontWeight: 900, color: '#4ade80' }}>FREE ₹0</span>
+                      {/* <span style={{ fontSize: '0.76rem', fontWeight: 900, color: '#4ade80' }}>FREE ₹0</span> */}
                       <span style={{
                         fontSize: '0.68rem',
                         fontWeight: 800,
@@ -706,7 +706,7 @@ export default function App() {
                       <div style={{ fontSize: '0.74rem', color: '#9ca3af', marginTop: '2px' }}>Pitch Live • Stall & Directory</div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px', flexShrink: 0 }}>
-                      <span style={{ fontSize: '0.76rem', fontWeight: 900, color: '#f6c042' }}>₹499 / mo</span>
+                      {/* <span style={{ fontSize: '0.76rem', fontWeight: 900, coloser: '#f6c042' }}>₹499 / mo</span> */}
                       <span style={{
                         fontSize: '0.68rem',
                         fontWeight: 800,
@@ -1054,7 +1054,7 @@ export default function App() {
                 With a strict <strong style={{ color: '#4ade80' }}>0% Commission policy</strong>, every single rupee of capital pledged during our summits goes straight into enterprise growth, inventory expansion, and technological scale.
               </p>
               <p style={{ fontSize: '0.91rem', color: '#9ca3af', lineHeight: 1.7, margin: '0 0 24px' }}>
-                Through an orchestrated 4-tier ecosystem — <strong style={{ color: '#f6c042' }}>Investors (Free Pass)</strong>, <strong style={{ color: '#f6c042' }}>Business Owners (Paid Pass)</strong>, <strong style={{ color: '#f6c042' }}>Coordinators</strong>, and <strong style={{ color: '#f6c042' }}>Admins</strong> — 1meet creates an authentic, transparent bridge for sustainable growth.
+                Through an orchestrated 4-tier ecosystem — <strong style={{ color: '#f6c042' }}>Investors</strong>, <strong style={{ color: '#f6c042' }}>Business Owners </strong>, <strong style={{ color: '#f6c042' }}>Coordinators</strong>, and <strong style={{ color: '#f6c042' }}>Admins</strong> — 1meet creates an authentic, transparent bridge for sustainable growth.
               </p>
 
               {/* 2x2 Feature Highlights */}

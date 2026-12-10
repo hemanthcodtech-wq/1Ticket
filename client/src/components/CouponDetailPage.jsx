@@ -1302,7 +1302,7 @@ export default function CouponDetailPage({
                       }}
                     >
                       <Smartphone size={18} />
-                      <span>Send via WhatsApp</span>
+                      <span>Confirm on WhatsApp</span>
                     </a>
                     <button
                       type="button"
