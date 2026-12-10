@@ -1693,12 +1693,12 @@ export default function App() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f6c042', display: 'inline-block', boxShadow: '0 0 8px rgba(246, 192, 66, 0.8)' }} />
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#e5e7eb', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                06/12/2026
+                
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px' }}>
               <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ffffff' }}>
-                ₹499
+                ₹45
               </span>
               <span style={{ fontSize: '0.78rem', color: '#9ca3af', fontWeight: 500 }}>
                 onwards
