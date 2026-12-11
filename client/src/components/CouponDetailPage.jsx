@@ -222,7 +222,8 @@ export default function CouponDetailPage({
       setUploadingScreenshot(true);
       const formData = new FormData();
       formData.append('image', file);
-      const res = await fetch(getApiUrl('/api/upload'), {
+      const uploadUrl = getApiUrl('/api/upload');
+      const res = await fetch(uploadUrl, {
         method: 'POST',
         body: formData
       });
