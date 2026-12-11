@@ -1008,7 +1008,7 @@ export default function CouponDetailPage({
                         borderRadius: '10px',
                         marginBottom: '10px'
                       }}>
-                        <QRCodeCanvas value={upiUri} size={160} level="M" />
+                        <QRCodeCanvas id="upi-qr-canvas" value={upiUri} size={160} level="M" />
                       </div>
 
                       <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff', marginBottom: '2px' }}>
@@ -1018,31 +1018,56 @@ export default function CouponDetailPage({
                         Payee: <strong style={{ color: '#e5e7eb' }}>{upiConfig.merchantName}</strong>
                       </div>
 
-                      {/* Copy UPI ID */}
-                      <div style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        background: '#131722',
-                        border: '1px solid rgba(255,255,255,0.12)',
-                        borderRadius: '8px',
-                        padding: '6px 10px',
-                        fontSize: '0.78rem',
-                        color: '#d1d5db',
-                        marginBottom: '12px'
-                      }}>
-                        <span>UPI ID: <strong style={{ color: '#ffffff' }}>{upiConfig.upiId}</strong></span>
+                      {/* Copy UPI ID & Save QR */}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
+                        <div style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          background: '#131722',
+                          border: '1px solid rgba(255,255,255,0.12)',
+                          borderRadius: '8px',
+                          padding: '6px 10px',
+                          fontSize: '0.78rem',
+                          color: '#d1d5db'
+                        }}>
+                          <span>UPI ID: <strong style={{ color: '#ffffff' }}>{upiConfig.upiId}</strong></span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard?.writeText(upiConfig.upiId);
+                              setUpiCopied(true);
+                              setTimeout(() => setUpiCopied(false), 2000);
+                            }}
+                            style={{ background: 'transparent', border: 'none', color: '#f6c042', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+                            title="Copy UPI ID"
+                          >
+                            {upiCopied ? <Check size={14} color="#4ade80" /> : <Copy size={14} />}
+                          </button>
+                        </div>
+
                         <button
                           type="button"
                           onClick={() => {
-                            navigator.clipboard?.writeText(upiConfig.upiId);
-                            setUpiCopied(true);
-                            setTimeout(() => setUpiCopied(false), 2000);
+                            const canvas = document.getElementById('upi-qr-canvas');
+                            if (!canvas) return;
+                            const link = document.createElement('a');
+                            link.download = `1meet-upi-qr-${totalAmount}.png`;
+                            link.href = canvas.toDataURL('image/png');
+                            link.click();
                           }}
-                          style={{ background: 'transparent', border: 'none', color: '#f6c042', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
-                          title="Copy UPI ID"
+                          style={{
+                            background: 'rgba(246, 192, 66, 0.14)',
+                            border: '1px solid rgba(246, 192, 66, 0.4)',
+                            color: '#f6c042',
+                            borderRadius: '8px',
+                            padding: '6px 10px',
+                            fontSize: '0.76rem',
+                            fontWeight: 700,
+                            cursor: 'pointer'
+                          }}
                         >
-                          {upiCopied ? <Check size={14} color="#4ade80" /> : <Copy size={14} />}
+                          Save QR
                         </button>
                       </div>
 
