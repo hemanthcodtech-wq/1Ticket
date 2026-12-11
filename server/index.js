@@ -520,7 +520,7 @@ const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'rzp_test_secret_
 app.get('/api/payment/upi-config', (req, res) => {
   res.json({
     success: true,
-    upiId: process.env.UPI_ID || 'gurrala-388@federal',
+    upiId: process.env.UPI_ID || '7382447388@ybl',
     merchantName: process.env.UPI_MERCHANT_NAME || 'GURRALA RAMAKANTH RAYAL',
     currency: 'INR'
   });
