@@ -998,18 +998,28 @@ export default function CouponDetailPage({
                       marginBottom: '16px'
                     }}>
                       <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#f6c042', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>
-                        Step 1: Scan QR or Open UPI App
+                        Step 1: Scan or Tap QR to Pay with Any UPI App
                       </div>
 
-                      {/* Dynamic UPI QR Code */}
-                      <div style={{
-                        display: 'inline-block',
-                        background: '#ffffff',
-                        padding: '10px',
-                        borderRadius: '10px',
-                        marginBottom: '10px'
-                      }}>
-                        <QRCodeCanvas id="upi-qr-canvas" value={upiUri} size={160} level="M" />
+                      {/* Clickable Dynamic UPI QR Code */}
+                      <a
+                        href={upiUri}
+                        title="Tap to pay with any UPI app"
+                        style={{
+                          display: 'inline-block',
+                          background: '#ffffff',
+                          padding: '10px',
+                          borderRadius: '10px',
+                          marginBottom: '10px',
+                          cursor: 'pointer',
+                          textDecoration: 'none',
+                          boxShadow: '0 4px 18px rgba(246, 192, 66, 0.25)'
+                        }}
+                      >
+                        <QRCodeCanvas id="upi-qr-canvas" value={upiUri} size={170} level="M" />
+                      </a>
+                      <div style={{ fontSize: '0.72rem', color: '#9ca3af', marginBottom: '8px' }}>
+                        Scan with PhonePe, GPay, Paytm, or BHIM (or tap QR on mobile)
                       </div>
 
                       <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff', marginBottom: '2px' }}>
@@ -1070,101 +1080,6 @@ export default function CouponDetailPage({
                         >
                           Save QR
                         </button>
-                      </div>
-
-                      {/* Direct App Redirect Buttons (PhonePe, GPay, Paytm, Any UPI) */}
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '4px' }}>
-                        <a
-                          href={phonePeUri}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '8px',
-                            padding: '9px 10px',
-                            borderRadius: '8px',
-                            background: '#5f259f',
-                            color: '#ffffff',
-                            fontSize: '0.78rem',
-                            fontWeight: 700,
-                            textDecoration: 'none'
-                          }}
-                        >
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="11" fill="#ffffff" />
-                            <text x="12" y="16" textAnchor="middle" fontSize="12" fontWeight="800" fill="#5f259f" fontFamily="sans-serif">पे</text>
-                          </svg>
-                          PhonePe
-                        </a>
-                        <a
-                          href={gpayUri}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '8px',
-                            padding: '9px 10px',
-                            borderRadius: '8px',
-                            background: '#1f2937',
-                            border: '1px solid rgba(255,255,255,0.18)',
-                            color: '#ffffff',
-                            fontSize: '0.78rem',
-                            fontWeight: 700,
-                            textDecoration: 'none'
-                          }}
-                        >
-                          <svg width="16" height="16" viewBox="0 0 24 24">
-                            <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.57-5.15 3.57-8.82z"/>
-                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.11A12 12 0 0 0 12 24z"/>
-                            <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.61H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.39l3.99-3.11z"/>
-                            <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.69 1.29 6.61l3.99 3.11c.95-2.84 3.6-4.95 6.72-4.95z"/>
-                          </svg>
-                          Google Pay
-                        </a>
-                        <a
-                          href={paytmUri}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '8px',
-                            padding: '9px 10px',
-                            borderRadius: '8px',
-                            background: '#00baf2',
-                            color: '#002970',
-                            fontSize: '0.78rem',
-                            fontWeight: 800,
-                            textDecoration: 'none'
-                          }}
-                        >
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <rect x="1" y="4" width="22" height="16" rx="4" fill="#002970" />
-                            <text x="12" y="15" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#00baf2" fontFamily="sans-serif">PAY</text>
-                          </svg>
-                          Paytm
-                        </a>
-                        <a
-                          href={upiUri}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '8px',
-                            padding: '9px 10px',
-                            borderRadius: '8px',
-                            background: 'rgba(255, 255, 255, 0.1)',
-                            border: '1px solid rgba(255, 255, 255, 0.2)',
-                            color: '#ffffff',
-                            fontSize: '0.78rem',
-                            fontWeight: 700,
-                            textDecoration: 'none'
-                          }}
-                        >
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <path d="M13 3L4 14h7l-2 7 9-11h-7l2-7z" fill="#f6c042" />
-                          </svg>
-                          Other UPI
-                        </a>
                       </div>
                     </div>
 
